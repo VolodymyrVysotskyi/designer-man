@@ -36,7 +36,7 @@
       "laws": ["ux-law-021"],
       "fix": { "text": "Збільшити зону натискання до 44 px без зміни вигляду.", "lang": "css",
                "code": ".nm { display:inline-flex; align-items:center; min-height:44px; }" },
-      "before": "F1-before.png",                 // необовʼязково; для critical/major через capture.mjs fix
+      "before": "F1-before.png",                 // лише якщо користувач попросив «після»; capture.mjs fix
       "after": "F1-after.png"
     }
   ],

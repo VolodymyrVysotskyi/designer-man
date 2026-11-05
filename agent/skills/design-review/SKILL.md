@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Designer Man design review of a web or mobile-web interface — a live URL or local HTML, one screen or a multi-screen flow. Captures desktop and mobile screenshots, measures the DOM, runs the fixed checklist in knowledge/checks/review-core.md, scores blocks 0–100 by formula and writes an HTML report into the Designer Man viewer with code fixes and before/after shots. Use when the user asks to review, critique or audit a design, page, flow or prototype ("зроби ревʼю", "оціни дизайн", "review this page").
+description: Designer Man design review of a web or mobile-web interface — a live URL or local HTML, one screen or a multi-screen flow. Captures desktop and mobile screenshots, measures the DOM, runs the fixed checklist in knowledge/checks/review-core.md, scores blocks 0–100 by formula and writes an HTML report into the Designer Man viewer with code fixes (before/after shots only on request). Use when the user asks to review, critique or audit a design, page, flow or prototype ("зроби ревʼю", "оціни дизайн", "review this page").
 ---
 
 # Design review
@@ -65,11 +65,12 @@ node agent/skills/design-review/capture.mjs shots --out reviews/<YYYY-MM-DD>-<sl
 
 **Виправлення:**
 - Для кожної знахідки дай **код**: CSS чи HTML з конкретними значеннями (px, hex, текст кнопки), а не «збільш відступ».
-- Для critical і major, які виправляються через CSS, зроби скриншоти до і після:
+- Скриншоти «до/після» — **тільки за запитом користувача** («покажи після для F1, F3»). За замовчуванням у звіті лише код. На запит:
   ```bash
   node agent/skills/design-review/capture.mjs fix --out reviews/<id> --name F1 --css /tmp/F1.css --selector "<css>" [--mobile] <екран>
   ```
-  Подивись на результат (Read). Якщо «після» не стало краще, виправ CSS, а не текст знахідки.
+  Подивись на результат (Read). Якщо «після» не стало краще, виправ CSS, а не текст знахідки. Додай `before`/`after` у знахідку й перезбери вʼювер.
+- Наприкінці звіту в чаті одним рядком запропонуй: «Можу показати "після" для F…».
 
 ## 5. Бали — тільки за формулою
 
@@ -95,7 +96,7 @@ python3 viewer/build.py
 open "viewer/index.html#/r/<id>"
 ```
 
-У чаті дай коротко: загальний бал, топ-3 знахідки одним рядком кожна, посилання на звіт.
+У чаті дай коротко: загальний бал, топ-3 знахідки одним рядком кожна, посилання на звіт і пропозицію показати «після» для critical/major.
 
 ## 8. Оцінка звіту
 

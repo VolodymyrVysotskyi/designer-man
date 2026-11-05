@@ -86,7 +86,21 @@ async function openPage(b, url, vp) {
   await S("Page.navigate", { url });
   await loaded;
   await S("Runtime.evaluate", { expression: "document.fonts && document.fonts.ready.then(() => 1)", awaitPromise: true }).catch(() => {});
-  await sleep(1200);
+  // Прокрутка до низу, щоб спрацював lazy-load картинок і відео; далі чекаємо їх (≤ 8 с) і вертаємось нагору
+  await S("Runtime.evaluate", { awaitPromise: true, expression: `(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await wait(150); }
+    scrollTo(0, document.documentElement.scrollHeight); await wait(300);
+    const t0 = Date.now();
+    while (Date.now() - t0 < 8000) {
+      const imgs = [...document.images].every(i => i.complete);
+      const vids = [...document.querySelectorAll("video")].every(v => v.readyState >= 2 || v.error);
+      if (imgs && vids) break;
+      await wait(200);
+    }
+    scrollTo(0, 0); return 1;
+  })()` }).catch(() => {});
+  await sleep(2500); // інтро-анімації першого екрана
   const evalJs = async expr => (await S("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true })).result.value;
   const shot = async clip => Buffer.from((await S("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 }, captureBeyondViewport: true } : {}) })).data, "base64");
   return { S, evalJs, shot, close: () => b.send("Target.closeTarget", { targetId }) };

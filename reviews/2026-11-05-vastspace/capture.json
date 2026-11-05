@@ -1,0 +1,26 @@
+{
+  "captured": "2026-11-05T18:35:00.000Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "https://www.vastspace.com/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 1200
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 1200
+        }
+      },
+      "title": "Vast – Building Next-Generation Space Infrastructure"
+    }
+  ]
+}

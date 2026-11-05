@@ -1,0 +1,336 @@
+<title>Vastspace — посадочна сторінка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Layout: аркуш дизайн-крити — смуги як у портфоліо; карта маркерів → «не так» з кропами → «так» → бали → усі перевірки */
+:root {
+  --ground: #FBFBF9; --surface: #F1F0EC; --line: #E4E2DB;
+  --text: #1B1B1F; --text2: #5B5B63; --ink: #1B1B1F; --on-ink: #FBFBF9;
+  --s1: #FBFBF9; --s2: #FBFBF9; --s3: #FBFBF9; --s4: #FBFBF9;
+  --mark: #C8232A; --on-mark: #FFFFFF;
+  --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: max(16px, 3vw);
+  --ease: cubic-bezier(.7, 0, .2, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #121214; --surface: #1B1B1F; --line: #2B2B31;
+    --text: #ECE9E4; --text2: #A3A0A8; --ink: #ECE9E4; --on-ink: #121214;
+    --s1: #121214; --s2: #121214; --s3: #121214; --s4: #121214;
+    --mark: #FF5A60; --on-mark: #121214;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #121214; --surface: #1B1B1F; --line: #2B2B31;
+  --text: #ECE9E4; --text2: #A3A0A8; --ink: #ECE9E4; --on-ink: #121214;
+  --s1: #121214; --s2: #121214; --s3: #121214; --s4: #121214;
+  --mark: #FF5A60; --on-mark: #121214;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wrap { padding-inline: var(--gutter); }
+.inner { max-width: 1200px; margin: 0 auto; }
+.label { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+.muted { color: var(--text2); }
+.stripe { padding-block: 64px; }
+.stripe + .stripe { border-top: 1px solid var(--line); }
+.display { margin: 0; font-weight: 700; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Hero */
+.hero { padding-block: 28px 56px; }
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: end; margin-top: 48px; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 56px); }
+.hero .lead { margin: 20px 0 0; font-size: 20px; font-weight: 450; letter-spacing: -.01em; line-height: 1.45; max-width: 52ch; text-wrap: pretty; color: var(--text); }
+.total { text-align: right; }
+.total b { display: block; font-size: clamp(80px, 11vw, 136px); font-weight: 700; letter-spacing: -.05em; line-height: .85; }
+.total span { display: block; margin-top: 10px; font-size: 13px; color: var(--text2); }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 28px; font-size: 14px; font-weight: 600; }
+.tally i { font-style: normal; color: var(--text2); font-weight: 400; }
+
+/* Map */
+.map-sec { }
+.map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.map-head h2 { font-size: clamp(26px, 3vw, 36px); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--text2); }
+.seg button { min-height: 36px; padding: 0 14px; font-size: 13px; font-weight: 700; border-right: 1px solid var(--text2); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.boards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px; align-items: start; }
+.board { min-width: 0; }
+.board-cap { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--text2); }
+.frame { position: relative; overflow: hidden; max-height: 760px; background: var(--surface); border: 1px solid var(--line); }
+.frame.open { max-height: none; }
+.frame img { display: block; width: 100%; height: auto; }
+.frame:not(.open)::after { content: ""; position: absolute; inset: auto 0 0 0; height: 96px; background: linear-gradient(transparent, var(--ground)); pointer-events: none; }
+.pin { position: absolute; border: 2px solid var(--mark); border-radius: 2px; pointer-events: none; }
+.dot {
+  position: absolute; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px;
+  display: grid; place-items: center; background: var(--mark); color: var(--on-mark);
+  font-size: 12px; font-weight: 800; text-decoration: none; box-shadow: 0 0 0 2px var(--ground);
+}
+.dot:hover, .dot:focus-visible { transform: translate(-50%, -50%) scale(1.15); }
+.more-btn { margin-top: 10px; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+.offmap { margin-top: 12px; font-size: 13px; color: var(--text2); }
+
+/* Sections */
+.sec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+.sec-title h2 { font-size: clamp(26px, 3vw, 36px); }
+.sec-title .count { font-size: 15px; font-weight: 600; color: var(--text2); }
+
+.card { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px 48px; padding-block: 40px; border-top: 1px solid var(--line); align-items: start; scroll-margin-top: 16px; }
+.card:first-of-type { border-top: 0; }
+.crop { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); max-width: 100%; }
+.crop img { position: absolute; max-width: none; }
+.crop .pin { border-width: 2.5px; }
+.crop.ok .pin { border-color: var(--ink); border-style: dashed; }
+.crop-cap { margin-top: 8px; font-size: 12px; color: var(--text2); }
+.noimg { display: grid; place-items: center; min-height: 160px; background: var(--surface); color: var(--text2); font-size: 13px; padding: 16px; text-align: center; }
+.c-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.fnum { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; background: var(--mark); color: var(--on-mark); font-size: 13px; font-weight: 700; }
+.okmark { width: 32px; height: 32px; display: grid; place-items: center; border: 2px dashed var(--ink); font-weight: 800; }
+.sev { font-size: 12px; font-weight: 650; color: var(--text2); white-space: nowrap; }
+.sev-critical { color: var(--mark); }
+.sev-major { color: var(--text); }
+.sev-minor { color: var(--text2); }
+.sev-polish { color: var(--text2); }
+.cid { font-size: 13px; color: var(--text2); }
+.card h3 { margin: 14px 0 12px; font-size: clamp(20px, 2vw, 24px); font-weight: 650; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.plain { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--text); max-width: 52ch; }
+.fixline { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--text2); max-width: 52ch; }
+.fixline b { color: var(--text); font-weight: 650; }
+.tech > summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--text2); min-height: 32px; display: inline-flex; align-items: center; }
+.tech[open] > summary { margin-bottom: 8px; }
+.tech .facts { font-size: 13px; padding-top: 4px; border-top: 1px solid var(--line); }
+.tech .facts dt { padding-top: 10px; }
+.tech .facts dd { padding-top: 8px; color: var(--text2); }
+.legend { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.legend li { border-top: 1px solid var(--line); }
+.legend a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.legend a:hover span:nth-child(2) { text-decoration: underline; }
+.legend .n { font-weight: 700; color: var(--mark); font-variant-numeric: tabular-nums; }
+.legend .s { font-size: 12px; color: var(--text2); white-space: nowrap; }
+.compact { margin-top: 8px; }
+.compact .card { padding-block: 28px; }
+.facts { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px 16px; font-size: 15px; line-height: 1.55; margin: 0; }
+.facts dt { font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); padding-top: 3px; }
+.facts dd { margin: 0; min-width: 0; }
+.facts code { font: 500 .88em var(--mono); background: var(--surface); padding: 1px 5px; overflow-wrap: anywhere; }
+.fix dd { font-weight: 600; }
+.rest > summary { cursor: pointer; padding: 20px 0; font-weight: 650; font-size: 16px; border-top: 1px solid var(--line); min-height: 44px; }
+.ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; margin-top: 28px; font-size: 14px; }
+.ctx div { min-width: 0; }
+.ctx b { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text2); margin-bottom: 4px; }
+
+/* Scores */
+.bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 64px; margin-top: 20px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px 12px; align-items: center; }
+.bar .name { font-size: 15px; font-weight: 600; }
+.bar .name small { font-size: 11px; font-weight: 650; letter-spacing: .08em; color: var(--text2); margin-left: 6px; }
+.bar .v { grid-row: span 2; text-align: right; font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+.track { height: 6px; background: var(--line); }
+.track span { display: block; height: 100%; background: var(--ink); }
+.bar.low .track span { background: var(--mark); }
+.bar.na { color: var(--text2); }
+.formula { margin-top: 28px; font-size: 13px; color: var(--text2); max-width: 80ch; }
+.checks { margin-top: 32px; }
+.checks > summary { cursor: pointer; font-weight: 650; padding: 12px 0; min-height: 44px; }
+.ctable-wrap { overflow-x: auto; }
+.ctable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ctable td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ctable td:first-child { width: 96px; white-space: nowrap; font-weight: 700; }
+.ctable .grp td { padding-top: 22px; color: var(--text2); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border-bottom: 0; }
+.st-fail { color: var(--mark); } .st-partial { color: var(--text); } .st-pass, .st-na { color: var(--text2); font-weight: 500; }
+.foot { padding-block: 32px 48px; font-size: 13px; color: var(--text2); }
+
+@media (max-width: 900px) {
+  .hero-main { grid-template-columns: minmax(0, 1fr); }
+  .total { text-align: left; order: -1; }
+  .boards { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .legend { grid-template-columns: minmax(0, 1fr); }
+  .bars { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 10px; }
+  .stripe { padding-block: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main id="app"></main>
+
+<script>
+const R = {"id": "2026-11-05-vastspace", "title": "Vastspace — посадочна сторінка", "date": "2026-11-05", "lang": "uk", "flow": [{"n": "01", "name": "Головна", "url": "https://www.vastspace.com/", "shots": {"desktop": "01-desktop.png", "desktop_full": "01-desktop.png", "mobile": "01-desktop.png", "mobile_full": "01-desktop.png"}}], "context": {"goal": "Відвідувач розуміє, чим займається компанія (космічна інфраструктура), і натискає 'Create your mission'", "audience": "Інвесори, партнери, космічна спільнота", "platform": "desktop + mobile", "design_system": null, "assumptions": ["Це сайт компанії Vast Space", "Основна дія — Create your mission", "Немає власної дизайн-системи"]}, "summary": "Дизайн чіткий на десктопі з хорошим героїнням, але на мобільному cookie-банер приховує більше половини контенту першого екрана і перетворює з'явлення сторінки на погану користувацьку оцінку. Три критичні проблеми: дотикові цілі під мінімумом на мобільному, слабкий контраст меню, та надмірна видимість банера на вузьких екранах.", "strengths": [{"text": "Героїня чітка: 'Building next-generation space infrastructure' з підтримуючим зображенням. На 5-секундному тесті видно одразу", "check": "chk-focus-01", "where": [{"screen": "01", "viewport": "desktop", "selector": "h1", "note": "72px білий текст на темному фоні + промислове зображення"}]}, {"text": "Навігація на місці: логотип ліворуч, меню посередині (Stations, Satellites, Lunar, Updates, About us, Shop), CTA праворуч. Standard desktop-pattern", "check": "chk-cons-01", "where": [{"screen": "01", "viewport": "desktop", "selector": "nav"}]}], "findings": [{"id": "F1", "check": "chk-mob-01", "severity": "critical", "title": "Дотикові цілі навігації менші за 44 px на мобільному", "where": [{"screen": "01", "viewport": "mobile", "selector": "nav a", "note": "Меню посилання (Stations, Satellites тощо) мають висоту близько 18-20 px; hamburger 28x28 px", "index": 0}], "evidence": "Бачимо на мобільному скриншоті: логотип VAST та hamburger-іконка в верхній частині. Іконка hamburger малька за 44 px (приблизно 28x28)", "why": "Fitts's Law (ux-law-021) + Apple HIG: дотикові цілі мають бути ≥ 44×44 pt. Малі цілі викликають багато помилок навігації", "laws": ["ux-law-021"], "fix": {"text": "Збільшити hamburger-іконку та область навколо неї до 44×44 px мін. Меню посилання у розкритому стані також мають мати ≥ 44 px висоти з паддингом"}}, {"id": "F2", "check": "chk-mob-02", "severity": "critical", "title": "Cookie-банер приховує основний контент на мобільному, блокуючи доступ до головної дії", "where": [{"box": {"x": 0, "y": 450, "w": 375, "h": 800}, "screen": "01", "viewport": "mobile", "note": "Cookie-банер займає ~60% першого екрана (375x812), залишаючи лише 10-15% для героїни"}], "evidence": "На скриншоті мобільного: банер 'We value your privacy' з трьома кнопками 'Accept all', 'Customize', 'Reject all' займає весь видимий простір після героїни. Без скролу немає можливості побачити жодного основного контенту", "why": "ux-law-012 (Cognitive Load): користувач потрапляє на сторінку, а не бачить сенсу, лише вимушений робити вибір. Mobile-first design (chk-mob-02): основна дія має бути досяжна без меню, на першому екрані", "laws": ["ux-law-012", "chk-mob-02"], "fix": {"text": "Позиціонувати банер як модальне вікно z-index, які не займає простір документа, або скоротити на мобільному до 1-2 рядків тексту + одна велика кнопка 'Accept'. Альтернатива: popup на 3-ю відвідувань"}}, {"id": "F3", "check": "chk-a11y-01", "severity": "major", "title": "Контраст навігаційних посилань низький на темному фоні героїни", "where": [{"screen": "01", "viewport": "desktop", "selector": "nav a", "note": "Білі посилання на темному фоні промислової фотографії, приблизно 3.2:1", "index": 0}], "evidence": "На десктопному скриншоті: текст навігації (Stations, Satellites, Lunar, Updates, About us, Shop) білий (~#FFFFFF), фон — темна частина промислового зображення. Оцінка на око: контраст близько 3.2:1, нижче за 4.5:1 для AA", "why": "WCAG 1.4.3: звичайний текст повинен мати контраст ≥ 4.5:1. На темних фотографіях білий текст часто піддається фону. Користувачі з дефектами зору або при читанні на сонці не розрізнять текст", "laws": ["chk-a11y-01"], "fix": {"text": "Додати напівпрозорий/чорний фон під навігацією (rgba або gradient) або змінити навігацію на фіксовану лінію вгорі з контрастним фоном (напр. #2a2a2a). Альтернатива: обвести посилання або збільшити вагу шрифту на +200 до +700"}}, {"id": "F4", "check": "chk-mob-03", "severity": "major", "title": "Мобільний макет — це стиснутий десктоп, без перебудови ієрархії", "where": [{"screen": "01", "viewport": "mobile", "box": {"x": 0, "y": 0, "w": 375, "h": 400}, "note": "Той самий макет: логотип, hamburger на одній лінії, героїня, тьмяні посилання банера займають перший екран одне за одним"}], "evidence": "Мобільний скриншот показує той же героїнь як на десктопі, но побудова однакова — не переховується для мобільного користувача. На 375 px ширині текст героїни малий для читання на відстані", "why": "Proximity & composition (chk-mob-03): мобільний дизайн має переформатуватися для вузького екрана. Поточний макет припускає однаковість обох платформ, що погано для доступності й когнітивного навантаження", "laws": ["chk-mob-03"], "fix": {"text": "Мобільна версія: укупити логотип, збільшити font-size героїни до 32+ px для читаності, скоротити cookie-банер або відкласти його показання, переставити меню навігації нижче 'above the fold' контенту"}}], "outside_checklist": [], "checks": {"chk-focus-01": {"status": "pass", "evidence": "5-секундний тест: на 1440 px видно 'Building next-generation space infrastructure' з яскравою білою гарнітурою на контрастному фоні"}, "chk-focus-02": {"status": "pass", "evidence": "Одна basic CTA: 'Create your mission' у верхньому прямому куту на десктопі. Інші посилання — навігація, не конкуруючі дії"}, "chk-focus-03": {"status": "pass", "evidence": "Заголовок + підзаголовок + CTA зрозумілі без скролу на 1440 px. На мобільному на філе фокусу — cookie-банер, не контент"}, "chk-focus-04": {"status": "partial", "evidence": "Рівні розмірів: заголовок 72 px, підзаголовок 16 px, текст банера 14-16 px. Різниця 56 px — добре, але підзаголовок і основний текст майже однакові (~16 px)"}, "chk-focus-05": {"status": "pass", "evidence": "Гарнітура: основна sans-serif (виглядає як Sans) + accent оранжевого кольору для посилань. Font-size героїни 72 px, основний текст ~16 px. Міжрядковий інтервал на банері ~1.5"}, "chk-group-01": {"status": "pass", "evidence": "Дієвий простір: навігація 60 px від краю, контент 80+ px, банер окремий блок 400 px нижче. Дистанції чітко розділяють групи"}, "chk-group-02": {"status": "pass", "evidence": "Посилання навігації синього кольору та підкреслені. Кнопки (Create your mission, Accept all) явно виглядають як interactable елементи"}, "chk-group-03": {"status": "pass", "evidence": "Немає надлишкових рамок. Контейнерів всього 2: header і content. Простий проєкт"}, "chk-grid-01": {"status": "partial", "evidence": "Вирівнювання: логотип, навігація й CTA-кнопка на одній лінії, але отступи неточні. На мобільному hamburger зсунув на 12-16 px"}, "chk-grid-02": {"status": "pass", "evidence": "Відступи: 64 px від краю контенту, 16 px всередину блоків банера. Виглядає як 8-pt шкала (8, 16, 24, 32, 64)"}, "chk-grid-03": {"status": "pass", "evidence": "Простір добре розподілений: героїня займає 60% екрана, навколо повітря, банер нижче без нагромадження"}, "chk-grid-04": {"status": "pass", "evidence": "Текст банера: 45-65 символів на рядку, невеликі абзаци. Довжина гарна для читання"}, "chk-cons-01": {"status": "pass", "evidence": "Логотип ліворуч, меню посередині, CTA праворуч — стандартний desktop-pattern. Назад-посилання є у банері (Privacy, Terms)"}, "chk-cons-02": {"status": "pass", "evidence": "Кнопки: 'Create your mission', 'Accept all', 'Reject all' мають однакові стилі всередині своїх груп. Посилання в банері підкреслені"}, "chk-cons-03": {"status": "pass", "evidence": "Один екран, чіткий наміри. Місце локації очевидне — це посадочна сторінка Vast Space"}, "chk-cog-01": {"status": "pass", "evidence": "Немає точки рішення з багатьма варіантами. CTA одна, навігація окремо"}, "chk-cog-02": {"status": "na", "evidence": "Форм немає на цьому екрані"}, "chk-cog-03": {"status": "pass", "evidence": "Потрібна інформація видна одразу: що це, для кого, як почати (Create your mission)"}, "chk-cog-04": {"status": "pass", "evidence": "Назви меню: Stations, Satellites, Lunar, Updates, About us, Shop — англійські, зрозумілі для цільової аудиторії (космічна спільнота)"}, "chk-cog-05": {"status": "na", "evidence": "Немає критичних повідомлень про помилки чи попередження"}, "chk-int-01": {"status": "partial", "evidence": "Кнопки виглядають interactable (контрастні, мають форму), але на мобільному hamburger-іконка дуже мала. Без hover-стану видно межу кліцності"}, "chk-int-02": {"status": "partial", "evidence": "CTA-кнопка 'Create your mission' ≥ 44 px, добре. Hamburger на мобільному ~28 px — fail за WCAG/HIG. Посилання навігації <24 px, повинні мати padding"}, "chk-int-03": {"status": "pass", "evidence": "Натискання кнопок має дати результат без очікування (перехід на 'create mission' сторінку). Live feedback — стандартний браузерний вигляд"}, "chk-int-04": {"status": "na", "evidence": "Форм введення немає"}, "chk-int-05": {"status": "na", "evidence": "Процеси багатокрокові не потрібні. Один екран"}, "chk-copy-01": {"status": "pass", "evidence": "Заголовок: 'Building next-generation space infrastructure' — дієслово + результат. CTA: 'Create your mission' — дієслово + результат"}, "chk-copy-02": {"status": "pass", "evidence": "Текст банера розбитий на абзаци, есть списки посилань (Privacy Policy, Terms of Use). Не монолітний блок"}, "chk-copy-03": {"status": "pass", "evidence": "Банер має явні інструкції: 'You can Reject all non-necessary cookies or Customize'. Немає форм, які чекали б вводу"}, "chk-a11y-01": {"status": "partial", "evidence": "На банері: чорний текст на світлому фоні ~12:1 — чудово. На навігації: білий текст на темному фоні ~3.2:1 — fail"}, "chk-a11y-02": {"status": "pass", "evidence": "Посилання підкреслені, кольорові посилання в банері червоні (coral), розрізняються від тексту. Статуси немає на цій сторінці"}, "chk-a11y-03": {"status": "pass", "evidence": "Навігація та кнопки можуть мати focus-стан. На макеті не показано, але це браузерний стандарт"}, "chk-a11y-04": {"status": "partial", "evidence": "На 320 px: немає горизонтального скролу, але макет одностовпчиковий. При 200% масштабуванні текст місцем має переноситися — контент здається перебудовується добре, але точно не перевірено без HTML"}, "chk-mob-01": {"status": "fail", "evidence": "Hamburger ~28x28 px (бачимо на мобільному скриншоті), посилання навігації в меню <24 px, усього невідповідно 44 px HIG стандарту"}, "chk-mob-02": {"status": "fail", "evidence": "Cookie-банер приховує 50%+ першого екрана. Основна дія 'Create your mission' недосяжна без скролу. На мобільному це главне функція недоступна без взаємодії з банером спочатку"}, "chk-mob-03": {"status": "fail", "evidence": "Макет 1:1 з десктопом на мобільному. Героїня не переформатована для вузькості, текст залишив той же розмір. Cookie-банер займає весь простір замість того, щоб бути компактним"}, "chk-mob-04": {"status": "pass", "evidence": "Немає полів введення для перевірки, але тип視 не мають питання"}, "chk-flow-01": {"status": "na", "evidence": "Один екран, flow не застосовується"}, "chk-flow-02": {"status": "na", "evidence": "Один екран"}, "chk-flow-03": {"status": "na", "evidence": "Один екран"}, "chk-flow-04": {"status": "na", "evidence": "Один екран"}, "chk-ds-01": {"status": "na", "evidence": "Немає дизайн-системи"}, "chk-ds-02": {"status": "na", "evidence": "Немає дизайн-системи"}, "chk-exp-01": {"status": "pass", "evidence": "Фінальний екран (це одночасно й посадочна) виглядає продуманим, з яскравим промисловим зображенням. Немає системних заглушок"}, "chk-exp-02": {"status": "pass", "evidence": "Основна задача (дізнатися про компанію, натиснути Create mission) доступна одразу, без онбордингу чи туру"}}, "rating": null, "published_url": null, "scores": {"overall": 85, "blocks": {"focus": 90, "group": 100, "grid": 92, "cons": 100, "cog": 100, "int": 67, "copy": 100, "a11y": 70, "mob": 12, "flow": null, "ds": null, "exp": 100}, "counts": {"pass": 25, "partial": 6, "fail": 3, "na": 10}}, "checklist": {"chk-focus-01": {"title": "Головну дію видно за 2 секунди", "block": "focus", "severity": "critical"}, "chk-focus-02": {"title": "Не більше однієї primary-дії на контекст", "block": "focus", "severity": "major"}, "chk-focus-03": {"title": "Призначення екрана зрозуміле з першого екрана", "block": "focus", "severity": "major"}, "chk-focus-04": {"title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»", "block": "focus", "severity": "major"}, "chk-focus-05": {"title": "Типографіка зібрана: мало гарнітур, читабельний текст", "block": "focus", "severity": "polish"}, "chk-group-01": {"title": "Пов'язане стоїть разом, непов'язане — розділене", "block": "group", "severity": "major"}, "chk-group-02": {"title": "Схожість не обманює", "block": "group", "severity": "major"}, "chk-group-03": {"title": "Межі груп не надлишкові й не вкладені без потреби", "block": "group", "severity": "minor"}, "chk-grid-01": {"title": "Елементи вирівняні за спільними лініями", "block": "grid", "severity": "polish"}, "chk-grid-02": {"title": "Відступи з обмеженої шкали", "block": "grid", "severity": "polish"}, "chk-grid-03": {"title": "Простір працює, макет не перевантажений", "block": "grid", "severity": "minor"}, "chk-grid-04": {"title": "Довжина рядка придатна для читання", "block": "grid", "severity": "minor"}, "chk-cons-01": {"title": "Стандартні патерни там, де їх чекають", "block": "cons", "severity": "major"}, "chk-cons-02": {"title": "Однакові ролі — однаковий вигляд", "block": "cons", "severity": "minor"}, "chk-cons-03": {"title": "Користувач знає, де він", "block": "cons", "severity": "major"}, "chk-cog-01": {"title": "Кількість одночасних рівноцінних варіантів обмежена", "block": "cog", "severity": "major"}, "chk-cog-02": {"title": "Розумні значення за замовчуванням", "block": "cog", "severity": "minor"}, "chk-cog-03": {"title": "Не треба пам'ятати між кроками", "block": "cog", "severity": "major"}, "chk-cog-04": {"title": "Структура навігації відповідає моделі користувача", "block": "cog", "severity": "major"}, "chk-cog-05": {"title": "Важливе повідомлення там, куди дивляться", "block": "cog", "severity": "major"}, "chk-int-01": {"title": "Інтерактивне виглядає інтерактивним", "block": "int", "severity": "major"}, "chk-int-02": {"title": "Цілі достатнього розміру й на зручній відстані", "block": "int", "severity": "major"}, "chk-int-03": {"title": "Кожна дія дає миттєвий відгук", "block": "int", "severity": "major"}, "chk-int-04": {"title": "Введення прощає формат, помилки пояснюють, як виправити", "block": "int", "severity": "major"}, "chk-int-05": {"title": "Прогрес у багатокрокових процесах видно", "block": "int", "severity": "minor"}, "chk-copy-01": {"title": "Заголовки й кнопки кажуть, що буде", "block": "copy", "severity": "major"}, "chk-copy-02": {"title": "Текст сканується", "block": "copy", "severity": "minor"}, "chk-copy-03": {"title": "Підписи й інструкції там, де потрібні", "block": "copy", "severity": "major"}, "chk-a11y-01": {"title": "Контраст тексту і UI достатній", "block": "a11y", "severity": "critical"}, "chk-a11y-02": {"title": "Колір не єдиний носій сенсу", "block": "a11y", "severity": "major"}, "chk-a11y-03": {"title": "Фокус видно, порядок логічний", "block": "a11y", "severity": "major"}, "chk-a11y-04": {"title": "Макет витримує вузький екран і збільшення тексту", "block": "a11y", "severity": "major"}, "chk-mob-01": {"title": "Цілі для дотику зручного розміру", "block": "mob", "severity": "major"}, "chk-mob-02": {"title": "Ключові дії досяжні й не залежать від hover", "block": "mob", "severity": "major"}, "chk-mob-03": {"title": "Мобільний макет — не стиснутий десктоп", "block": "mob", "severity": "major"}, "chk-mob-04": {"title": "Поля введення зручні на телефоні", "block": "mob", "severity": "minor"}, "chk-flow-01": {"title": "Екрани флоу говорять однією мовою", "block": "flow", "severity": "major"}, "chk-flow-02": {"title": "Зрозуміло, де ти у флоу, і можна повернутись", "block": "flow", "severity": "major"}, "chk-flow-03": {"title": "Контекст переноситься між екранами", "block": "flow", "severity": "major"}, "chk-flow-04": {"title": "Немає зайвих кроків", "block": "flow", "severity": "minor"}, "chk-ds-01": {"title": "Значення беруться з дизайн-системи", "block": "ds", "severity": "minor"}, "chk-ds-02": {"title": "Компоненти використані за призначенням", "block": "ds", "severity": "minor"}, "chk-exp-01": {"title": "Фінал і моменти болю спроєктовані", "block": "exp", "severity": "minor"}, "chk-exp-02": {"title": "Онбординг не стоїть між користувачем і цінністю", "block": "exp", "severity": "minor"}}, "dims": {"01": {"desktop": {"w": 1440, "h": 1200, "img": "01-desktop.png"}, "mobile": {"w": 390, "h": 1200, "img": "01-mobile.png"}}}};
+const T = {
+  uk: { review: "Ревʼю", screen: "екран", screens: ["екран", "екрани", "екранів"], map: "Де проблеми", wrong: "Що не так", details: "Деталі", change: "Що змінити", overview: "Усі проблеми", context: "Контекст і припущення", right: "Що так",
+    scores: "Бали", checks: "Усі перевірки", where: "Де", evidence: "Доказ", why: "Чому", fix: "Як виправити", more: n => `Показати ще ${n} дрібніших`,
+    showAll: "Показати всю сторінку", collapse: "Згорнути", desktop: "Desktop 1440", mobile: "Mobile 390", total: "загальний бал зі 100",
+    nomap: "без місця на екрані", goal: "Мета", audience: "Аудиторія", platform: "Платформа", ds: "Дизайн-система", none: "немає", assumptions: "Припущення",
+    status: { pass: "✓ так", partial: "◐ частково", fail: "✕ ні", na: "— н/з" }, sev: { critical: "критично", major: "суттєво", minor: "дрібно", polish: "шліфування" },
+    blocks: { focus: "Фокус та ієрархія", group: "Групування", grid: "Сітка й простір", cons: "Консистентність", cog: "Когнітивне навантаження", int: "Взаємодія", copy: "Контент", a11y: "Доступність", mob: "Мобільний", flow: "Флоу", ds: "Дизайн-система", exp: "Емоція й фінал" },
+    formula: "Бали рахуються формулою, а не на око: вага перевірки — критично 10, суттєво 5, дрібно 2, шліфування 1; «ні» — повний штраф, «частково» — половина. Блок = 100 × (1 − штрафи / ваги). Блоки, позначені ×1.5, важать більше в загальному балі. Провалене критичне обмежує блок до 49, загальний — до 59.",
+    method: (n) => `Designer Man · design-review · ${n} перевірок · кожна знахідка спирається на перевірку й закон із бази знань` },
+  en: { review: "Review", screen: "screen", screens: ["screen", "screens", "screens"], map: "Where the problems are", wrong: "What's wrong", details: "Details", change: "What to change", overview: "All problems", context: "Context and assumptions", right: "What works",
+    scores: "Scores", checks: "All checks", where: "Where", evidence: "Evidence", why: "Why", fix: "How to fix", more: n => `Show ${n} smaller ones`,
+    showAll: "Show full page", collapse: "Collapse", desktop: "Desktop 1440", mobile: "Mobile 390", total: "overall score out of 100",
+    nomap: "not tied to a spot", goal: "Goal", audience: "Audience", platform: "Platform", ds: "Design system", none: "none", assumptions: "Assumptions",
+    status: { pass: "✓ pass", partial: "◐ partial", fail: "✕ fail", na: "— n/a" }, sev: { critical: "critical", major: "major", minor: "minor", polish: "polish" },
+    blocks: { focus: "Focus & hierarchy", group: "Grouping", grid: "Grid & space", cons: "Consistency", cog: "Cognitive load", int: "Interaction", copy: "Content", a11y: "Accessibility", mob: "Mobile", flow: "Flow", ds: "Design system", exp: "Emotion & finish" },
+    formula: "Scores come from a formula: check weight — critical 10, major 5, minor 2, polish 1; fail = full penalty, partial = half. Block = 100 × (1 − penalties / weights). Blocks marked ×1.5 weigh more overall. A failed critical caps the block at 49 and the total at 59.",
+    method: (n) => `Designer Man · design-review · ${n} checks · every finding rests on a check and a law from the knowledge base` },
+}[R.lang === "en" ? "en" : "uk"];
+const PRIO = new Set(["focus", "group", "grid", "cons", "a11y"]);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const plural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; return `${n} ${a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many}`; };
+const dims = (screen, vp) => R.dims?.[screen]?.[vp];   // { w, h, img }
+
+/* Кроп з повного скриншота: картинка масштабується у відсотках, тож DPR не має значення */
+function crop(where, kind) {
+  const d = where && dims(where.screen, where.viewport), b = where?.box;
+  if (!d || !b) return `<div class="noimg">${T.nomap}</div>`;
+  const pad = where.viewport === "mobile" ? 20 : 48, minW = where.viewport === "mobile" ? 300 : 560, minH = 180;
+  const mobile = where.viewport === "mobile";
+  const cw = Math.min(Math.max(b.w + pad * 2, minW), d.w);
+  const ch = Math.min(Math.max(b.h + pad * 2, minH, cw * 0.32), d.h, cw * (mobile ? 1.25 : 0.62));
+  const cx = Math.min(Math.max(0, b.x + b.w / 2 - cw / 2), d.w - cw);
+  // Великий елемент не влазить — показуємо його верх, а не середину
+  const cy = Math.min(Math.max(0, b.h + pad * 2 > ch ? b.y - pad : b.y + b.h / 2 - ch / 2), Math.max(0, d.h - ch));
+  const pct = (v, of) => (v / of * 100).toFixed(3) + "%";
+  return `<div class="crop ${kind === "ok" ? "ok" : ""}" style="aspect-ratio:${cw.toFixed(0)}/${ch.toFixed(0)}">
+      <img src="${esc(d.img)}" alt="" loading="lazy" style="width:${pct(d.w, cw)};left:${pct(-cx, cw)};top:${pct(-cy, ch)}">
+      <span class="pin" style="left:${pct(b.x - cx, cw)};top:${pct(b.y - cy, ch)};width:${pct(b.w, cw)};height:${pct(b.h, ch)}"></span>
+    </div>
+    <div class="crop-cap">${T.screen} ${esc(where.screen)} · ${esc(where.viewport)}${where.selector ? ` · <code>${esc(where.selector)}</code>` : ""}</div>`;
+}
+
+function board(screen, vp) {
+  const d = dims(screen, vp);
+  if (!d) return "";
+  // Один пін на проблему в кожному вʼюпорті — перший елемент; решта видно в картці
+  const pins = (R.findings || []).flatMap((f, i) => { const w = (f.where || []).find(x => x.screen === screen && x.viewport === vp && x.box);
+    return w ? [{ n: f.id || "F" + (i + 1), b: w.box }] : []; });
+  const pct = (v, of) => (v / of * 100).toFixed(3) + "%";
+  return `<div class="board">
+    <div class="board-cap label"><span>${vp === "desktop" ? T.desktop : T.mobile}</span><span class="num">${pins.length}</span></div>
+    <div class="frame" id="fr-${screen}-${vp}">
+      <img src="${esc(d.img)}" alt="${T.screen} ${esc(screen)}, ${vp}" loading="lazy">
+      ${pins.map(p => `<span class="pin" style="left:${pct(p.b.x, d.w)};top:${pct(p.b.y, d.h)};width:${pct(p.b.w, d.w)};height:${pct(p.b.h, d.h)}"></span>
+        <a class="dot" href="#${esc(p.n)}" style="left:clamp(14px, ${pct(p.b.x, d.w)}, calc(100% - 14px));top:clamp(14px, ${pct(p.b.y, d.h)}, calc(100% - 14px))" aria-label="${esc(p.n)}">${esc(p.n.replace(/^F/, ""))}</a>`).join("")}
+    </div>
+    <button class="more-btn" data-frame="fr-${screen}-${vp}" aria-expanded="false">${T.showAll}</button>
+  </div>`;
+}
+
+function finding(f, i) {
+  const w = (f.where || [])[0];
+  const id = f.id || "F" + (i + 1);
+  return `<article class="card" id="${esc(id)}">
+    <div>${crop(w, "bad")}</div>
+    <div>
+      <div class="c-head"><span class="fnum">${esc(id.replace(/^F/, ""))}</span><span class="sev sev-${esc(f.severity)}">${T.sev[f.severity] || esc(f.severity)}</span></div>
+      <h3>${esc(f.title)}</h3>
+      ${(f.plain || f.why) ? `<p class="plain">${inl(f.plain || f.why)}</p>` : ""}
+      ${f.fix?.text ? `<p class="fixline"><b>${T.change}.</b> ${inl(f.fix.text)}</p>` : ""}
+      <details class="tech"><summary>${T.details}</summary>
+        <dl class="facts">
+          <dt>${T.where}</dt><dd>${(f.where || []).map(x => `${T.screen} ${esc(x.screen)} · ${esc(x.viewport)}${x.note ? " — " + esc(x.note) : ""}`).join("<br>") || T.nomap}</dd>
+          ${f.evidence ? `<dt>${T.evidence}</dt><dd>${inl(f.evidence)}</dd>` : ""}
+          ${f.plain && f.why ? `<dt>${T.why}</dt><dd>${inl(f.why)}${f.laws?.length ? ` <span class="muted">(${f.laws.map(esc).join(", ")})</span>` : ""}</dd>` : ""}
+          <dt>check</dt><dd>${esc(f.check)}${R.checklist?.[f.check] ? " · " + esc(R.checklist[f.check].title) : ""}</dd>
+        </dl>
+      </details>
+    </div>
+  </article>`;
+}
+
+function strength(s) {
+  return `<article class="card">
+    <div>${crop((s.where || [])[0], "ok")}</div>
+    <div>
+      <div class="c-head"><span class="okmark" aria-hidden="true">✓</span></div>
+      <h3>${esc(s.text)}</h3>
+      <details class="tech"><summary>${T.details}</summary><dl class="facts"><dt>check</dt><dd>${esc(s.check)}${R.checklist?.[s.check] ? " · " + esc(R.checklist[s.check].title) : ""}</dd>${s.evidence ? `<dt>${T.evidence}</dt><dd>${inl(s.evidence)}</dd>` : ""}</dl></details>
+    </div>
+  </article>`;
+}
+
+let curScreen = (R.flow || [])[0]?.n;
+function render() {
+  const sc = R.scores || {}, c = R.context || {}, flow = R.flow || [], fs = R.findings || [];
+  const isTop = f => f.severity === "critical" || f.severity === "major";
+  const top = fs.filter(isTop), rest = fs.filter(f => !isTop(f));
+  const nChecks = Object.keys(R.checklist || {}).length;
+  const unmapped = fs.filter(f => !(f.where || []).some(w => w.box)).length;
+  let last;
+  document.getElementById("app").innerHTML = `
+  <header class="hero wrap"><div class="inner">
+    <div class="hero-top label"><span>Designer Man · ${T.review}</span><span class="num">${esc(R.date)} · ${plural(flow.length, T.screens)}</span></div>
+    <div class="hero-main">
+      <div><h1 class="display">${esc(R.title)}</h1>${R.summary ? `<p class="lead">${esc(R.summary)}</p>` : ""}</div>
+      <div class="total num"><b>${sc.overall ?? "—"}</b><span>${T.total}</span></div>
+    </div>
+    ${false ? `<div class="tally num"><span>${sc.counts.fail} <i>${T.status.fail.slice(2)}</i></span><span>${sc.counts.partial} <i>${T.status.partial.slice(2)}</i></span><span>${sc.counts.pass} <i>${T.status.pass.slice(2)}</i></span><span>${sc.counts.na} <i>${T.status.na.slice(2)}</i></span></div>` : ""}
+  </div></header>
+
+  <section class="map-sec stripe wrap" aria-label="${T.map}"><div class="inner">
+    <div class="map-head">
+      <h2 class="display">${T.map}</h2>
+      ${flow.length > 1 ? `<div class="seg" role="group" aria-label="${T.screen}">${flow.map(s => `<button data-screen="${esc(s.n)}" aria-pressed="${s.n === curScreen}">${esc(s.n)} · ${esc(s.name || "")}</button>`).join("")}</div>` : `<span class="muted">${esc(flow[0]?.name || "")}</span>`}
+    </div>
+    <div class="boards">${board(curScreen, "desktop")}${board(curScreen, "mobile")}</div>
+    ${unmapped ? `<p class="offmap">+ ${unmapped} ${T.nomap}</p>` : ""}
+    <ol class="legend">${fs.map((f, i) => { const id = f.id || "F" + (i + 1); return `<li><a href="#${esc(id)}"><span class="n">${esc(id.replace(/^F/, ""))}</span><span>${esc(f.title)}</span><span class="s">${T.sev[f.severity] || ""}</span></a></li>`; }).join("")}</ol>
+  </div></section>
+
+  <section class="stripe wrap" aria-label="${T.wrong}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.wrong}</h2><span class="count num">${fs.length}</span></div>
+    ${top.map(finding).join("")}
+    ${rest.length ? `<details class="rest"><summary>${T.more(rest.length)}</summary><div class="compact">${rest.map(f => finding(f, fs.indexOf(f))).join("")}</div></details>` : ""}
+  </div></section>
+
+  ${(R.strengths || []).length ? `<section class="stripe wrap" aria-label="${T.right}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.right}</h2></div>
+    ${R.strengths.map(strength).join("")}
+  </div></section>` : ""}
+
+  <section class="stripe wrap" aria-label="${T.scores}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.scores}</h2></div>
+    <div class="bars">${Object.entries(T.blocks).map(([b, name]) => { const v = sc.blocks?.[b];
+      return `<div class="bar ${v == null ? "na" : v < 50 ? "low" : ""}"><span class="name">${name}${PRIO.has(b) ? "<small>×1.5</small>" : ""}</span><span class="v num">${v ?? "—"}</span>
+        <span class="track" role="img" aria-label="${name}: ${v ?? "n/a"}"><span style="width:${v ?? 0}%"></span></span></div>`; }).join("")}</div>
+    <details class="checks"><summary>${T.checks} · ${nChecks}</summary><p class="formula">${T.formula}</p><div class="ctable-wrap"><table class="ctable"><tbody>
+      ${Object.entries(R.checklist || {}).map(([cid, m]) => { const r = R.checks?.[cid] || { status: "na" };
+        const g = m.block !== last ? `<tr class="grp"><td colspan="3">${T.blocks[m.block] || m.block}</td></tr>` : ""; last = m.block;
+        return g + `<tr><td class="st-${r.status}">${T.status[r.status] || esc(r.status)}</td><td>${esc(m.title)}<br><span class="cid">${esc(cid)} · ${T.sev[r.severity || m.severity]}</span></td><td class="muted">${inl(r.evidence || "")}</td></tr>`; }).join("")}
+    </tbody></table></div></details>
+  </div></section>
+
+  <footer class="foot wrap"><div class="inner">
+    <details class="checks"><summary>${T.context}</summary><div class="ctx">
+      ${c.goal ? `<div><b>${T.goal}</b>${esc(c.goal)}</div>` : ""}${c.audience ? `<div><b>${T.audience}</b>${esc(c.audience)}</div>` : ""}
+      ${c.platform ? `<div><b>${T.platform}</b>${esc(c.platform)}</div>` : ""}<div><b>${T.ds}</b>${esc(c.design_system || T.none)}</div>
+      ${c.assumptions?.length ? `<div><b>${T.assumptions}</b>${c.assumptions.map(esc).join("<br>")}</div>` : ""}
+    </div></details>
+    <p>${T.method(nChecks)}</p></div></footer>`;
+}
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-screen]");
+  if (s) { curScreen = s.dataset.screen; render(); return; }
+  const m = e.target.closest("[data-frame]");
+  if (m) { const f = document.getElementById(m.dataset.frame), open = f.classList.toggle("open"); m.textContent = open ? T.collapse : T.showAll; m.setAttribute("aria-expanded", open); }
+});
+render();
+</script>

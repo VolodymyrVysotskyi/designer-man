@@ -108,7 +108,32 @@ async function openPage(b, url, vp) {
     }
     scrollTo(0, 0); return 1;
   })()` }), 30000);
-  await sleep(2500); // інтро-анімації першого екрана
+  await sleep(1000);
+  // Інтро-анімації: чекаємо (≤ 12 с), поки текст першого екрана стане видимим (opacity ≥ 0.95 з предками, не зсунутий за межі екрана),
+  // і ще 700 мс на завершення переходів. Фіксований sleep знімав сторінку до появи hero-тексту.
+  await within(S("Runtime.evaluate", { awaitPromise: true, expression: `(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const visible = el => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) return false;
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) < 0.95) return false;
+      }
+      return true;
+    };
+    const ready = () => {
+      const heads = [...document.querySelectorAll("h1, h2, main p")].filter(e => e.textContent.trim());
+      const inFold = heads.filter(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width > 0; });
+      return !inFold.length ? true : inFold.every(visible);
+    };
+    // Плавна прокрутка (Lenis тощо) повертається вгору повільно: тиснемо scrollTo, поки не опинимось нагорі
+    const t1 = Date.now();
+    while (Date.now() - t1 < 6000 && scrollY > 1) { document.documentElement.style.scrollBehavior = "auto"; scrollTo({ top: 0, behavior: "instant" }); await wait(200); }
+    const t0 = Date.now();
+    while (Date.now() - t0 < 12000 && !ready()) await wait(250);
+    await wait(700); return 1;
+  })()` }), 15000);
   const evalJs = async expr => (await S("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true })).result.value;
   const shot = async clip => Buffer.from((await S("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 }, captureBeyondViewport: true } : {}) })).data, "base64");
   return { S, evalJs, shot, close: () => b.send("Target.closeTarget", { targetId }) };

@@ -860,7 +860,14 @@
       "evidence": "Онбордингу немає, основний шлях відкритий; cookie-банер не блокує сторінку."
     }
   },
-  "rating": null,
+  "rating": {
+    "score": null,
+    "design": 4,
+    "informativeness": 3,
+    "extra": "",
+    "missing": "",
+    "date": "2026-11-05"
+  },
   "scores": {
     "overall": 75,
     "blocks": {

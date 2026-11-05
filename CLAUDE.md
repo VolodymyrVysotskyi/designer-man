@@ -12,4 +12,8 @@
 - Не вигадувати джерела й цифри. Немає джерела — немає запису.
 
 ## Теми (principles/)
-visual-hierarchy, typography, color, layout-spacing, interaction, forms, navigation, accessibility, motion, design-systems, ux-writing, ai-ux, mobile, data-viz, research-methods
+**Фундамент:** composition, gestalt, laws-of-ux
+**Теми:** visual-hierarchy, typography, color, layout-spacing, interaction, forms, navigation, accessibility, motion, design-systems, ux-writing, ai-ux, mobile, data-viz, research-methods
+
+## Рутина
+Щодня о 9:00 — дайджест у inbox (scheduled task `designer-man-daily-digest`). Неділя — додатково курація.

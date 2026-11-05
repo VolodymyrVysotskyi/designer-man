@@ -4,6 +4,7 @@
 Запуск з кореня репозиторію:  python3 viewer/build.py
 Без залежностей. Дані вбудовуються в HTML, тож файл відкривається напряму (file://).
 """
+import argparse
 import json
 import re
 from datetime import datetime
@@ -91,13 +92,18 @@ def doc(path: Path, slug: str, title: str) -> dict:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Збирає вʼювер бази знань")
+    ap.add_argument("--public", action="store_true", help="без ревʼю (для публічного деплою)")
+    ap.add_argument("--out", type=Path, default=OUT, help="куди писати index.html")
+    args = ap.parse_args()
+
     topics = [parse_principles(p) for p in sorted((KNOW / "principles").glob("*.md"))]
     order = {s: i for i, s in enumerate(FOUNDATION)}
     topics.sort(key=lambda t: (t["kind"] != "foundation", order.get(t["slug"], 99), t["slug"]))
     topics += [parse_principles(p, "checks") for p in sorted((KNOW / "checks").glob("*.md"))]
 
     reviews = []
-    for p in sorted((ROOT / "reviews").glob("*/review.json"), reverse=True):
+    for p in ([] if args.public else sorted((ROOT / "reviews").glob("*/review.json"), reverse=True)):
         r = json.loads(p.read_text(encoding="utf-8"))
         r["base"] = f"../reviews/{p.parent.name}/"
         reviews.append(r)
@@ -112,13 +118,14 @@ def main() -> None:
         doc(ROOT / "ROADMAP.md", "roadmap", "Roadmap"),
         doc(ROOT / "README.md", "about", "Про проєкт"),
     ]
-    data = {"built": datetime.now().strftime("%Y-%m-%d %H:%M"), "topics": topics, "inbox": inbox, "docs": docs, "reviews": reviews}
+    data = {"built": datetime.now().strftime("%Y-%m-%d %H:%M"), "topics": topics, "inbox": inbox, "docs": docs, "reviews": reviews, "public": args.public}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/null", payload)
-    OUT.write_text(html, encoding="utf-8")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(html, encoding="utf-8")
 
     n = sum(len(t["entries"]) for t in topics)
-    print(f"viewer/index.html — тем: {len(topics)}, записів: {n}, дайджестів: {len(inbox)}, ревʼю: {len(reviews)}")
+    print(f"{args.out.relative_to(ROOT) if args.out.is_relative_to(ROOT) else args.out} — тем: {len(topics)}, записів: {n}, дайджестів: {len(inbox)}, ревʼю: {len(reviews)}")
 
 
 if __name__ == "__main__":

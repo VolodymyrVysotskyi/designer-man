@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Designer Man design review of a web or mobile-web interface — a live URL or local HTML, one screen or a multi-screen flow. Captures desktop and mobile screenshots, measures the DOM, runs the fixed checklist in knowledge/checks/review-core.md, scores blocks 0–100 by formula and writes an HTML report into the Designer Man viewer with code fixes (before/after shots only on request). Use when the user asks to review, critique or audit a design, page, flow or prototype ("зроби ревʼю", "оціни дизайн", "review this page").
+description: Designer Man design review of a web or mobile-web interface — a live URL or local HTML, one screen or a multi-screen flow. Captures desktop and mobile screenshots, measures the DOM, runs the fixed checklist in knowledge/checks/review-core.md, scores blocks 0–100 by formula and writes an HTML report into the Designer Man viewer focused on what works and what does not (code fixes and before/after shots only on request). Use when the user asks to review, critique or audit a design, page, flow or prototype ("зроби ревʼю", "оціни дизайн", "review this page").
 ---
 
 # Design review
@@ -63,14 +63,13 @@ node agent/skills/design-review/capture.mjs shots --out reviews/<YYYY-MM-DD>-<sl
 - Сортування: серйозність (critical → polish), далі блоки, які користувач поставив у пріоритет (за замовчуванням візуальна якість і доступність), далі порядок блоків.
 - Знахідка = одна проблема = одне виправлення.
 
-**Виправлення:**
-- Для кожної знахідки дай **код**: CSS чи HTML з конкретними значеннями (px, hex, текст кнопки), а не «збільш відступ».
-- Скриншоти «до/після» — **тільки за запитом користувача** («покажи після для F1, F3»). За замовчуванням у звіті лише код. На запит:
-  ```bash
-  node agent/skills/design-review/capture.mjs fix --out reviews/<id> --name F1 --css /tmp/F1.css --selector "<css>" [--mobile] <екран>
-  ```
-  Подивись на результат (Read). Якщо «після» не стало краще, виправ CSS, а не текст знахідки. Додай `before`/`after` у знахідку й перезбери вʼювер.
-- Наприкінці звіту в чаті одним рядком запропонуй: «Можу показати "після" для F…».
+**Виправлення — вторинне.** Звіт насамперед відповідає на «що так і що не так». До кожної знахідки — один рядок «як виправити» словами, з конкретним значенням, якщо воно очевидне (наприклад, «ціль ≥ 44 px», «контраст ≥ 4.5:1»). **Без коду.**
+
+Код (CSS/HTML) і скриншоти «до/після» — **тільки за запитом користувача** («дай код для F2», «покажи після для F1»). Для «після»:
+```bash
+node agent/skills/design-review/capture.mjs fix --out reviews/<id> --name F1 --css /tmp/F1.css --selector "<css>" [--mobile] <екран>
+```
+Подивись на результат (Read). Якщо «після» не стало краще, виправ CSS, а не текст знахідки. Додай `fix.code`, `before` і `after` у знахідку й перезбери вʼювер.
 
 ## 5. Бали — тільки за формулою
 
@@ -82,7 +81,7 @@ node agent/skills/design-review/capture.mjs shots --out reviews/<YYYY-MM-DD>-<sl
 
 Бали рахує скрипт, а не ти: `python3 agent/skills/design-review/score.py reviews/<id>/review.json` запише `scores` у файл.
 
-## 6. Сильні сторони — 2–3
+## 6. Що так — 2–3 пункти
 
 Тільки ті, що спираються на `pass` конкретної перевірки, з її id. Не компліменти, а факти, які варто зберегти при правках.
 
@@ -96,7 +95,7 @@ python3 viewer/build.py
 open "viewer/index.html#/r/<id>"
 ```
 
-У чаті дай коротко: загальний бал, топ-3 знахідки одним рядком кожна, посилання на звіт і пропозицію показати «після» для critical/major.
+У чаті дай коротко: загальний бал, що так (1–2 рядки), що не так (топ-3 знахідки одним рядком кожна) і посилання на звіт. Код чи «після» — лише якщо попросять.
 
 ## 8. Оцінка звіту
 

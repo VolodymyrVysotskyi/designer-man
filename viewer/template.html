@@ -526,7 +526,7 @@ function findingHTML(f, r) {
     ${where ? `<div class="f-row"><span>Де</span><span>${where}</span></div>` : ""}
     ${f.evidence ? `<div class="f-row"><span>Доказ</span><span>${mdInline(f.evidence)}</span></div>` : ""}
     ${f.why ? `<div class="f-row"><span>Чому</span><span>${mdInline(f.why)}${f.laws?.length ? ` <span class="muted">(${f.laws.map(entryLink).join(", ")})</span>` : ""}</span></div>` : ""}
-    ${f.fix ? `<div class="f-row"><span>Виправити</span><span>${mdInline(f.fix.text || "")}</span></div>
+    ${f.fix ? `<div class="f-row"><span>Як виправити</span><span>${mdInline(f.fix.text || "")}</span></div>
       ${f.fix.code ? `<pre class="code"><code>${esc(f.fix.code)}</code></pre>` : ""}` : ""}
     ${f.before || f.after ? `<div class="ba">${img(f.before, "До")}${img(f.after, "Після")}</div>` : ""}
   </article>`;
@@ -568,10 +568,10 @@ function pageReview(id) {
         <a href="${r.base}${esc(s.shots?.mobile_full || s.shots?.mobile)}" target="_blank" rel="noopener"><img src="${r.base}${esc(s.shots?.mobile)}" alt="Екран ${esc(s.n)}, mobile" loading="lazy"></a>
       </div>`).join("")}
 
-    ${r.strengths?.length ? `<h2 class="label group-h">Що працює — зберегти</h2>
+    ${r.strengths?.length ? `<h2 class="label group-h">Що так</h2>
       <ul class="md" style="margin-top:12px">${r.strengths.map(s => `<li>${esc(s.text)} <span class="muted">(${entryLink(s.check)})</span></li>`).join("")}</ul>` : ""}
 
-    <h2 class="label group-h">Знахідки · ${findings.length}</h2>
+    <h2 class="label group-h">Що не так · ${findings.length}</h2>
     ${top.map(f => findingHTML(f, r)).join("") || `<p class="muted">Жодна перевірка не провалена.</p>`}
     ${rest.length ? `<details class="more"><summary>Ще ${plural(rest.length, "знахідка", "знахідки", "знахідок")}</summary>${rest.map(f => findingHTML(f, r)).join("")}</details>` : ""}
 

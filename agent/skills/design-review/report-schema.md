@@ -34,8 +34,8 @@
       "evidence": "measure: targets.smallerThan24 → a.nm 69×15",
       "why": "Fitts (ux-law-021): мала ціль — довше влучати і більше промахів. HIG вимагає 44 pt.",
       "laws": ["ux-law-021"],
-      "fix": { "text": "Збільшити зону натискання до 44 px без зміни вигляду.", "lang": "css",
-               "code": ".nm { display:inline-flex; align-items:center; min-height:44px; }" },
+      "fix": { "text": "Зона натискання логотипа ≥ 44 px заввишки, вигляд той самий." },   // один рядок словами
+      // "fix.code", "before", "after" — лише якщо користувач попросив
       "before": "F1-before.png",                 // лише якщо користувач попросив «після»; capture.mjs fix
       "after": "F1-after.png"
     }

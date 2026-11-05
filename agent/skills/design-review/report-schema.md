@@ -1,0 +1,56 @@
+# review.json — схема звіту
+
+Файл `reviews/<YYYY-MM-DD>-<slug>/review.json` лежить поруч зі скриншотами. Шляхи до картинок — відносно папки ревʼю. Поля `scores` і `checklist` записує `score.py`, руками їх не заповнюй.
+
+```jsonc
+{
+  "id": "2026-11-05-portfolio",
+  "title": "Портфоліо — головна і кейс",
+  "date": "2026-11-05",
+  "lang": "uk",                                  // uk | en
+  "flow": [                                      // екрани в порядку флоу (з capture.json)
+    { "n": "01", "name": "Головна", "url": "https://…",
+      "shots": { "desktop": "01-desktop.png", "desktop_full": "01-desktop-full.png",
+                 "mobile": "01-mobile.png", "mobile_full": "01-mobile-full.png" } }
+  ],
+  "context": {
+    "goal": "Відвідувач розуміє, хто це, і пише через Contact",
+    "audience": "Фаундери й продакт-ліди",
+    "platform": "desktop + mobile",
+    "design_system": null,                       // або опис / шлях до токенів
+    "assumptions": ["Цільова дія — Contact"]
+  },
+  "summary": "2–3 речення: головний висновок прямо, без пом'якшень.",
+  "strengths": [
+    { "text": "Один чіткий primary — Contact.", "check": "chk-focus-02" }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "check": "chk-mob-01",
+      "severity": "major",                       // з перевірки; інше — тільки з severity_reason
+      "title": "Цілі в шапці менші за 44 px на мобільному",
+      "where": [{ "screen": "01", "viewport": "mobile", "selector": "a.nm", "note": "VOLODYA, 69×15" }],
+      "evidence": "measure: targets.smallerThan24 → a.nm 69×15",
+      "why": "Fitts (ux-law-021): мала ціль — довше влучати і більше промахів. HIG вимагає 44 pt.",
+      "laws": ["ux-law-021"],
+      "fix": { "text": "Збільшити зону натискання до 44 px без зміни вигляду.", "lang": "css",
+               "code": ".nm { display:inline-flex; align-items:center; min-height:44px; }" },
+      "before": "F1-before.png",                 // необовʼязково; для critical/major через capture.mjs fix
+      "after": "F1-after.png"
+    }
+  ],
+  "outside_checklist": [
+    { "text": "Проблема поза чеклістом", "proposed_check": "Формулювання нової перевірки" }
+  ],
+  "checks": {                                    // КОЖНА перевірка з review-core.md
+    "chk-focus-01": { "status": "pass", "evidence": "Blur-тест: домінує заголовок MARKET і Contact" },
+    "chk-flow-01": { "status": "na", "evidence": "Один екран" }
+    // "severity": "minor", "severity_reason": "…" — лише при зміні серйозності
+  },
+  "rating": null,                                // { "score": 1-5, "extra": "…", "missing": "…", "date": "…" }
+
+  "scores": { "overall": 78, "blocks": { "focus": 90 }, "counts": { "pass": 30 } },   // ← score.py
+  "checklist": { "chk-focus-01": { "title": "…", "block": "focus", "severity": "critical" } }  // ← score.py
+}
+```

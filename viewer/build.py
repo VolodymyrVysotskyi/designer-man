@@ -20,6 +20,7 @@ FIELD = {
     "id": re.compile(r"\*\*id:\*\*\s*([\w.-]+)"),
     "level": re.compile(r"\*\*рівень:\*\*\s*([ABC])"),
     "status": re.compile(r"\*\*статус:\*\*\s*(active|watch|deprecated)"),
+    "severity": re.compile(r"\*\*серйозність:\*\*\s*(critical|major|minor|polish)"),
     "checked": re.compile(r"(?:перевірено|додано / перевірено):\*\*\s*(?:[\d-]+\s*/\s*)?(\d{4}-\d{2}-\d{2})"),
 }
 RULE = re.compile(r"\*\*Правило\.\*\*\s*(.+)")
@@ -33,7 +34,7 @@ def strip_md(s: str) -> str:
     return re.sub(r"[*_`]", "", s).strip()
 
 
-def parse_principles(path: Path) -> dict:
+def parse_principles(path: Path, kind: str = None) -> dict:
     text = path.read_text(encoding="utf-8")
     slug = path.stem
     title_m = re.match(r"#\s+(.+)", text)
@@ -67,6 +68,7 @@ def parse_principles(path: Path) -> dict:
             "level": f["level"],
             "status": f["status"] or "active",
             "checked": f["checked"],
+            "severity": f["severity"],
             "group": group,
             "summary": strip_md(rule.group(1)) if rule else "",
             "sources_md": " · ".join(src),
@@ -78,7 +80,7 @@ def parse_principles(path: Path) -> dict:
     return {
         "slug": slug,
         "title": title_m.group(1).strip() if title_m else slug,
-        "kind": "foundation" if slug in FOUNDATION else "topic",
+        "kind": kind or ("foundation" if slug in FOUNDATION else "topic"),
         "intro_md": intro.strip(),
         "entries": entries,
     }
@@ -92,6 +94,13 @@ def main() -> None:
     topics = [parse_principles(p) for p in sorted((KNOW / "principles").glob("*.md"))]
     order = {s: i for i, s in enumerate(FOUNDATION)}
     topics.sort(key=lambda t: (t["kind"] != "foundation", order.get(t["slug"], 99), t["slug"]))
+    topics += [parse_principles(p, "checks") for p in sorted((KNOW / "checks").glob("*.md"))]
+
+    reviews = []
+    for p in sorted((ROOT / "reviews").glob("*/review.json"), reverse=True):
+        r = json.loads(p.read_text(encoding="utf-8"))
+        r["base"] = f"../reviews/{p.parent.name}/"
+        reviews.append(r)
 
     inbox = [
         {"date": p.stem, "md": p.read_text(encoding="utf-8")}
@@ -103,13 +112,13 @@ def main() -> None:
         doc(ROOT / "ROADMAP.md", "roadmap", "Roadmap"),
         doc(ROOT / "README.md", "about", "Про проєкт"),
     ]
-    data = {"built": datetime.now().strftime("%Y-%m-%d %H:%M"), "topics": topics, "inbox": inbox, "docs": docs}
+    data = {"built": datetime.now().strftime("%Y-%m-%d %H:%M"), "topics": topics, "inbox": inbox, "docs": docs, "reviews": reviews}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/null", payload)
     OUT.write_text(html, encoding="utf-8")
 
     n = sum(len(t["entries"]) for t in topics)
-    print(f"viewer/index.html — тем: {len(topics)}, практик: {n}, дайджестів: {len(inbox)}")
+    print(f"viewer/index.html — тем: {len(topics)}, записів: {n}, дайджестів: {len(inbox)}, ревʼю: {len(reviews)}")
 
 
 if __name__ == "__main__":

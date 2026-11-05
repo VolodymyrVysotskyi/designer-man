@@ -21,6 +21,10 @@
 **Фундамент:** composition, gestalt, laws-of-ux
 **Теми:** visual-hierarchy, typography, color, layout-spacing, interaction, forms, navigation, accessibility, motion, design-systems, ux-writing, ai-ux, mobile, data-viz, research-methods
 
+## Перевірки й ревʼю
+- `knowledge/checks/review-core.md` — атомарні перевірки для design review. Кожна посилається на id законів і принципів. Нова перевірка — тільки з посиланням на закон або стандарт.
+- Скіл `design-review` (`agent/skills/design-review/`, доступний через `.claude/skills`) пише звіти в `reviews/<YYYY-MM-DD>-<slug>/review.json`. Бали — тільки через `score.py`.
+
 ## Рутина
 Щодня о 9:00 — дайджест у inbox (scheduled task `designer-man-daily-digest`). Неділя — додатково курація.
 

@@ -14,5 +14,9 @@
 | Google PAIR / People + AI Guidebook | гайдлайн | B | AI-UX |
 | Microsoft HAX Toolkit | дослідження | A/B | AI-UX |
 | GOV.UK Design System | гайдлайн + ресерч | A/B | форми, доступність, контент |
+| EUR-Lex (eur-lex.europa.eu) | право ЄС | B | тексти директив і рішень (EAA, WAD) |
+| ETSI (etsi.org) | стандарт | B | EN 301 549 |
+| W3C WAI — WCAG 2.2 | стандарт | B | критерії успіху, Understanding-документи |
+| AccessibleEU (accessible-eu-centre.ec.europa.eu) | центр ЄС | B | новини про стандарти й впровадження EAA |
 
 Додавати нові джерела з поясненням, чому їм довіряємо.

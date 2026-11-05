@@ -1,0 +1,811 @@
+{
+  "id": "2026-11-05-portfolio-home",
+  "title": "Портфоліо Volodya — головна (лише дизайн)",
+  "date": "2026-11-05",
+  "lang": "uk",
+  "flow": [
+    {
+      "n": "01",
+      "name": "Головна",
+      "url": "https://volodya-portfolio.vercel.app/",
+      "shots": {
+        "desktop": "01-desktop.png",
+        "desktop_full": "01-desktop-full.png",
+        "mobile": "01-mobile.png",
+        "mobile_full": "01-mobile-full.png"
+      }
+    }
+  ],
+  "context": {
+    "goal": "Оцінка візуального дизайну головної; контент і розповідь не оцінюються",
+    "audience": "Власник, майбутня дизайн-система",
+    "platform": "desktop + mobile",
+    "design_system": null,
+    "assumptions": [
+      "Обсяг запуску — лише дизайн: перевірки про ясність тексту, ux-writing і структуру розповіді позначено na",
+      "Стан за замовчуванням (відкритий бенд Market); Contact-панель, hover, Tab, палітри й 320 px / 200 % не знімались — оцінка за CSS/HTML там, де вказано",
+      "Сторінка — один екран-постер (висота = viewport), тому flow і full-скріни збігаються з першим екраном"
+    ]
+  },
+  "summary": "Дизайн міцний у ядрі: одна домінанта (MARKET), один primary (Contact), 0 провалів контрасту, одна гарнітура й чиста перебудова під мобільний. Слабкі місця — афорданс: гігантські слова-бенди виглядають як заголовки, а не кнопки; дрібне логотип-посилання (15–19 px заввишки) нижче порогу цілі; відступи без дискретної шкали; на тачі недосяжні hover-підказки.",
+  "strengths": [
+    {
+      "text": "Одна візуальна домінанта: слово MARKET (191 px, вага 800) і стек слів задають ієрархію з першого погляду.",
+      "check": "chk-focus-01",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "#bw-market",
+          "note": "MARKET, домінанта",
+          "box": {
+            "x": 43,
+            "y": 393,
+            "w": 749,
+            "h": 142
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "#bw-market",
+          "note": "MARKET на mobile",
+          "box": {
+            "x": 16,
+            "y": 433,
+            "w": 358,
+            "h": 68
+          }
+        }
+      ]
+    },
+    {
+      "text": "Єдина primary-дія — Contact (темна заливка); решта дій — підкреслені посилання, конкуренції немає.",
+      "check": "chk-focus-02",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "button.ct",
+          "note": "Contact",
+          "box": {
+            "x": 1283,
+            "y": 10,
+            "w": 114,
+            "h": 44
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "button.ct",
+          "note": "Contact",
+          "box": {
+            "x": 283,
+            "y": 8,
+            "w": 91,
+            "h": 44
+          }
+        }
+      ]
+    },
+    {
+      "text": "Контраст: 0 провалів із 18 текстових елементів, текст #1C1C20 на світлих смугах; посилання мають підкреслення і ↗.",
+      "check": "chk-a11y-01",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": ".tg",
+          "note": "tagline на смузі",
+          "box": {
+            "x": 43,
+            "y": 119,
+            "w": 285,
+            "h": 30
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "check": "chk-int-01",
+      "severity": "major",
+      "title": "Слова-бенди виглядають як статичні заголовки, а не кнопки",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "#bw-research",
+          "note": "RESEARCH — button.hit, aria-expanded",
+          "box": {
+            "x": 43,
+            "y": 579,
+            "w": 548,
+            "h": 83
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "#bw-research",
+          "note": "RESEARCH на mobile — без hover афордансу взагалі",
+          "box": {
+            "x": 16,
+            "y": 566,
+            "w": 358,
+            "h": 54
+          }
+        }
+      ],
+      "evidence": "DOM: 4 button.hit з aria-expanded; на кадрі ні стрілки, ні «+», ні підкреслення; афорданс лише через hover-розширення (hover:hover).",
+      "why": "Jakob / Similarity (ux-law-027, ux-law-002): інтерактивне має виглядати інтерактивним. Головні навігаційні елементи сторінки без сигналу клікабельності; на тачі hover відсутній зовсім.",
+      "laws": [
+        "ux-law-027",
+        "ux-law-002"
+      ],
+      "fix": {
+        "text": "Додати до кожного слова постійний знак дії (стрілка/«+» або індикатор стану) — однакового розміру в усіх бендах."
+      }
+    },
+    {
+      "id": "F2",
+      "check": "chk-mob-01",
+      "severity": "major",
+      "title": "Логотип у шапці на mobile — 69×15 px",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "a.nm",
+          "note": "VOLODYA, 69×15",
+          "box": {
+            "x": 16,
+            "y": 22,
+            "w": 69,
+            "h": 15
+          }
+        }
+      ],
+      "evidence": "measure 390: targets.smallerThan24 → a.nm 69×15; усі інші цілі ≥ 44 px.",
+      "why": "Fitts (ux-law-021): мала ціль — більше промахів; HIG вимагає 44 pt.",
+      "laws": [
+        "ux-law-021"
+      ],
+      "fix": {
+        "text": "Зона натискання логотипа ≥ 44 px заввишки, вигляд той самий."
+      }
+    },
+    {
+      "id": "F3",
+      "check": "chk-int-02",
+      "severity": "major",
+      "title": "Логотип на desktop — 87×19 px, нижче 24 px заввишки",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "a.nm",
+          "note": "VOLODYA, 87×19",
+          "box": {
+            "x": 43,
+            "y": 22,
+            "w": 87,
+            "h": 19
+          }
+        }
+      ],
+      "evidence": "measure targets.smallerThan24 → a.nm 87×19; решта 11 цілей ≥ 44 px.",
+      "why": "WCAG 2.5.8 і Fitts (ux-law-021): єдина ціль шапки поза нормою при решті 44 px — непослідовно.",
+      "laws": [
+        "ux-law-021"
+      ],
+      "fix": {
+        "text": "Висота зони натискання ≥ 44 px, як у сусідніх елементів шапки (є min-height:44px у .ct, .lg)."
+      }
+    },
+    {
+      "id": "F4",
+      "check": "chk-mob-02",
+      "severity": "major",
+      "title": "Підказки до кейс-посилань доступні лише через hover/focus",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": ".cs a",
+          "note": "Посилання з підказкою .tip (роки, метрики)",
+          "box": {
+            "x": 43,
+            "y": 156,
+            "w": 98,
+            "h": 44
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": ".cs a",
+          "note": "На тачі підказка недосяжна",
+          "box": {
+            "x": 16,
+            "y": 138,
+            "w": 84,
+            "h": 44
+          }
+        }
+      ],
+      "evidence": "CSS: .tip {display:none}; показується тільки в @media(hover:hover) :hover та :focus-visible.",
+      "why": "Jakob (ux-law-027): hover недоступний на touch; інформація з підказки губиться.",
+      "laws": [
+        "ux-law-027",
+        "ux-law-021"
+      ],
+      "fix": {
+        "text": "Дати тач-еквівалент (довге натискання або видима мінімальна мітка) або не покладатись на підказку для змісту."
+      }
+    },
+    {
+      "id": "F5",
+      "check": "chk-focus-04",
+      "severity": "major",
+      "title": "На mobile сусідні розміри шрифту майже однакові: 12/13/15/16 px",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": ".cs a",
+          "note": "13 px посилання",
+          "box": {
+            "x": 16,
+            "y": 138,
+            "w": 84,
+            "h": 44
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": ".tg",
+          "note": "16 px tagline",
+          "box": {
+            "x": 16,
+            "y": 114,
+            "w": 167,
+            "h": 18
+          }
+        }
+      ],
+      "evidence": "measure 390: distinctSizes 7; nearDuplicateSizes 12/13, 13/15, 15/16. На desktop 5 розмірів із чіткою різницею.",
+      "why": "Composition-001/002: рівні відрізняються явно; різниця 1–2 px читається як помилка, а не рівень.",
+      "laws": [
+        "composition-001",
+        "composition-002"
+      ],
+      "fix": {
+        "text": "Звести дрібні розміри до одного (13 або 16 px) і зберегти великий стрибок до display-слів."
+      }
+    },
+    {
+      "id": "F6",
+      "check": "chk-grid-02",
+      "severity": "polish",
+      "title": "Відступи не з шкали: 17.09, 7.56, 18.14, 13, 14.4 px",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": ".hd",
+          "note": "Шапка, padding з vw",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 63
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": ".cs",
+          "note": "gap/висота з vw/em",
+          "box": {
+            "x": 43,
+            "y": 156,
+            "w": 246,
+            "h": 44
+          }
+        }
+      ],
+      "evidence": "measure spacing.offFourPointScale: desktop 8 з 11 значень; mobile 6×10, 13×5, 14, 14.4, 16.0256 (поза 4-pt).",
+      "why": "Composition-008: довільні значення розмивають ритм; fluid-відступи без округлення дають дробові px.",
+      "laws": [
+        "composition-008"
+      ],
+      "fix": {
+        "text": "Ввести кроки 4/8/16/24/48 px і привести fluid-значення до найближчого кроку (clamp між ними)."
+      }
+    },
+    {
+      "id": "F7",
+      "check": "chk-focus-05",
+      "severity": "polish",
+      "title": "4 ваги шрифту і текст посилань менший за 16 px",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": ".cs a",
+          "note": "15.12 px, вага 600",
+          "box": {
+            "x": 43,
+            "y": 156,
+            "w": 98,
+            "h": 44
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": ".cs a",
+          "note": "13 px, вага 600",
+          "box": {
+            "x": 16,
+            "y": 138,
+            "w": 84,
+            "h": 44
+          }
+        }
+      ],
+      "evidence": "measure weights: 400/600/700/800; fontSizes desktop 15.12 px×12, mobile 13 px×9; підказки 11–12 px.",
+      "why": "Composition-005 / WCAG 1.4.8: зайві ваги й дрібний текст послаблюють системність і читабельність.",
+      "laws": [
+        "composition-005"
+      ],
+      "fix": {
+        "text": "Лишити 2–3 ваги (400/600/800) і тримати текст посилань ≥ 16 px."
+      }
+    }
+  ],
+  "outside_checklist": [
+    {
+      "text": "Ілюстрація-фігура торкається межі бенда MARKET (нижня вершина ≈ y 548 при межі 551 на desktop) — напружена тангенція; на mobile фігура майже впирається в слово.",
+      "proposed_check": "Графіка не торкається меж контейнерів і сусідніх елементів: зазор або явне перекриття (composition)."
+    },
+    {
+      "text": "Сусідні смуги-бенди розрізняються тоном 1.05–1.15:1 (#BDBCC8/#CFCED5/#DEDDE2/#E9E8EC) — межі між клікабельними зонами майже не видно.",
+      "proposed_check": "Межі інтерактивних зон розрізняються ≥ 3:1 або мають іншу ознаку (WCAG 1.4.11)."
+    },
+    {
+      "text": "Є глобальний prefers-reduced-motion — добре, але перевірки руху (тривалість, паралакс, автоплей) у чеклісті немає.",
+      "proposed_check": "Рух поважає prefers-reduced-motion і не триває довше ~5 с без паузи (WCAG 2.3.3 / 2.2.2)."
+    }
+  ],
+  "checks": {
+    "chk-focus-01": {
+      "status": "pass",
+      "evidence": "Blur-тест (на око): домінує слово MARKET (191 px, вага 800), далі стек слів; desktop і mobile"
+    },
+    "chk-focus-02": {
+      "status": "pass",
+      "evidence": "measure: primaryCandidates → лише button.ct «Contact →»; решта дій — підкреслені посилання"
+    },
+    "chk-focus-03": {
+      "status": "na",
+      "evidence": "Поза обсягом запуску: оцінюється лише дизайн, не контент (ясність призначення)"
+    },
+    "chk-focus-04": {
+      "status": "partial",
+      "evidence": "desktop: 5 розмірів (191/111.6/27.4/20.2/15.1 px), рівні явні — ок. mobile 390: 7 розмірів, nearDuplicateSizes 12/13, 13/15, 15/16 (різниця ≤ 2 px)"
+    },
+    "chk-focus-05": {
+      "status": "partial",
+      "evidence": "Одна гарнітура (Inter Tight) — ок. Ваг 4 (400/600/700/800) при нормі 2–3; текст посилань 15.12 px desktop і 13 px mobile (<16), підказки 11–12 px. Міжрядковий 0.74 — лише на display-словах (не абзац)"
+    },
+    "chk-group-01": {
+      "status": "pass",
+      "evidence": "На око: підпис і посилання (tagline→links ≈ 20 px) згруповані, відступ до слів ≈ 200 px (≫ 2×)"
+    },
+    "chk-group-02": {
+      "status": "pass",
+      "evidence": "Клікабельні посилання підкреслені зі стрілкою ↗; неклікабельного підкресленого тексту немає"
+    },
+    "chk-group-03": {
+      "status": "pass",
+      "evidence": "Один рівень контейнерів: суцільні смуги-бенди без рамок і карток"
+    },
+    "chk-grid-01": {
+      "status": "pass",
+      "evidence": "Лівий край logo, tagline, посилань і слів — x≈43 px (3vw), правий край Contact 1397 = 1440−43; mobile 16 px"
+    },
+    "chk-grid-02": {
+      "status": "fail",
+      "evidence": "measure spacing.offFourPointScale: desktop 6, 43.2×10, 18.144, 7.56, 17.0888, 23.04, 15.12, 28.8 (8 з 11 значень поза шкалою); mobile 6×10, 13×5, 14, 14.4, 16.0256. Причина — відступи з vw/em без дискретної шкали"
+    },
+    "chk-grid-03": {
+      "status": "pass",
+      "evidence": "На око: великі поля навколо слів, десктоп — повітря праворуч, фігура врівноважує темну масу зліва; mobile — фігура над словами. Перевантажених кутів немає"
+    },
+    "chk-grid-04": {
+      "status": "na",
+      "evidence": "Абзаців основного тексту немає (lineLength.over85cpl порожній)"
+    },
+    "chk-cons-01": {
+      "status": "pass",
+      "evidence": "Логотип зліва вгорі веде на /, дії (палітра, мова, Contact) справа вгорі — звична шапка"
+    },
+    "chk-cons-02": {
+      "status": "pass",
+      "evidence": "Усі цілі шапки 44 px заввишки, однаковий шрифт/вага; 4 слова-бенди мають однаковий стиль (вага 800, uppercase, −0.045em)"
+    },
+    "chk-cons-03": {
+      "status": "na",
+      "evidence": "Одна сторінка; внутрішніх розділів у кадрі немає"
+    },
+    "chk-cog-01": {
+      "status": "pass",
+      "evidence": "Рівноцінних варіантів: 4 бенди + 3 посилання + 3 дії шапки; бенд Market відкритий за замовчуванням (звуження)"
+    },
+    "chk-cog-02": {
+      "status": "na",
+      "evidence": "Полів і виборів немає"
+    },
+    "chk-cog-03": {
+      "status": "na",
+      "evidence": "Кроків немає"
+    },
+    "chk-cog-04": {
+      "status": "na",
+      "evidence": "Поза обсягом запуску: оцінюється лише дизайн, не контент (назви розділів)"
+    },
+    "chk-cog-05": {
+      "status": "na",
+      "evidence": "Повідомлень у кадрі немає"
+    },
+    "chk-int-01": {
+      "status": "partial",
+      "evidence": "Посилання й Contact мають впізнавану форму. Але 4 бенди-кнопки (button.hit, aria-expanded) виглядають як статичні заголовки: ні стрілки, ні «+», афорданс лише через hover-розширення (hover:hover). Кнопка палітри — безпідписна іконка-коло"
+    },
+    "chk-int-02": {
+      "status": "partial",
+      "evidence": "measure targets.smallerThan24: a.nm «VOLODYA» 87×19 (desktop); решта 11 цілей ≥ 44 px (min-height:44px у CSS)"
+    },
+    "chk-int-03": {
+      "status": "pass",
+      "evidence": "З CSS: transition на flex-grow .65 s, палітра .2 s, hover-стани (scale, товщина підкреслення); тривалих операцій немає. Оцінка за CSS, не за запуском"
+    },
+    "chk-int-04": {
+      "status": "na",
+      "evidence": "Полів вводу у відкритому стані немає"
+    },
+    "chk-int-05": {
+      "status": "na",
+      "evidence": "Кроків немає"
+    },
+    "chk-copy-01": {
+      "status": "na",
+      "evidence": "Поза обсягом запуску: оцінюється лише дизайн, не контент"
+    },
+    "chk-copy-02": {
+      "status": "na",
+      "evidence": "Поза обсягом запуску: оцінюється лише дизайн, не контент"
+    },
+    "chk-copy-03": {
+      "status": "na",
+      "evidence": "Поза обсягом запуску: оцінюється лише дизайн, не контент"
+    },
+    "chk-a11y-01": {
+      "status": "pass",
+      "evidence": "measure contrast.failingCount 0 з 18 текстових елементів (desktop і mobile); текст #1C1C20 на смугах #BDBCC8–#E9E8EC"
+    },
+    "chk-a11y-02": {
+      "status": "pass",
+      "evidence": "Посилання відрізняються підкресленням і ↗, Contact — заливкою й стрілкою; колір не єдиний носій"
+    },
+    "chk-a11y-03": {
+      "status": "pass",
+      "evidence": "CSS: глобальний :focus-visible {outline:3px solid currentColor; offset 3px}, outline:none/0 немає (0 збігів); підказки .tip показуються і на focus-visible"
+    },
+    "chk-a11y-04": {
+      "status": "pass",
+      "evidence": "mobile 390: overflowX=false; шапка потребує ≈312 px — вміщається в 320 (оцінка за розмірами, 320/200 % не знімались); слова масштабуються через cqw"
+    },
+    "chk-mob-01": {
+      "status": "fail",
+      "evidence": "measure 390: targets.smallerThan24 → a.nm 69×15 (< 24 — fail за правилом); інші ≥ 44 (dot 44, УКР 44×44, Contact 44 min-height)"
+    },
+    "chk-mob-02": {
+      "status": "partial",
+      "evidence": "CSS: .tip (таблиця з роками/метриками біля кейс-посилань) показується лише при @media(hover:hover) :hover або :focus-visible — на тач-пристроях недосяжна; відкриття бендів працює через click, Contact видимий без розкриття"
+    },
+    "chk-mob-03": {
+      "status": "pass",
+      "evidence": "Мобільний макет перебудовано: фігура над словами, tagline на повну ширину, overflowX=false; головний акцент (MARKET) збережено"
+    },
+    "chk-mob-04": {
+      "status": "na",
+      "evidence": "Полів вводу у відкритому стані немає"
+    },
+    "chk-flow-01": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-02": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-03": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-04": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-ds-01": {
+      "status": "na",
+      "evidence": "Дизайн-системи немає (токени — лише --pad, --ease і палітри)"
+    },
+    "chk-ds-02": {
+      "status": "na",
+      "evidence": "Дизайн-системи немає"
+    },
+    "chk-exp-01": {
+      "status": "na",
+      "evidence": "Фінальних станів, порожніх станів і помилок у кадрі немає"
+    },
+    "chk-exp-02": {
+      "status": "na",
+      "evidence": "Онбордингу немає"
+    }
+  },
+  "rating": null,
+  "published_url": null,
+  "scores": {
+    "overall": 87,
+    "blocks": {
+      "focus": 86,
+      "group": 100,
+      "grid": 75,
+      "cons": 100,
+      "cog": 100,
+      "int": 67,
+      "copy": null,
+      "a11y": 100,
+      "mob": 50,
+      "flow": null,
+      "ds": null,
+      "exp": null
+    },
+    "counts": {
+      "pass": 16,
+      "partial": 5,
+      "fail": 2,
+      "na": 21
+    }
+  },
+  "checklist": {
+    "chk-focus-01": {
+      "title": "Головну дію видно за 2 секунди",
+      "block": "focus",
+      "severity": "critical"
+    },
+    "chk-focus-02": {
+      "title": "Не більше однієї primary-дії на контекст",
+      "block": "focus",
+      "severity": "major"
+    },
+    "chk-focus-03": {
+      "title": "Призначення екрана зрозуміле з першого екрана",
+      "block": "focus",
+      "severity": "major"
+    },
+    "chk-focus-04": {
+      "title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»",
+      "block": "focus",
+      "severity": "major"
+    },
+    "chk-focus-05": {
+      "title": "Типографіка зібрана: мало гарнітур, читабельний текст",
+      "block": "focus",
+      "severity": "polish"
+    },
+    "chk-group-01": {
+      "title": "Пов'язане стоїть разом, непов'язане — розділене",
+      "block": "group",
+      "severity": "major"
+    },
+    "chk-group-02": {
+      "title": "Схожість не обманює",
+      "block": "group",
+      "severity": "major"
+    },
+    "chk-group-03": {
+      "title": "Межі груп не надлишкові й не вкладені без потреби",
+      "block": "group",
+      "severity": "minor"
+    },
+    "chk-grid-01": {
+      "title": "Елементи вирівняні за спільними лініями",
+      "block": "grid",
+      "severity": "polish"
+    },
+    "chk-grid-02": {
+      "title": "Відступи з обмеженої шкали",
+      "block": "grid",
+      "severity": "polish"
+    },
+    "chk-grid-03": {
+      "title": "Простір працює, макет не перевантажений",
+      "block": "grid",
+      "severity": "minor"
+    },
+    "chk-grid-04": {
+      "title": "Довжина рядка придатна для читання",
+      "block": "grid",
+      "severity": "minor"
+    },
+    "chk-cons-01": {
+      "title": "Стандартні патерни там, де їх чекають",
+      "block": "cons",
+      "severity": "major"
+    },
+    "chk-cons-02": {
+      "title": "Однакові ролі — однаковий вигляд",
+      "block": "cons",
+      "severity": "minor"
+    },
+    "chk-cons-03": {
+      "title": "Користувач знає, де він",
+      "block": "cons",
+      "severity": "major"
+    },
+    "chk-cog-01": {
+      "title": "Кількість одночасних рівноцінних варіантів обмежена",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-cog-02": {
+      "title": "Розумні значення за замовчуванням",
+      "block": "cog",
+      "severity": "minor"
+    },
+    "chk-cog-03": {
+      "title": "Не треба пам'ятати між кроками",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-cog-04": {
+      "title": "Структура навігації відповідає моделі користувача",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-cog-05": {
+      "title": "Важливе повідомлення там, куди дивляться",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-int-01": {
+      "title": "Інтерактивне виглядає інтерактивним",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-02": {
+      "title": "Цілі достатнього розміру й на зручній відстані",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-03": {
+      "title": "Кожна дія дає миттєвий відгук",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-04": {
+      "title": "Введення прощає формат, помилки пояснюють, як виправити",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-05": {
+      "title": "Прогрес у багатокрокових процесах видно",
+      "block": "int",
+      "severity": "minor"
+    },
+    "chk-copy-01": {
+      "title": "Заголовки й кнопки кажуть, що буде",
+      "block": "copy",
+      "severity": "major"
+    },
+    "chk-copy-02": {
+      "title": "Текст сканується",
+      "block": "copy",
+      "severity": "minor"
+    },
+    "chk-copy-03": {
+      "title": "Підписи й інструкції там, де потрібні",
+      "block": "copy",
+      "severity": "major"
+    },
+    "chk-a11y-01": {
+      "title": "Контраст тексту і UI достатній",
+      "block": "a11y",
+      "severity": "critical"
+    },
+    "chk-a11y-02": {
+      "title": "Колір не єдиний носій сенсу",
+      "block": "a11y",
+      "severity": "major"
+    },
+    "chk-a11y-03": {
+      "title": "Фокус видно, порядок логічний",
+      "block": "a11y",
+      "severity": "major"
+    },
+    "chk-a11y-04": {
+      "title": "Макет витримує вузький екран і збільшення тексту",
+      "block": "a11y",
+      "severity": "major"
+    },
+    "chk-mob-01": {
+      "title": "Цілі для дотику зручного розміру",
+      "block": "mob",
+      "severity": "major"
+    },
+    "chk-mob-02": {
+      "title": "Ключові дії досяжні й не залежать від hover",
+      "block": "mob",
+      "severity": "major"
+    },
+    "chk-mob-03": {
+      "title": "Мобільний макет — не стиснутий десктоп",
+      "block": "mob",
+      "severity": "major"
+    },
+    "chk-mob-04": {
+      "title": "Поля введення зручні на телефоні",
+      "block": "mob",
+      "severity": "minor"
+    },
+    "chk-flow-01": {
+      "title": "Екрани флоу говорять однією мовою",
+      "block": "flow",
+      "severity": "major"
+    },
+    "chk-flow-02": {
+      "title": "Зрозуміло, де ти у флоу, і можна повернутись",
+      "block": "flow",
+      "severity": "major"
+    },
+    "chk-flow-03": {
+      "title": "Контекст переноситься між екранами",
+      "block": "flow",
+      "severity": "major"
+    },
+    "chk-flow-04": {
+      "title": "Немає зайвих кроків",
+      "block": "flow",
+      "severity": "minor"
+    },
+    "chk-ds-01": {
+      "title": "Значення беруться з дизайн-системи",
+      "block": "ds",
+      "severity": "minor"
+    },
+    "chk-ds-02": {
+      "title": "Компоненти використані за призначенням",
+      "block": "ds",
+      "severity": "minor"
+    },
+    "chk-exp-01": {
+      "title": "Фінал і моменти болю спроєктовані",
+      "block": "exp",
+      "severity": "minor"
+    },
+    "chk-exp-02": {
+      "title": "Онбординг не стоїть між користувачем і цінністю",
+      "block": "exp",
+      "severity": "minor"
+    }
+  }
+}

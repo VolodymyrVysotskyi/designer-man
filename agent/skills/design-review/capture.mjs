@@ -7,6 +7,9 @@
 //
 //   node capture.mjs fix --out <dir> --name F1 --css <file.css> [--selector <css>] [--mobile] <url|file>
 //       Скриншот «до» і «після» інʼєкції CSS, обрізаний по елементу: F1-before.png, F1-after.png
+//
+//   node capture.mjs boxes reviews/<id>/review.json
+//       Дописує box {x,y,w,h} (CSS px від верху сторінки) у кожен where з selector — для кропів і маркерів звіту
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -82,14 +85,19 @@ async function openPage(b, url, vp) {
   await S("Page.enable"); await S("Runtime.enable");
   await S("Emulation.setDeviceMetricsOverride", { width: vp.width, height: vp.height, deviceScaleFactor: vp.deviceScaleFactor, mobile: vp.mobile });
   if (vp.mobile) { await S("Emulation.setUserAgentOverride", { userAgent: vp.ua }); await S("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 }); }
+  // Багато сайтів проявляють контент анімацією; reduced-motion показує його одразу
+  await S("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   const loaded = new Promise(res => { b.on(m => { if (m.sessionId === s && m.method === "Page.loadEventFired") res(); }); setTimeout(res, 20000); });
   await S("Page.navigate", { url });
   await loaded;
-  await S("Runtime.evaluate", { expression: "document.fonts && document.fonts.ready.then(() => 1)", awaitPromise: true }).catch(() => {});
+  // Запобіжник: жоден крок підготовки не чекає довше за ліміт (інакше сторінка з догрузкою вішає весь прогін)
+  const within = (p, ms) => Promise.race([p.catch(() => {}), sleep(ms)]);
+  await within(S("Runtime.evaluate", { expression: "document.fonts && document.fonts.ready.then(() => 1)", awaitPromise: true }), 10000);
   // Прокрутка до низу, щоб спрацював lazy-load картинок і відео; далі чекаємо їх (≤ 8 с) і вертаємось нагору
-  await S("Runtime.evaluate", { awaitPromise: true, expression: `(async () => {
+  await within(S("Runtime.evaluate", { awaitPromise: true, expression: `(async () => {
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await wait(150); }
+    // ≤ 80 кроків: на сторінках з нескінченною догрузкою scrollHeight росте безкінечно
+    for (let y = 0, i = 0; y < document.documentElement.scrollHeight && i < 80; y += innerHeight * 0.8, i++) { scrollTo(0, y); await wait(150); }
     scrollTo(0, document.documentElement.scrollHeight); await wait(300);
     const t0 = Date.now();
     while (Date.now() - t0 < 8000) {
@@ -99,7 +107,7 @@ async function openPage(b, url, vp) {
       await wait(200);
     }
     scrollTo(0, 0); return 1;
-  })()` }).catch(() => {});
+  })()` }), 30000);
   await sleep(2500); // інтро-анімації першого екрана
   const evalJs = async expr => (await S("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true })).result.value;
   const shot = async clip => Buffer.from((await S("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 }, captureBeyondViewport: true } : {}) })).data, "base64");
@@ -120,7 +128,7 @@ async function shots(opts) {
         const m = await p.evalJs(MEASURE);
         writeFileSync(join(out, `${nn}-${name}.json`), JSON.stringify(m, null, 2));
         entry.title = entry.title || await p.evalJs("document.title");
-        entry.viewports[name] = { fold: `${nn}-${name}.png`, full: `${nn}-${name}-full.png`, measure: `${nn}-${name}.json`, pageHeight: h };
+        entry.viewports[name] = { width: vp.width, fold: `${nn}-${name}.png`, full: `${nn}-${name}-full.png`, measure: `${nn}-${name}.json`, pageHeight: h };
         await p.close();
         console.log(`✓ ${nn} ${name}  ${url}`);
       }
@@ -154,10 +162,38 @@ async function fix(opts) {
   } finally { await b.close(); }
 }
 
+// Координати елементів для кропів і маркерів у звіті: для кожного where з selector і без box
+async function boxes(opts) {
+  const file = resolve(opts.targets[0]);
+  const review = JSON.parse(readFileSync(file, "utf8"));
+  const urlOf = Object.fromEntries((review.flow || []).map(s => [s.n, s.url]));
+  const items = [...(review.findings || []), ...(review.strengths || [])].flatMap(x => x.where || []).filter(w => w.selector && !w.box);
+  const groups = {};
+  items.forEach(w => (groups[`${w.screen}|${w.viewport}`] ||= []).push(w));
+  const b = await launch();
+  try {
+    for (const [key, ws] of Object.entries(groups)) {
+      const [screen, vp] = key.split("|");
+      if (!urlOf[screen] || !VIEWPORTS[vp]) { console.log(`⚠ немає екрана ${screen} / вʼюпорта ${vp}`); continue; }
+      const p = await openPage(b, urlOf[screen], VIEWPORTS[vp]);
+      for (const w of ws) {
+        const r = await p.evalJs(`(() => { let all; try { all = [...document.querySelectorAll(${JSON.stringify(w.selector)})]; } catch { return null; }
+          const vis = all.filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+          const el = vis[${w.index || 0}]; if (!el) return null;
+          const r = el.getBoundingClientRect(); return { x: Math.round(r.left + scrollX), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height) }; })()`);
+        if (r && r.w && r.h) w.box = r; else console.log(`⚠ не знайдено: ${w.selector} (екран ${screen}, ${vp})`);
+      }
+      await p.close();
+      console.log(`✓ ${screen} ${vp}: ${ws.filter(w => w.box).length}/${ws.length}`);
+    }
+    writeFileSync(file, JSON.stringify(review, null, 2));
+  } finally { await b.close(); }
+}
+
 const { cmd, opts } = parseArgs(process.argv.slice(2));
-const run = { shots, fix }[cmd];
+const run = { shots, fix, boxes }[cmd];
 if (!run || !opts.targets.length) {
-  console.error("Використання:\n  node capture.mjs shots --out <dir> <url|file> […]\n  node capture.mjs fix --out <dir> --name F1 --css fix.css [--selector .btn] [--mobile] <url|file>");
+  console.error("Використання:\n  node capture.mjs shots --out <dir> <url|file> […]\n  node capture.mjs fix --out <dir> --name F1 --css fix.css [--selector .btn] [--mobile] <url|file>\n  node capture.mjs boxes reviews/<id>/review.json");
   process.exit(1);
 }
 run(opts).catch(e => { console.error("✗", e.message); process.exit(1); });

@@ -22,7 +22,8 @@
   },
   "summary": "2–3 речення: головний висновок прямо, без пом'якшень.",
   "strengths": [
-    { "text": "Один чіткий primary — Contact.", "check": "chk-focus-02" }
+    { "text": "Один чіткий primary — Contact.", "check": "chk-focus-02",
+      "where": [{ "screen": "01", "viewport": "desktop", "selector": "button.ct" }] }
   ],
   "findings": [
     {
@@ -31,6 +32,8 @@
       "severity": "major",                       // з перевірки; інше — тільки з severity_reason
       "title": "Цілі в шапці менші за 44 px на мобільному",
       "where": [{ "screen": "01", "viewport": "mobile", "selector": "a.nm", "note": "VOLODYA, 69×15" }],
+      // selector — валідний CSS (+ "index", якщо збігів кілька); або "box": {x,y,w,h} у CSS px сторінки.
+      // box дописує capture.mjs boxes; перший where — це кроп у звіті й маркер на карті
       "evidence": "measure: targets.smallerThan24 → a.nm 69×15",
       "why": "Fitts (ux-law-021): мала ціль — довше влучати і більше промахів. HIG вимагає 44 pt.",
       "laws": ["ux-law-021"],
@@ -48,7 +51,8 @@
     "chk-flow-01": { "status": "na", "evidence": "Один екран" }
     // "severity": "minor", "severity_reason": "…" — лише при зміні серйозності
   },
-  "rating": null,                                // { "score": 1-5, "extra": "…", "missing": "…", "date": "…" }
+  "rating": null,
+  "published_url": null,                         // посилання на Artifact після першої публікації                                // { "score": 1-5, "extra": "…", "missing": "…", "date": "…" }
 
   "scores": { "overall": 78, "blocks": { "focus": 90 }, "counts": { "pass": 30 } },   // ← score.py
   "checklist": { "chk-focus-01": { "title": "…", "block": "focus", "severity": "critical" } }  // ← score.py

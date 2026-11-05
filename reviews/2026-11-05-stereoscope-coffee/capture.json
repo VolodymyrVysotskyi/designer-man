@@ -1,0 +1,24 @@
+{
+  "captured": "2026-11-05T14:21:21.980Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "https://www.stereoscopecoffee.com/",
+      "viewports": {
+        "desktop": {
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 6662
+        },
+        "mobile": {
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 8000
+        }
+      },
+      "title": "Stereoscope Coffee"
+    }
+  ]
+}

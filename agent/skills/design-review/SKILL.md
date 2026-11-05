@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Designer Man design review of a web or mobile-web interface — a live URL or local HTML, one screen or a multi-screen flow. Captures desktop and mobile screenshots, measures the DOM, runs the fixed checklist in knowledge/checks/review-core.md, scores blocks 0–100 by formula and writes an HTML report into the Designer Man viewer focused on what works and what does not (code fixes and before/after shots only on request). Use when the user asks to review, critique or audit a design, page, flow or prototype ("зроби ревʼю", "оціни дизайн", "review this page").
+description: Designer Man design review of a web or mobile-web interface — a live URL or local HTML, one screen or a multi-screen flow. Captures desktop and mobile screenshots, measures the DOM, runs the fixed checklist in knowledge/checks/review-core.md, scores blocks 0–100 by formula and publishes an illustrated HTML report (screenshot map with markers, crops per finding) focused on what works and what does not (code fixes and before/after shots only on request). Use when the user asks to review, critique or audit a design, page, flow or prototype ("зроби ревʼю", "оціни дизайн", "review this page").
 ---
 
 # Design review
@@ -63,6 +63,10 @@ node agent/skills/design-review/capture.mjs shots --out reviews/<YYYY-MM-DD>-<sl
 - Сортування: серйозність (critical → polish), далі блоки, які користувач поставив у пріоритет (за замовчуванням візуальна якість і доступність), далі порядок блоків.
 - Знахідка = одна проблема = одне виправлення.
 
+**Місце на екрані — обов'язкове.** Звіт показує кожну знахідку і кожне «що так» кропом з рамкою і маркером на карті. Тому в кожному `where`:
+- `selector` — **валідний CSS-селектор**, який знаходить саме цей елемент (перевір його у вимірах або DOM). Описи на кшталт «форма Subscribe» не підходять. Якщо збігів кілька, додай `index` (з нуля).
+- якщо елемента в DOM немає (фон, проміжок між блоками, ділянка картинки), задай `box: {x, y, w, h}` руками — у CSS px від верху сторінки, за повним скриншотом.
+
 **Виправлення — вторинне.** Звіт насамперед відповідає на «що так і що не так». До кожної знахідки — один рядок «як виправити» словами, з конкретним значенням, якщо воно очевидне (наприклад, «ціль ≥ 44 px», «контраст ≥ 4.5:1»). **Без коду.**
 
 Код (CSS/HTML) і скриншоти «до/після» — **тільки за запитом користувача** («дай код для F2», «покажи після для F1»). Для «після»:
@@ -83,19 +87,24 @@ node agent/skills/design-review/capture.mjs fix --out reviews/<id> --name F1 --c
 
 ## 6. Що так — 2–3 пункти
 
-Тільки ті, що спираються на `pass` конкретної перевірки, з її id. Не компліменти, а факти, які варто зберегти при правках.
+Тільки ті, що спираються на `pass` конкретної перевірки, з її id. Не компліменти, а факти, які варто зберегти при правках. У кожного є `where` з селектором (див. п. 4), щоб у звіті був кроп.
 
-## 7. Звіт
+## 7. Звіт і посилання
 
 Запиши `reviews/<id>/review.json` за схемою з `agent/skills/design-review/report-schema.md`. Потім:
 
 ```bash
+node agent/skills/design-review/capture.mjs boxes reviews/<id>/review.json   # координати для кропів і маркерів
 python3 agent/skills/design-review/score.py reviews/<id>/review.json
+python3 agent/skills/design-review/report.py reviews/<id>                     # report.html + report.artifact.html
 python3 viewer/build.py
-open "viewer/index.html#/r/<id>"
 ```
 
-У чаті дай коротко: загальний бал, що так (1–2 рядки), що не так (топ-3 знахідки одним рядком кожна) і посилання на звіт. Код чи «після» — лише якщо попросять.
+`boxes` пише попередження для кожного селектора, який не знайшовся. Виправ селектор або задай `box` руками й запусти знову, поки попереджень не лишиться.
+
+**Публікація посиланням.** Опублікуй `reviews/<id>/report.artifact.html` через інструмент Artifact. Файли картинок `report.py` виводить готовою мапою для параметра `files`. Перший раз передай `icon: "review"` і `description` одним реченням. URL запиши в `review.json → published_url`. При повторному ревʼю того самого id публікуй з цим `url`, щоб посилання не змінилось. Artifact приватний, доки користувач сам ним не поділиться.
+
+У чаті дай коротко: загальний бал, що так (1–2 рядки), що не так (топ-3 знахідки одним рядком кожна) і посилання. Код чи «після» — лише якщо попросять.
 
 ## 8. Оцінка звіту
 

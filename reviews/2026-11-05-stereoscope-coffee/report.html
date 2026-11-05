@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body>
+<title>Stereoscope Coffee — головна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Layout: аркуш дизайн-крити — смуги як у портфоліо; карта маркерів → «не так» з кропами → «так» → бали → усі перевірки */
+:root {
+  --ground: #FBFBF9; --surface: #F1F0EC; --line: #E4E2DB;
+  --text: #1B1B1F; --text2: #5B5B63; --ink: #1B1B1F; --on-ink: #FBFBF9;
+  --s1: #FBFBF9; --s2: #FBFBF9; --s3: #FBFBF9; --s4: #FBFBF9;
+  --mark: #C8232A; --on-mark: #FFFFFF;
+  --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: max(16px, 3vw);
+  --ease: cubic-bezier(.7, 0, .2, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #121214; --surface: #1B1B1F; --line: #2B2B31;
+    --text: #ECE9E4; --text2: #A3A0A8; --ink: #ECE9E4; --on-ink: #121214;
+    --s1: #121214; --s2: #121214; --s3: #121214; --s4: #121214;
+    --mark: #FF5A60; --on-mark: #121214;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #121214; --surface: #1B1B1F; --line: #2B2B31;
+  --text: #ECE9E4; --text2: #A3A0A8; --ink: #ECE9E4; --on-ink: #121214;
+  --s1: #121214; --s2: #121214; --s3: #121214; --s4: #121214;
+  --mark: #FF5A60; --on-mark: #121214;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wrap { padding-inline: var(--gutter); }
+.inner { max-width: 1200px; margin: 0 auto; }
+.label { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+.muted { color: var(--text2); }
+.stripe { padding-block: 64px; }
+.stripe + .stripe { border-top: 1px solid var(--line); }
+.display { margin: 0; font-weight: 700; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Hero */
+.hero { padding-block: 28px 56px; }
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: end; margin-top: 48px; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 56px); }
+.hero .lead { margin: 20px 0 0; font-size: 20px; font-weight: 450; letter-spacing: -.01em; line-height: 1.45; max-width: 52ch; text-wrap: pretty; color: var(--text); }
+.total { text-align: right; }
+.total b { display: block; font-size: clamp(80px, 11vw, 136px); font-weight: 700; letter-spacing: -.05em; line-height: .85; }
+.total span { display: block; margin-top: 10px; font-size: 13px; color: var(--text2); }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 28px; font-size: 14px; font-weight: 600; }
+.tally i { font-style: normal; color: var(--text2); font-weight: 400; }
+
+/* Map */
+.map-sec { }
+.map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.map-head h2 { font-size: clamp(26px, 3vw, 36px); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--text2); }
+.seg button { min-height: 36px; padding: 0 14px; font-size: 13px; font-weight: 700; border-right: 1px solid var(--text2); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.boards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px; align-items: start; }
+.board { min-width: 0; }
+.board-cap { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--text2); }
+.frame { position: relative; overflow: hidden; max-height: 760px; background: var(--surface); border: 1px solid var(--line); }
+.frame.open { max-height: none; }
+.frame img { display: block; width: 100%; height: auto; }
+.frame:not(.open)::after { content: ""; position: absolute; inset: auto 0 0 0; height: 96px; background: linear-gradient(transparent, var(--ground)); pointer-events: none; }
+.pin { position: absolute; border: 2px solid var(--mark); border-radius: 2px; pointer-events: none; }
+.dot {
+  position: absolute; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px;
+  display: grid; place-items: center; background: var(--mark); color: var(--on-mark);
+  font-size: 12px; font-weight: 800; text-decoration: none; box-shadow: 0 0 0 2px var(--ground);
+}
+.dot:hover, .dot:focus-visible { transform: translate(-50%, -50%) scale(1.15); }
+.more-btn { margin-top: 10px; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+.offmap { margin-top: 12px; font-size: 13px; color: var(--text2); }
+
+/* Sections */
+.sec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+.sec-title h2 { font-size: clamp(26px, 3vw, 36px); }
+.sec-title .count { font-size: 15px; font-weight: 600; color: var(--text2); }
+
+.card { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px 48px; padding-block: 40px; border-top: 1px solid var(--line); align-items: start; scroll-margin-top: 16px; }
+.card:first-of-type { border-top: 0; }
+.crop { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); max-width: 100%; }
+.crop img { position: absolute; max-width: none; }
+.crop .pin { border-width: 2.5px; }
+.crop.ok .pin { border-color: var(--ink); border-style: dashed; }
+.crop-cap { margin-top: 8px; font-size: 12px; color: var(--text2); }
+.noimg { display: grid; place-items: center; min-height: 160px; background: var(--surface); color: var(--text2); font-size: 13px; padding: 16px; text-align: center; }
+.c-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.fnum { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; background: var(--mark); color: var(--on-mark); font-size: 13px; font-weight: 700; }
+.okmark { width: 32px; height: 32px; display: grid; place-items: center; border: 2px dashed var(--ink); font-weight: 800; }
+.sev { font-size: 12px; font-weight: 650; color: var(--text2); white-space: nowrap; }
+.sev-critical { color: var(--mark); }
+.sev-major { color: var(--text); }
+.sev-minor { color: var(--text2); }
+.sev-polish { color: var(--text2); }
+.cid { font-size: 13px; color: var(--text2); }
+.card h3 { margin: 14px 0 12px; font-size: clamp(20px, 2vw, 24px); font-weight: 650; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.plain { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--text); max-width: 52ch; }
+.fixline { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--text2); max-width: 52ch; }
+.fixline b { color: var(--text); font-weight: 650; }
+.tech > summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--text2); min-height: 32px; display: inline-flex; align-items: center; }
+.tech[open] > summary { margin-bottom: 8px; }
+.tech .facts { font-size: 13px; padding-top: 4px; border-top: 1px solid var(--line); }
+.tech .facts dt { padding-top: 10px; }
+.tech .facts dd { padding-top: 8px; color: var(--text2); }
+.legend { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.legend li { border-top: 1px solid var(--line); }
+.legend a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.legend a:hover span:nth-child(2) { text-decoration: underline; }
+.legend .n { font-weight: 700; color: var(--mark); font-variant-numeric: tabular-nums; }
+.legend .s { font-size: 12px; color: var(--text2); white-space: nowrap; }
+.compact { margin-top: 8px; }
+.compact .card { padding-block: 28px; }
+.facts { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px 16px; font-size: 15px; line-height: 1.55; margin: 0; }
+.facts dt { font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); padding-top: 3px; }
+.facts dd { margin: 0; min-width: 0; }
+.facts code { font: 500 .88em var(--mono); background: var(--surface); padding: 1px 5px; overflow-wrap: anywhere; }
+.fix dd { font-weight: 600; }
+.rest > summary { cursor: pointer; padding: 20px 0; font-weight: 650; font-size: 16px; border-top: 1px solid var(--line); min-height: 44px; }
+.ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; margin-top: 28px; font-size: 14px; }
+.ctx div { min-width: 0; }
+.ctx b { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text2); margin-bottom: 4px; }
+
+/* Scores */
+.bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 64px; margin-top: 20px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px 12px; align-items: center; }
+.bar .name { font-size: 15px; font-weight: 600; }
+.bar .name small { font-size: 11px; font-weight: 650; letter-spacing: .08em; color: var(--text2); margin-left: 6px; }
+.bar .v { grid-row: span 2; text-align: right; font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+.track { height: 6px; background: var(--line); }
+.track span { display: block; height: 100%; background: var(--ink); }
+.bar.low .track span { background: var(--mark); }
+.bar.na { color: var(--text2); }
+.formula { margin-top: 28px; font-size: 13px; color: var(--text2); max-width: 80ch; }
+.checks { margin-top: 32px; }
+.checks > summary { cursor: pointer; font-weight: 650; padding: 12px 0; min-height: 44px; }
+.ctable-wrap { overflow-x: auto; }
+.ctable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ctable td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ctable td:first-child { width: 96px; white-space: nowrap; font-weight: 700; }
+.ctable .grp td { padding-top: 22px; color: var(--text2); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border-bottom: 0; }
+.st-fail { color: var(--mark); } .st-partial { color: var(--text); } .st-pass, .st-na { color: var(--text2); font-weight: 500; }
+.foot { padding-block: 32px 48px; font-size: 13px; color: var(--text2); }
+
+@media (max-width: 900px) {
+  .hero-main { grid-template-columns: minmax(0, 1fr); }
+  .total { text-align: left; order: -1; }
+  .boards { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .legend { grid-template-columns: minmax(0, 1fr); }
+  .bars { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 10px; }
+  .stripe { padding-block: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main id="app"></main>
+
+<script>
+const R = {"id": "2026-11-05-stereoscope-coffee", "title": "Stereoscope Coffee — головна", "date": "2026-11-05", "lang": "uk", "flow": [{"n": "01", "name": "Головна", "url": "https://www.stereoscopecoffee.com/", "shots": {"desktop": "01-desktop.png", "desktop_full": "01-desktop-full.png", "mobile": "01-mobile.png", "mobile_full": "01-mobile-full.png"}}], "context": {"goal": "Відвідувач знайомиться з брендом", "audience": "Покупці кави та гості кав'ярні", "platform": "desktop + mobile, mobile-first", "design_system": null, "assumptions": ["Аудиторія — покупці кави й гості кав'ярні (не уточнювалось окремо)", "Відео, 3D-пакунок і зображення продуктів не рендеряться у headless-знімках; їх оцінено за live-браузером, а картки продуктів — лише за розкладкою", "Hover, focus, Tab, стани помилок і 320 px / 200 % не перевірялись; такі перевірки позначено na або «оцінка на око»"]}, "summary": "Сторінка зібрана, консистентна за патернами, без горизонтального скролу, з одним чітким primary і чесним cookie-банером. Головні проблеми: з першого екрана не зрозуміло, що це за бренд; дрібний текст згоди не проходить контраст; цілі натискання 13–14 px.", "strengths": [{"text": "Єдина заливна primary-кнопка — Subscribe; решта контурні.", "check": "chk-focus-02", "where": [{"screen": "01", "viewport": "desktop", "selector": "form > div > div:nth-of-type(2) > button", "note": "Subscribe — єдиний primary", "box": {"x": 320, "y": 4013, "w": 370, "h": 40}}]}, {"text": "Cookie-банер з рівноцінними кнопками, поза зоною контенту.", "check": "chk-cog-05", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > div:nth-of-type(3)", "note": "Cookie-банер", "box": {"x": 1026, "y": 574, "w": 384, "h": 230}}]}, {"text": "Мобільна версія перебудована, overflowX = false.", "check": "chk-mob-03", "where": [{"screen": "01", "viewport": "mobile", "selector": "body > main > div > div:nth-of-type(2) > section", "note": "Картки продуктів у 2 колонки", "box": {"x": 0, "y": 3166, "w": 390, "h": 1065}}]}], "findings": [{"id": "F1", "check": "chk-a11y-01", "severity": "critical", "title": "Дрібний текст згоди має контраст 3.72:1", "where": [{"screen": "01", "viewport": "desktop", "selector": "form label > span", "note": "Текст згоди під формою, 12 px", "box": {"x": 341, "y": 3965, "w": 349, "h": 32}}, {"screen": "01", "viewport": "mobile", "selector": "form label > span", "note": "Текст згоди під формою, 12 px", "box": {"x": 38, "y": 4697, "w": 335, "h": 32}}, {"screen": "01", "viewport": "desktop", "selector": "form label > span", "note": "Те саме у футері", "index": 1, "box": {"x": 52, "y": 5912, "w": 425, "h": 16}}, {"screen": "01", "viewport": "mobile", "selector": "form label > span", "note": "Те саме у футері", "index": 1, "box": {"x": 46, "y": 6742, "w": 319, "h": 32}}], "evidence": "measure: contrast.failing → span і a.underline 3.72:1 при 12 px, потрібно 4.5:1; на desktop і mobile.", "why": "WCAG 1.4.3: дрібний сірий текст на сірому тлі нечитабельний для частини людей, а саме тут користувач дає юридичну згоду.", "laws": [], "fix": {"text": "Затемнити колір тексту згоди й посилання до ≥ 4.5:1 на тлі форми (приблизно #4a4a4a на #d9d9d9 — 6.2:1) або збільшити розмір до 14 px з темнішим кольором."}, "plain": "Серий дрібний текст згоди майже зливається з тлом. Саме тут людина дає юридичну згоду, а прочитати її важко."}, {"id": "F2", "check": "chk-focus-03", "severity": "major", "title": "З першого екрана не зрозуміло, що це за бренд", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(1)", "note": "Перший екран: лише лого, меню й медіа", "box": {"x": 0, "y": 796, "w": 1440, "h": 104}}, {"screen": "01", "viewport": "mobile", "selector": "body > main > div > div:nth-of-type(1)", "note": "Перший екран: лише лого, меню й медіа", "box": {"x": 0, "y": 740, "w": 390, "h": 104}}, {"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(1) > h2", "note": "Заголовок-теза — нижче першого екрана", "box": {"x": 336, "y": 978, "w": 768, "h": 72}}], "evidence": "Текст-пояснення «PURSUIT OF DEPTH AND SIMPLICITY IN COFFEE…» з'являється лише після прокрутки; в hero тільки назва і медіа.", "why": "Selective Attention (ux-law-008): без слів у першому екрані користувач не отримує відповіді «що це і для кого».", "laws": ["ux-law-008", "ux-law-015"], "fix": {"text": "Підняти заголовок-тезу в hero (під або над медіа) або додати підзаголовок на кшталт «Speciality coffee roasters — Los Angeles · Seoul»."}, "plain": "Відкриваєш сайт — бачиш назву, меню і пустий екран. Що це за бренд і чим займається, зрозуміло лише після прокрутки."}, {"id": "F3", "check": "chk-focus-04", "severity": "major", "title": "Сусідні розміри шрифту різняться на 2 px і менше", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(1) > h2", "note": "30 px, UPPERCASE", "box": {"x": 336, "y": 978, "w": 768, "h": 72}}, {"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > section > h2", "note": "24 px", "box": {"x": 30, "y": 2694, "w": 1380, "h": 32}}, {"screen": "01", "viewport": "desktop", "selector": "form label > span", "note": "12 px, згода", "box": {"x": 341, "y": 3965, "w": 349, "h": 32}}], "evidence": "measure: nearDuplicateSizes: 12/14, 14/16, 16/18; шість розмірів.", "why": "Composition (composition-001, 002): майже однакові рівні не читаються як різні — ієрархія тримається лише на регістрі.", "laws": ["composition-001", "composition-002"], "fix": {"text": "Звести дрібну шкалу до 12 / 16 і розрізняти рівні вагою або регістром; прибрати 14 px і 18 px."}, "plain": "Розмірів тексту багато, а різниця між сусідніми — 2 px. Око не бачить, що важливіше: рівні ієрархії зливаються."}, {"id": "F4", "check": "chk-group-01", "severity": "major", "title": "Кнопка відірвана від тексту, до якого належить", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(2)", "note": "ABOUT US далеко від тексту", "box": {"x": 0, "y": 1128, "w": 1440, "h": 722}}, {"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(3)", "note": "LEARN MORE у лівій колонці, текст у правій", "box": {"x": 0, "y": 1849, "w": 1440, "h": 733}}], "evidence": "Відступ кнопка–текст ≈ 330 px проти ≈ 20 px між абзацами; кнопка в іншій колонці.", "why": "Proximity (ux-law-001): пов'язане має стояти ближче за непов'язане; тут кнопка ближче до порожнього простору, ніж до змісту.", "laws": ["ux-law-001", "composition-004"], "fix": {"text": "Поставити кнопку під текстом у тій самій колонці з відступом ≈ 24 px."}, "plain": "Кнопка стоїть далеко від тексту, який вона продовжує, і в іншій колонці. Виглядає, ніби вона не до цього блоку."}, {"id": "F5", "check": "chk-int-02", "severity": "major", "title": "Чекбокси й стрілки каруселі менші за 24×24 px", "where": [{"screen": "01", "viewport": "desktop", "selector": "input[type=checkbox]", "note": "Чекбокс 13×13", "box": {"x": 320, "y": 3967, "w": 13, "h": 13}}, {"screen": "01", "viewport": "mobile", "selector": "input[type=checkbox]", "note": "Чекбокс 13×13", "box": {"x": 17, "y": 4699, "w": 13, "h": 13}}, {"screen": "01", "viewport": "desktop", "selector": "input[type=checkbox]", "note": "Чекбокс 13×13", "index": 1, "box": {"x": 31, "y": 5914, "w": 13, "h": 13}}, {"screen": "01", "viewport": "mobile", "selector": "input[type=checkbox]", "note": "Чекбокс 13×13", "index": 1, "box": {"x": 25, "y": 6744, "w": 13, "h": 13}}, {"screen": "01", "viewport": "desktop", "selector": "button.text-black", "note": "Стрілка каруселі 14×14", "box": {"x": 1313, "y": 31, "w": 96, "h": 56}}, {"screen": "01", "viewport": "desktop", "selector": "button.text-black", "note": "Стрілка каруселі 14×14", "index": 1, "box": {"x": 1357, "y": 5788, "w": 14, "h": 14}}], "evidence": "measure: targets.smallerThan24 — 5 елементів на кожному вʼюпорті (також chk-mob-01).", "why": "Fitts (ux-law-021) і WCAG 2.5.8: мала ціль — більше промахів, особливо на дотику (орієнтир 44 px).", "laws": ["ux-law-021"], "fix": {"text": "Збільшити зону натискання до 44×44 px (padding або label навколо чекбокса, область кнопки для стрілок) без зміни вигляду."}, "plain": "Чекбокси й стрілки завбільшки з макове зерня (13–14 px). На телефоні в них важко влучити."}, {"id": "F6", "check": "chk-cog-04", "severity": "major", "title": "Пункт меню CONNECT незрозумілий без відкриття", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > header:nth-of-type(1) > div > div > div:nth-of-type(2) > a", "note": "CONNECT", "box": {"x": 112, "y": 31, "w": 115, "h": 56}}, {"screen": "01", "viewport": "desktop", "selector": "body > header:nth-of-type(1) > div > div > div:nth-of-type(2)", "note": "Меню", "box": {"x": 112, "y": 31, "w": 115, "h": 56}}], "evidence": "Оцінка на око: назва не каже, що всередині.", "why": "Mental Model (ux-law-015): назви розділів мають бути мовою користувача.", "laws": ["ux-law-015", "ux-law-013"], "fix": {"text": "Перейменувати на очікуване слово (Contact, Locations) залежно від вмісту."}, "plain": "«Connect» — що там: контакти, магазини, соцмережі? Без відкриття не зрозуміло."}, {"id": "F7", "check": "chk-copy-01", "severity": "major", "title": "Кнопки «Learn more» і «About us» не кажуть, що буде", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a", "note": "ABOUT US", "box": {"x": 766, "y": 1733, "w": 111, "h": 54}}, {"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > a", "note": "LEARN MORE", "box": {"x": 60, "y": 2431, "w": 133, "h": 54}}], "evidence": "Оцінка на око: три «Learn more» ведуть у різні місця.", "why": "Mental Model (ux-law-015): кнопка — дієслово й результат.", "laws": ["ux-law-015", "composition-010"], "fix": {"text": "Назвати результат: «Read our story», «Meet our farmers», «Find a café»."}, "plain": "Три однакові «Learn more» ведуть у різні місця. Людина не знає, куди потрапить."}, {"id": "F8", "check": "chk-copy-03", "severity": "major", "title": "Поле e-mail без видимого підпису", "where": [{"screen": "01", "viewport": "desktop", "selector": "form > div > div:nth-of-type(1) > input", "note": "Поле e-mail без підпису", "box": {"x": 320, "y": 3876, "w": 370, "h": 41}}, {"screen": "01", "viewport": "mobile", "selector": "form > div > div:nth-of-type(1) > input", "note": "Поле e-mail без підпису", "box": {"x": 17, "y": 4608, "w": 356, "h": 41}}], "evidence": "Оцінка на око: підпис зникає під час введення; заголовок секції не є label.", "why": "WCAG 3.3.2 і Working Memory (ux-law-009): після початку введення користувач не бачить, що саме вводить.", "laws": ["ux-law-009"], "fix": {"text": "Додати видимий <label> «Email» над полем."}, "plain": "У полі e-mail лише підказка всередині. Почав писати — підказка зникла, і не видно, що це за поле."}, {"id": "F9", "check": "chk-cons-02", "severity": "minor", "title": "Заголовки секцій різні за регістром і розміром", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(1) > h2", "note": "UPPERCASE 30 px", "box": {"x": 336, "y": 978, "w": 768, "h": 72}}, {"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(3) > h2", "note": "Sentence case 30 px", "box": {"x": 30, "y": 1946, "w": 439, "h": 429}}, {"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > section > h2", "note": "UPPERCASE 24 px", "box": {"x": 30, "y": 2694, "w": 1380, "h": 32}}], "evidence": "Оцінка на око за знімками й measure: fontSizes 30 і 24 px.", "why": "Repetition (composition-005): однакова роль — однаковий вигляд.", "laws": ["composition-005", "ux-law-002"], "fix": {"text": "Звести заголовки секцій до одного стилю (регістр і розмір) і лишити один різновид «Learn more»."}, "plain": "Заголовки секцій відрізняються регістром і розміром без причини. Складається враження недбалості."}, {"id": "F10", "check": "chk-grid-03", "severity": "minor", "title": "Сітка «New release» залишає великі порожні зони", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > section", "note": "Сітка «New release»", "box": {"x": 0, "y": 2630, "w": 1440, "h": 1083}}], "evidence": "Оцінка на око: 3 картки у 4-колонковому полотні різної висоти.", "why": "Balance (composition-006): перекіс мас у лівий верхній кут.", "laws": ["composition-006", "composition-007"], "fix": {"text": "Вирівняти висоти карток або розтягнути сітку на всю ширину."}, "plain": "У сітці «New release» три картки різної висоти, під малими й праворуч лишаються великі порожні зони."}, {"id": "F11", "check": "chk-grid-01", "severity": "polish", "title": "Лінії вирівнювання майже збігаються", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(3) > h2", "note": "Заголовок x=30", "box": {"x": 30, "y": 1946, "w": 439, "h": 429}}, {"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > a", "note": "Кнопка x=60", "box": {"x": 60, "y": 2431, "w": 133, "h": 54}}], "evidence": "Оцінка на око за знімками.", "why": "Alignment (composition-003): зсуви на 1–30 px виглядають випадковими.", "laws": ["composition-003"], "fix": {"text": "Звести ліві краї до однієї лінії (30 px) і однієї внутрішньої лінії колонки."}, "plain": "Лівий край блоків зсунутий на кілька пікселів у різних секціях. Око це відчуває, хоч і не завжди помічає."}, {"id": "F12", "check": "chk-grid-02", "severity": "polish", "title": "Відступи 30 і 31 px поза 4-pt шкалою", "where": [{"screen": "01", "viewport": "desktop", "selector": "body > main > div > div:nth-of-type(2) > div:nth-of-type(3)", "note": "Секція з відступами 30 px", "box": {"x": 0, "y": 1849, "w": 1440, "h": 733}}], "evidence": "measure: spacing.offFourPointScale.", "why": "Grid and Spacing Scale (composition-008).", "laws": ["composition-008"], "fix": {"text": "Замінити 30 і 31 px на 32 px."}, "plain": "Відступи 30 і 31 px випадають із кроку 4 px. Дрібниця, але з неї складається «неакуратність»."}], "outside_checklist": [{"text": "Помилки в тексті: «LEARN MORE ABOUT OUR NEW COFFE», «has received severals international design awards».", "proposed_check": "Тексти без друкарських помилок (chk-copy-04, довіра до бренду — ux-law-007)"}, {"text": "Інструмент вимірювання повернув контраст 1.24:1 для меню, що на знімку темне на світлому (ймовірно mix-blend або прозорі шари).", "proposed_check": "Не перевірка, а доробка measure.js: пропускати елементи з mix-blend-mode і прозорим фоном"}], "checks": {"chk-focus-01": {"status": "pass", "evidence": "Оцінка на око: у hero домінує 3D-пакунок кави на пустому сірому тлі (live-браузер, 1024 px); у headless-знімку медіа не рендериться. Збігається з метою — познайомитися з брендом через продукт."}, "chk-focus-02": {"status": "pass", "evidence": "Єдина заливна кнопка — Subscribe (primaryCandidates: 2, у різних зонах); решта — контурні (ABOUT US, LEARN MORE)."}, "chk-focus-03": {"status": "partial", "evidence": "Перший екран 1440×900 і 390×844: лого, меню, плеєр, cookie-банер. Що це за бренд і для кого — сказано лише нижче: заголовок «PURSUIT OF DEPTH…» починається на y≈985 при висоті екрана 900."}, "chk-focus-04": {"status": "partial", "evidence": "measure: 6 розмірів (12/14/16/18/24/30 px), nearDuplicateSizes: 12/14, 14/16, 16/18 — пари з різницею ≤ 2 px. Основна маса тексту — 16 px (42 елементи), 14 px — 15."}, "chk-focus-05": {"status": "pass", "evidence": "Оцінка на око: одна гротескна гарнітура; ваги 400/500; основний текст 16 px; міжрядковий ≈ 1.31 (21 px / 16 px за знімком)."}, "chk-group-01": {"status": "partial", "evidence": "Desktop, секція «Coffee as Life»: кнопка LEARN MORE (x≈60) стоїть у лівій колонці, а текст, до якого вона належить, — у правій (x≈736). Секція «About»: ABOUT US на ≈330 px нижче абзацу при відступі між абзацами ≈20 px. Інші групи (картки, форма) — ок."}, "chk-group-02": {"status": "pass", "evidence": "Підкреслені сірі «Learn more», «olssonbarbieri», «Seoul - Gangnam» — клікабельні посилання; неклікабельний текст не підкреслений."}, "chk-group-03": {"status": "pass", "evidence": "Контейнерів у сітці блоків не більше двох рівнів (рамка секції + картка/поле)."}, "chk-grid-01": {"status": "partial", "evidence": "Ліві краї: 30/31/32 px (меню, секції, футер), 17 px (HIGHLIGHTED AWARDS), 60 px (LEARN MORE) проти 30 px у заголовка тієї ж секції; текст-колонка 766 px проти 736 px у сусідній секції."}, "chk-grid-02": {"status": "partial", "evidence": "measure desktop: offFourPointScale 30px×45, 31px×2 (решта кратні 4: 8/12/16/32/48/96). Mobile — шкала чиста (1px — лише межі)."}, "chk-grid-03": {"status": "partial", "evidence": "Desktop, «NEW RELEASE»: велика картка Kenya ≈680×610 і дві малі ≈215×300; під малими ≈ 520 px порожнього місця, праворуч ≈ 230 px порожнечі — сітка з 3 елементів у 4-колонковому полотні."}, "chk-grid-04": {"status": "pass", "evidence": "measure: lineLength.over85cpl — порожньо; основний абзац ≈ 65–70 символів у рядку."}, "chk-cons-01": {"status": "pass", "evidence": "Лого по центру, меню зліва, SIGN IN / BAG (0) справа; на mobile — гамбургер. Стандартні патерни e-commerce."}, "chk-cons-02": {"status": "partial", "evidence": "Заголовки секцій різні за регістром і розміром: «PURSUIT OF DEPTH…» (30 px, UPPERCASE) проти «Coffee as Life: …» (30 px, Sentence case) проти «NEW RELEASE» (24 px). Дві різні форми дії «Learn more»: контурна кнопка й підкреслене сіре посилання."}, "chk-cons-03": {"status": "na", "evidence": "Головна сторінка, внутрішніх розділів у флоу немає"}, "chk-cog-01": {"status": "pass", "evidence": "У точці рішення 3 продукти, меню з 5 пунктів — у межах норми."}, "chk-cog-02": {"status": "pass", "evidence": "Чекбокс згоди не передвибраний — правильно для opt-in; дефолти не потрібні."}, "chk-cog-03": {"status": "na", "evidence": "Немає багатокрокового сценарію"}, "chk-cog-04": {"status": "partial", "evidence": "Оцінка на око: пункт меню CONNECT не мовою користувача — незрозуміло, що за ним (контакти, локації, соцмережі); WHOLESALE і SHOP дублюються в футері."}, "chk-cog-05": {"status": "pass", "evidence": "Cookie-банер у нижньому правому куті з рівноцінними «Only necessary» / «Allow all», не перекриває меню й контент."}, "chk-int-01": {"status": "pass", "evidence": "Оцінка на око (hover і focus не перевірялись): кнопки з рамкою, посилання підкреслені, меню в панелі — впізнавані без наведення."}, "chk-int-02": {"status": "fail", "evidence": "measure (desktop): checkbox 13×13 ×2, кнопки каруселі 14×14 ×2, лого-посилання 200×21; (mobile) ті самі 13×13 і 14×14, лого 150×16 — менше 24×24 (WCAG 2.5.8)."}, "chk-int-03": {"status": "na", "evidence": "Потрібне живе тестування взаємодії — у цьому проході не виконувалось"}, "chk-int-04": {"status": "na", "evidence": "Стан помилки поля e-mail не відтворювався"}, "chk-int-05": {"status": "na", "evidence": "Немає багатокрокових процесів"}, "chk-copy-01": {"status": "partial", "evidence": "Кнопки «ABOUT US», «LEARN MORE» ×3 не кажуть, що буде; заголовок «Coffee as Life: The Flower…» починається не з ключового слова. Оцінка на око."}, "chk-copy-02": {"status": "pass", "evidence": "Абзаци по 3–4 рядки, підзаголовки в кожній секції."}, "chk-copy-03": {"status": "partial", "evidence": "Поле e-mail (2 форми) — лише placeholder «Enter your email address»; видимого підпису немає, заголовок секції (NEWSLETTER) — не label. Оцінка на око; атрибути label не вимірювались."}, "chk-a11y-01": {"status": "partial", "evidence": "measure: privacy-текст і посилання біля чекбокса — 3.72:1 при 12 px (потрібно 4.5:1), desktop і mobile. Також 2.07:1 у блоці SOCIAL MEDIA і 1.24:1 у меню — вимір ненадійний (на знімку текст темний на світлому), тому до балів не береться."}, "chk-a11y-02": {"status": "pass", "evidence": "Посилання підкреслені; статус CLOSED має текст і червону крапку."}, "chk-a11y-03": {"status": "na", "evidence": "Tab-прохід і focus-стани не перевірялись у цьому проході"}, "chk-a11y-04": {"status": "pass", "evidence": "measure: overflowX = false на 390 px і 1440 px. На 320 px і масштаб 200 % — не перевірялось."}, "chk-mob-01": {"status": "fail", "evidence": "measure (mobile 390): checkbox 13×13 ×2, стрілки каруселі 14×14 ×2, лого-посилання 150×16 — менше 24 px (fail за правилом). Див. F5."}, "chk-mob-02": {"status": "pass", "evidence": "Оцінка на око: меню за гамбургером, ключових функцій лише на hover не помічено."}, "chk-mob-03": {"status": "pass", "evidence": "Одна колонка, заголовок перебудований у 4 рядки, картки продуктів 2 в ряд; overflowX = false."}, "chk-mob-04": {"status": "na", "evidence": "Атрибути type / inputmode / autocomplete поля e-mail не вимірювались"}, "chk-flow-01": {"status": "na", "evidence": "Один екран — флоу немає"}, "chk-flow-02": {"status": "na", "evidence": "Один екран — флоу немає"}, "chk-flow-03": {"status": "na", "evidence": "Один екран — флоу немає"}, "chk-flow-04": {"status": "na", "evidence": "Один екран — флоу немає"}, "chk-ds-01": {"status": "na", "evidence": "Дизайн-системи немає (відповідь користувача)"}, "chk-ds-02": {"status": "na", "evidence": "Дизайн-системи немає (відповідь користувача)"}, "chk-exp-01": {"status": "na", "evidence": "Екран успіху, порожній стан і помилку у цьому проході не відтворювали"}, "chk-exp-02": {"status": "pass", "evidence": "Онбордингу немає, основний шлях відкритий; cookie-банер не блокує сторінку."}}, "rating": null, "scores": {"overall": 75, "blocks": {"focus": 81, "group": 79, "grid": 67, "cons": 86, "cog": 85, "int": 50, "copy": 58, "a11y": 75, "mob": 67, "flow": null, "ds": null, "exp": 100}, "counts": {"pass": 17, "partial": 11, "fail": 2, "na": 14}}, "checklist": {"chk-focus-01": {"title": "Головну дію видно за 2 секунди", "block": "focus", "severity": "critical"}, "chk-focus-02": {"title": "Не більше однієї primary-дії на контекст", "block": "focus", "severity": "major"}, "chk-focus-03": {"title": "Призначення екрана зрозуміле з першого екрана", "block": "focus", "severity": "major"}, "chk-focus-04": {"title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»", "block": "focus", "severity": "major"}, "chk-focus-05": {"title": "Типографіка зібрана: мало гарнітур, читабельний текст", "block": "focus", "severity": "polish"}, "chk-group-01": {"title": "Пов'язане стоїть разом, непов'язане — розділене", "block": "group", "severity": "major"}, "chk-group-02": {"title": "Схожість не обманює", "block": "group", "severity": "major"}, "chk-group-03": {"title": "Межі груп не надлишкові й не вкладені без потреби", "block": "group", "severity": "minor"}, "chk-grid-01": {"title": "Елементи вирівняні за спільними лініями", "block": "grid", "severity": "polish"}, "chk-grid-02": {"title": "Відступи з обмеженої шкали", "block": "grid", "severity": "polish"}, "chk-grid-03": {"title": "Простір працює, макет не перевантажений", "block": "grid", "severity": "minor"}, "chk-grid-04": {"title": "Довжина рядка придатна для читання", "block": "grid", "severity": "minor"}, "chk-cons-01": {"title": "Стандартні патерни там, де їх чекають", "block": "cons", "severity": "major"}, "chk-cons-02": {"title": "Однакові ролі — однаковий вигляд", "block": "cons", "severity": "minor"}, "chk-cons-03": {"title": "Користувач знає, де він", "block": "cons", "severity": "major"}, "chk-cog-01": {"title": "Кількість одночасних рівноцінних варіантів обмежена", "block": "cog", "severity": "major"}, "chk-cog-02": {"title": "Розумні значення за замовчуванням", "block": "cog", "severity": "minor"}, "chk-cog-03": {"title": "Не треба пам'ятати між кроками", "block": "cog", "severity": "major"}, "chk-cog-04": {"title": "Структура навігації відповідає моделі користувача", "block": "cog", "severity": "major"}, "chk-cog-05": {"title": "Важливе повідомлення там, куди дивляться", "block": "cog", "severity": "major"}, "chk-int-01": {"title": "Інтерактивне виглядає інтерактивним", "block": "int", "severity": "major"}, "chk-int-02": {"title": "Цілі достатнього розміру й на зручній відстані", "block": "int", "severity": "major"}, "chk-int-03": {"title": "Кожна дія дає миттєвий відгук", "block": "int", "severity": "major"}, "chk-int-04": {"title": "Введення прощає формат, помилки пояснюють, як виправити", "block": "int", "severity": "major"}, "chk-int-05": {"title": "Прогрес у багатокрокових процесах видно", "block": "int", "severity": "minor"}, "chk-copy-01": {"title": "Заголовки й кнопки кажуть, що буде", "block": "copy", "severity": "major"}, "chk-copy-02": {"title": "Текст сканується", "block": "copy", "severity": "minor"}, "chk-copy-03": {"title": "Підписи й інструкції там, де потрібні", "block": "copy", "severity": "major"}, "chk-a11y-01": {"title": "Контраст тексту і UI достатній", "block": "a11y", "severity": "critical"}, "chk-a11y-02": {"title": "Колір не єдиний носій сенсу", "block": "a11y", "severity": "major"}, "chk-a11y-03": {"title": "Фокус видно, порядок логічний", "block": "a11y", "severity": "major"}, "chk-a11y-04": {"title": "Макет витримує вузький екран і збільшення тексту", "block": "a11y", "severity": "major"}, "chk-mob-01": {"title": "Цілі для дотику зручного розміру", "block": "mob", "severity": "major"}, "chk-mob-02": {"title": "Ключові дії досяжні й не залежать від hover", "block": "mob", "severity": "major"}, "chk-mob-03": {"title": "Мобільний макет — не стиснутий десктоп", "block": "mob", "severity": "major"}, "chk-mob-04": {"title": "Поля введення зручні на телефоні", "block": "mob", "severity": "minor"}, "chk-flow-01": {"title": "Екрани флоу говорять однією мовою", "block": "flow", "severity": "major"}, "chk-flow-02": {"title": "Зрозуміло, де ти у флоу, і можна повернутись", "block": "flow", "severity": "major"}, "chk-flow-03": {"title": "Контекст переноситься між екранами", "block": "flow", "severity": "major"}, "chk-flow-04": {"title": "Немає зайвих кроків", "block": "flow", "severity": "minor"}, "chk-ds-01": {"title": "Значення беруться з дизайн-системи", "block": "ds", "severity": "minor"}, "chk-ds-02": {"title": "Компоненти використані за призначенням", "block": "ds", "severity": "minor"}, "chk-exp-01": {"title": "Фінал і моменти болю спроєктовані", "block": "exp", "severity": "minor"}, "chk-exp-02": {"title": "Онбординг не стоїть між користувачем і цінністю", "block": "exp", "severity": "minor"}}, "dims": {"01": {"desktop": {"w": 1440, "h": 6662, "img": "01-desktop-full.png"}, "mobile": {"w": 390, "h": 8000, "img": "01-mobile-full.png"}}}};
+const T = {
+  uk: { review: "Ревʼю", screen: "екран", screens: ["екран", "екрани", "екранів"], map: "Де проблеми", wrong: "Що не так", details: "Деталі", change: "Що змінити", overview: "Усі проблеми", context: "Контекст і припущення", right: "Що так",
+    scores: "Бали", checks: "Усі перевірки", where: "Де", evidence: "Доказ", why: "Чому", fix: "Як виправити", more: n => `Показати ще ${n} дрібніших`,
+    showAll: "Показати всю сторінку", collapse: "Згорнути", desktop: "Desktop 1440", mobile: "Mobile 390", total: "загальний бал зі 100",
+    nomap: "без місця на екрані", goal: "Мета", audience: "Аудиторія", platform: "Платформа", ds: "Дизайн-система", none: "немає", assumptions: "Припущення",
+    status: { pass: "✓ так", partial: "◐ частково", fail: "✕ ні", na: "— н/з" }, sev: { critical: "критично", major: "суттєво", minor: "дрібно", polish: "шліфування" },
+    blocks: { focus: "Фокус та ієрархія", group: "Групування", grid: "Сітка й простір", cons: "Консистентність", cog: "Когнітивне навантаження", int: "Взаємодія", copy: "Контент", a11y: "Доступність", mob: "Мобільний", flow: "Флоу", ds: "Дизайн-система", exp: "Емоція й фінал" },
+    formula: "Бали рахуються формулою, а не на око: вага перевірки — критично 10, суттєво 5, дрібно 2, шліфування 1; «ні» — повний штраф, «частково» — половина. Блок = 100 × (1 − штрафи / ваги). Блоки, позначені ×1.5, важать більше в загальному балі. Провалене критичне обмежує блок до 49, загальний — до 59.",
+    method: (n) => `Designer Man · design-review · ${n} перевірок · кожна знахідка спирається на перевірку й закон із бази знань` },
+  en: { review: "Review", screen: "screen", screens: ["screen", "screens", "screens"], map: "Where the problems are", wrong: "What's wrong", details: "Details", change: "What to change", overview: "All problems", context: "Context and assumptions", right: "What works",
+    scores: "Scores", checks: "All checks", where: "Where", evidence: "Evidence", why: "Why", fix: "How to fix", more: n => `Show ${n} smaller ones`,
+    showAll: "Show full page", collapse: "Collapse", desktop: "Desktop 1440", mobile: "Mobile 390", total: "overall score out of 100",
+    nomap: "not tied to a spot", goal: "Goal", audience: "Audience", platform: "Platform", ds: "Design system", none: "none", assumptions: "Assumptions",
+    status: { pass: "✓ pass", partial: "◐ partial", fail: "✕ fail", na: "— n/a" }, sev: { critical: "critical", major: "major", minor: "minor", polish: "polish" },
+    blocks: { focus: "Focus & hierarchy", group: "Grouping", grid: "Grid & space", cons: "Consistency", cog: "Cognitive load", int: "Interaction", copy: "Content", a11y: "Accessibility", mob: "Mobile", flow: "Flow", ds: "Design system", exp: "Emotion & finish" },
+    formula: "Scores come from a formula: check weight — critical 10, major 5, minor 2, polish 1; fail = full penalty, partial = half. Block = 100 × (1 − penalties / weights). Blocks marked ×1.5 weigh more overall. A failed critical caps the block at 49 and the total at 59.",
+    method: (n) => `Designer Man · design-review · ${n} checks · every finding rests on a check and a law from the knowledge base` },
+}[R.lang === "en" ? "en" : "uk"];
+const PRIO = new Set(["focus", "group", "grid", "cons", "a11y"]);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const plural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; return `${n} ${a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many}`; };
+const dims = (screen, vp) => R.dims?.[screen]?.[vp];   // { w, h, img }
+
+/* Кроп з повного скриншота: картинка масштабується у відсотках, тож DPR не має значення */
+function crop(where, kind) {
+  const d = where && dims(where.screen, where.viewport), b = where?.box;
+  if (!d || !b) return `<div class="noimg">${T.nomap}</div>`;
+  const pad = where.viewport === "mobile" ? 20 : 48, minW = where.viewport === "mobile" ? 300 : 560, minH = 180;
+  const mobile = where.viewport === "mobile";
+  const cw = Math.min(Math.max(b.w + pad * 2, minW), d.w);
+  const ch = Math.min(Math.max(b.h + pad * 2, minH, cw * 0.32), d.h, cw * (mobile ? 1.25 : 0.62));
+  const cx = Math.min(Math.max(0, b.x + b.w / 2 - cw / 2), d.w - cw);
+  // Великий елемент не влазить — показуємо його верх, а не середину
+  const cy = Math.min(Math.max(0, b.h + pad * 2 > ch ? b.y - pad : b.y + b.h / 2 - ch / 2), Math.max(0, d.h - ch));
+  const pct = (v, of) => (v / of * 100).toFixed(3) + "%";
+  return `<div class="crop ${kind === "ok" ? "ok" : ""}" style="aspect-ratio:${cw.toFixed(0)}/${ch.toFixed(0)}">
+      <img src="${esc(d.img)}" alt="" loading="lazy" style="width:${pct(d.w, cw)};left:${pct(-cx, cw)};top:${pct(-cy, ch)}">
+      <span class="pin" style="left:${pct(b.x - cx, cw)};top:${pct(b.y - cy, ch)};width:${pct(b.w, cw)};height:${pct(b.h, ch)}"></span>
+    </div>
+    <div class="crop-cap">${T.screen} ${esc(where.screen)} · ${esc(where.viewport)}${where.selector ? ` · <code>${esc(where.selector)}</code>` : ""}</div>`;
+}
+
+function board(screen, vp) {
+  const d = dims(screen, vp);
+  if (!d) return "";
+  // Один пін на проблему в кожному вʼюпорті — перший елемент; решта видно в картці
+  const pins = (R.findings || []).flatMap((f, i) => { const w = (f.where || []).find(x => x.screen === screen && x.viewport === vp && x.box);
+    return w ? [{ n: f.id || "F" + (i + 1), b: w.box }] : []; });
+  const pct = (v, of) => (v / of * 100).toFixed(3) + "%";
+  return `<div class="board">
+    <div class="board-cap label"><span>${vp === "desktop" ? T.desktop : T.mobile}</span><span class="num">${pins.length}</span></div>
+    <div class="frame" id="fr-${screen}-${vp}">
+      <img src="${esc(d.img)}" alt="${T.screen} ${esc(screen)}, ${vp}" loading="lazy">
+      ${pins.map(p => `<span class="pin" style="left:${pct(p.b.x, d.w)};top:${pct(p.b.y, d.h)};width:${pct(p.b.w, d.w)};height:${pct(p.b.h, d.h)}"></span>
+        <a class="dot" href="#${esc(p.n)}" style="left:clamp(14px, ${pct(p.b.x, d.w)}, calc(100% - 14px));top:clamp(14px, ${pct(p.b.y, d.h)}, calc(100% - 14px))" aria-label="${esc(p.n)}">${esc(p.n.replace(/^F/, ""))}</a>`).join("")}
+    </div>
+    <button class="more-btn" data-frame="fr-${screen}-${vp}" aria-expanded="false">${T.showAll}</button>
+  </div>`;
+}
+
+function finding(f, i) {
+  const w = (f.where || [])[0];
+  const id = f.id || "F" + (i + 1);
+  return `<article class="card" id="${esc(id)}">
+    <div>${crop(w, "bad")}</div>
+    <div>
+      <div class="c-head"><span class="fnum">${esc(id.replace(/^F/, ""))}</span><span class="sev sev-${esc(f.severity)}">${T.sev[f.severity] || esc(f.severity)}</span></div>
+      <h3>${esc(f.title)}</h3>
+      ${(f.plain || f.why) ? `<p class="plain">${inl(f.plain || f.why)}</p>` : ""}
+      ${f.fix?.text ? `<p class="fixline"><b>${T.change}.</b> ${inl(f.fix.text)}</p>` : ""}
+      <details class="tech"><summary>${T.details}</summary>
+        <dl class="facts">
+          <dt>${T.where}</dt><dd>${(f.where || []).map(x => `${T.screen} ${esc(x.screen)} · ${esc(x.viewport)}${x.note ? " — " + esc(x.note) : ""}`).join("<br>") || T.nomap}</dd>
+          ${f.evidence ? `<dt>${T.evidence}</dt><dd>${inl(f.evidence)}</dd>` : ""}
+          ${f.plain && f.why ? `<dt>${T.why}</dt><dd>${inl(f.why)}${f.laws?.length ? ` <span class="muted">(${f.laws.map(esc).join(", ")})</span>` : ""}</dd>` : ""}
+          <dt>check</dt><dd>${esc(f.check)}${R.checklist?.[f.check] ? " · " + esc(R.checklist[f.check].title) : ""}</dd>
+        </dl>
+      </details>
+    </div>
+  </article>`;
+}
+
+function strength(s) {
+  return `<article class="card">
+    <div>${crop((s.where || [])[0], "ok")}</div>
+    <div>
+      <div class="c-head"><span class="okmark" aria-hidden="true">✓</span></div>
+      <h3>${esc(s.text)}</h3>
+      <details class="tech"><summary>${T.details}</summary><dl class="facts"><dt>check</dt><dd>${esc(s.check)}${R.checklist?.[s.check] ? " · " + esc(R.checklist[s.check].title) : ""}</dd>${s.evidence ? `<dt>${T.evidence}</dt><dd>${inl(s.evidence)}</dd>` : ""}</dl></details>
+    </div>
+  </article>`;
+}
+
+let curScreen = (R.flow || [])[0]?.n;
+function render() {
+  const sc = R.scores || {}, c = R.context || {}, flow = R.flow || [], fs = R.findings || [];
+  const isTop = f => f.severity === "critical" || f.severity === "major";
+  const top = fs.filter(isTop), rest = fs.filter(f => !isTop(f));
+  const nChecks = Object.keys(R.checklist || {}).length;
+  const unmapped = fs.filter(f => !(f.where || []).some(w => w.box)).length;
+  let last;
+  document.getElementById("app").innerHTML = `
+  <header class="hero wrap"><div class="inner">
+    <div class="hero-top label"><span>Designer Man · ${T.review}</span><span class="num">${esc(R.date)} · ${plural(flow.length, T.screens)}</span></div>
+    <div class="hero-main">
+      <div><h1 class="display">${esc(R.title)}</h1>${R.summary ? `<p class="lead">${esc(R.summary)}</p>` : ""}</div>
+      <div class="total num"><b>${sc.overall ?? "—"}</b><span>${T.total}</span></div>
+    </div>
+    ${false ? `<div class="tally num"><span>${sc.counts.fail} <i>${T.status.fail.slice(2)}</i></span><span>${sc.counts.partial} <i>${T.status.partial.slice(2)}</i></span><span>${sc.counts.pass} <i>${T.status.pass.slice(2)}</i></span><span>${sc.counts.na} <i>${T.status.na.slice(2)}</i></span></div>` : ""}
+  </div></header>
+
+  <section class="map-sec stripe wrap" aria-label="${T.map}"><div class="inner">
+    <div class="map-head">
+      <h2 class="display">${T.map}</h2>
+      ${flow.length > 1 ? `<div class="seg" role="group" aria-label="${T.screen}">${flow.map(s => `<button data-screen="${esc(s.n)}" aria-pressed="${s.n === curScreen}">${esc(s.n)} · ${esc(s.name || "")}</button>`).join("")}</div>` : `<span class="muted">${esc(flow[0]?.name || "")}</span>`}
+    </div>
+    <div class="boards">${board(curScreen, "desktop")}${board(curScreen, "mobile")}</div>
+    ${unmapped ? `<p class="offmap">+ ${unmapped} ${T.nomap}</p>` : ""}
+    <ol class="legend">${fs.map((f, i) => { const id = f.id || "F" + (i + 1); return `<li><a href="#${esc(id)}"><span class="n">${esc(id.replace(/^F/, ""))}</span><span>${esc(f.title)}</span><span class="s">${T.sev[f.severity] || ""}</span></a></li>`; }).join("")}</ol>
+  </div></section>
+
+  <section class="stripe wrap" aria-label="${T.wrong}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.wrong}</h2><span class="count num">${fs.length}</span></div>
+    ${top.map(finding).join("")}
+    ${rest.length ? `<details class="rest"><summary>${T.more(rest.length)}</summary><div class="compact">${rest.map(f => finding(f, fs.indexOf(f))).join("")}</div></details>` : ""}
+  </div></section>
+
+  ${(R.strengths || []).length ? `<section class="stripe wrap" aria-label="${T.right}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.right}</h2></div>
+    ${R.strengths.map(strength).join("")}
+  </div></section>` : ""}
+
+  <section class="stripe wrap" aria-label="${T.scores}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.scores}</h2></div>
+    <div class="bars">${Object.entries(T.blocks).map(([b, name]) => { const v = sc.blocks?.[b];
+      return `<div class="bar ${v == null ? "na" : v < 50 ? "low" : ""}"><span class="name">${name}${PRIO.has(b) ? "<small>×1.5</small>" : ""}</span><span class="v num">${v ?? "—"}</span>
+        <span class="track" role="img" aria-label="${name}: ${v ?? "n/a"}"><span style="width:${v ?? 0}%"></span></span></div>`; }).join("")}</div>
+    <details class="checks"><summary>${T.checks} · ${nChecks}</summary><p class="formula">${T.formula}</p><div class="ctable-wrap"><table class="ctable"><tbody>
+      ${Object.entries(R.checklist || {}).map(([cid, m]) => { const r = R.checks?.[cid] || { status: "na" };
+        const g = m.block !== last ? `<tr class="grp"><td colspan="3">${T.blocks[m.block] || m.block}</td></tr>` : ""; last = m.block;
+        return g + `<tr><td class="st-${r.status}">${T.status[r.status] || esc(r.status)}</td><td>${esc(m.title)}<br><span class="cid">${esc(cid)} · ${T.sev[r.severity || m.severity]}</span></td><td class="muted">${inl(r.evidence || "")}</td></tr>`; }).join("")}
+    </tbody></table></div></details>
+  </div></section>
+
+  <footer class="foot wrap"><div class="inner">
+    <details class="checks"><summary>${T.context}</summary><div class="ctx">
+      ${c.goal ? `<div><b>${T.goal}</b>${esc(c.goal)}</div>` : ""}${c.audience ? `<div><b>${T.audience}</b>${esc(c.audience)}</div>` : ""}
+      ${c.platform ? `<div><b>${T.platform}</b>${esc(c.platform)}</div>` : ""}<div><b>${T.ds}</b>${esc(c.design_system || T.none)}</div>
+      ${c.assumptions?.length ? `<div><b>${T.assumptions}</b>${c.assumptions.map(esc).join("<br>")}</div>` : ""}
+    </div></details>
+    <p>${T.method(nChecks)}</p></div></footer>`;
+}
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-screen]");
+  if (s) { curScreen = s.dataset.screen; render(); return; }
+  const m = e.target.closest("[data-frame]");
+  if (m) { const f = document.getElementById(m.dataset.frame), open = f.classList.toggle("open"); m.textContent = open ? T.collapse : T.showAll; m.setAttribute("aria-expanded", open); }
+});
+render();
+</script>
+
+</body>
+</html>

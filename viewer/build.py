@@ -21,12 +21,14 @@ FIELD = {
     "id": re.compile(r"\*\*id:\*\*\s*([\w.-]+)"),
     "level": re.compile(r"\*\*рівень:\*\*\s*([ABC])"),
     "status": re.compile(r"\*\*статус:\*\*\s*(active|watch|deprecated)"),
+    "verified": re.compile(r"\*\*звірено:\*\*\s*(так|ні)"),
+    "myth": re.compile(r"\*\*тип:\*\*\s*(міф)"),
     "severity": re.compile(r"\*\*серйозність:\*\*\s*(critical|major|minor|polish)"),
     "checked": re.compile(r"(?:перевірено|додано / перевірено):\*\*\s*(?:[\d-]+\s*/\s*)?(\d{4}-\d{2}-\d{2})"),
 }
 RULE = re.compile(r"\*\*Правило\.\*\*\s*(.+)")
 # Рядки метаданих («- **id:** …», «- **рівень:** …») — показуємо окремо, тож прибираємо з тіла
-META_LINE = re.compile(r"^- \*\*(id|рівень|статус|додано / перевірено|перевірено|джерела|походження):\*\*.*$", re.M)
+META_LINE = re.compile(r"^- \*\*(id|рівень|статус|додано / перевірено|перевірено|джерела|походження|звірено|тип):\*\*.*$", re.M)
 SOURCES = re.compile(r"^- \*\*(?:джерела|походження):\*\*\s*(.+)$", re.M)
 
 
@@ -70,6 +72,8 @@ def parse_principles(path: Path, kind: str = None) -> dict:
             "status": f["status"] or "active",
             "checked": f["checked"],
             "severity": f["severity"],
+            "unverified": f["verified"] == "ні",
+            "myth": bool(f["myth"]),
             "group": group,
             "summary": strip_md(rule.group(1)) if rule else "",
             "sources_md": " · ".join(src),

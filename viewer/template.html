@@ -345,6 +345,8 @@ function entryHTML(e, q) {
     <button aria-expanded="${open}" aria-controls="b-${esc(e.id)}" data-id="${esc(e.id)}">
       <span class="e-title">${hl(e.title)}</span>
       <span class="e-meta">
+        ${e.myth ? `<span class="st" style="color:var(--text);border-color:var(--text)">міф</span>` : ""}
+        ${e.unverified ? `<span class="st" title="Записано з памʼяті; джерела й цифри звірить рутина">не звірено</span>` : ""}
         ${e.severity ? `<span class="sev sev-${e.severity}">${SEV[e.severity]}</span>` : ""}
         ${e.status !== "active" ? `<span class="st st-${e.status}">${STATUS[e.status]}</span>` : ""}
         ${e.level ? `<span class="lvl lvl-${e.level}" title="Рівень ${e.level}: ${LEVEL[e.level]}"><span class="sr">Рівень </span>${e.level}</span>` : ""}

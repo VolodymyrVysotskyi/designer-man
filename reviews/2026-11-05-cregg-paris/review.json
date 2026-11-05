@@ -1,0 +1,837 @@
+{
+  "id": "2026-11-05-cregg-paris",
+  "title": "Cregg Paris — головна",
+  "date": "2026-11-05",
+  "lang": "uk",
+  "flow": [
+    {
+      "n": "01",
+      "name": "Головна",
+      "url": "https://www.cregg-paris.com/",
+      "shots": {
+        "desktop": "01-desktop.png",
+        "desktop_full": "01-desktop-full.png",
+        "mobile": "01-mobile.png",
+        "mobile_full": "01-mobile-full.png"
+      }
+    }
+  ],
+  "context": {
+    "goal": "Зрозуміти, що робить Cregg Paris, і звернутися",
+    "audience": "Люксові бренди (B2B)",
+    "platform": "desktop + mobile",
+    "design_system": null,
+    "assumptions": [
+      "Цільова дія — «Get in touch»/«Contact» (не уточнювали)",
+      "Швидке ревʼю одного екрана, контекст не запитували",
+      "Скриншоти скрипта зняті до завершення анімацій — hero-текст і dot-матриця на них відсутні; контент оцінено з DOM-вимірів і живого перегляду в браузері"
+    ]
+  },
+  "summary": "Виразний мінімалістичний лендінг із сильною типографікою, але обидва CTA майже невидимі: «Get in touch →» має контраст 1.33:1, «Learn More →» — 3.05:1. Головної дії, до якої веде сторінка, фактично немає. Дрібні футер-посилання не проходять мобільний мінімум.",
+  "strengths": [
+    {
+      "text": "Чітка типографічна ієрархія: 5 розмірів, між рівнями велика різниця.",
+      "check": "chk-focus-04",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "h1",
+          "note": "H1 62px",
+          "box": {
+            "x": 0,
+            "y": 58,
+            "w": 1075,
+            "h": 172
+          }
+        }
+      ]
+    },
+    {
+      "text": "Немає горизонтального скролу на 390px, навігація згортається в «Menu».",
+      "check": "chk-mob-03",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "h1",
+          "note": "H1 в 3 рядки",
+          "box": {
+            "x": 0,
+            "y": 655,
+            "w": 390,
+            "h": 189
+          }
+        }
+      ]
+    },
+    {
+      "text": "Простір працює: великі поля навколо заголовків, без перевантаження.",
+      "check": "chk-grid-03",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "footer h2",
+          "note": "Excellence. Agility. Commitment.",
+          "box": {
+            "x": 20,
+            "y": 598,
+            "w": 690,
+            "h": 60
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "check": "chk-a11y-01",
+      "severity": "critical",
+      "title": "CTA майже не видно: контраст 1.33:1 і 3.05:1",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "a:has(span[class*=\"secondary-color\"])",
+          "note": "«Get in touch →» 1.33:1",
+          "box": {
+            "x": 1045,
+            "y": 1611,
+            "w": 169,
+            "h": 32
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "a:has(span.transition-colors)",
+          "note": "«Learn More →» 3.05:1, потрібно 4.5",
+          "box": {
+            "x": 20,
+            "y": 976,
+            "w": 130,
+            "h": 25
+          }
+        }
+      ],
+      "evidence": "measure: contrast.failing — Get in touch 1.33 (need 3/4.5), Learn More 3.05 (need 4.5)",
+      "why": "WCAG 1.4.3: текст нижче порогу не читається частиною людей, а відсутність домінанти руйнує Von Restorff (ux-law-006): єдина дія не виділяється.",
+      "laws": [
+        "ux-law-006"
+      ],
+      "fix": {
+        "text": "Прибрати приглушення: світлий текст (≥ 4.5:1) і підкреслення."
+      }
+    },
+    {
+      "id": "F2",
+      "check": "chk-mob-01",
+      "severity": "major",
+      "title": "Футер-посилання 17px заввишки на мобільному",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "footer li a",
+          "note": "Linkedin 53×17, Privacy policy 88×17",
+          "box": {
+            "x": 30,
+            "y": 1704,
+            "w": 53,
+            "h": 17
+          }
+        }
+      ],
+      "evidence": "measure: targets.smallerThan24 (mobile)",
+      "why": "Fitts (ux-law-021): мала ціль — промахи; HIG вимагає 44pt, WCAG 2.5.8 — мінімум 24px.",
+      "laws": [
+        "ux-law-021"
+      ],
+      "fix": {
+        "text": "Висота зони натискання ≥ 44 px (padding на посиланні, вигляд не змінюється)."
+      }
+    },
+    {
+      "id": "F3",
+      "check": "chk-focus-01",
+      "severity": "critical",
+      "title": "Головна дія не домінує — немає primary-кнопки",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "a:has(span.transition-colors)",
+          "note": "Learn More → сірий текст в абзаці",
+          "box": {
+            "x": 972,
+            "y": 1848,
+            "w": 248,
+            "h": 45
+          }
+        }
+      ],
+      "evidence": "measure: primaryCandidates: []; CTA сірий на чорному",
+      "why": "Selective Attention (ux-law-008): око читає H1, далі зупинки немає. Статус partial, бо H1 і повідомлення чіткі.",
+      "laws": [
+        "ux-law-006",
+        "ux-law-008"
+      ],
+      "fix": {
+        "text": "Один виділений CTA під hero: кнопка білого кольору на чорному, висота 48 px."
+      }
+    },
+    {
+      "id": "F4",
+      "check": "chk-focus-03",
+      "severity": "major",
+      "title": "Що робить компанія — лише в абзаці під H1",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "h1",
+          "note": "«Crafting your vision one dot at a time.»",
+          "box": {
+            "x": 0,
+            "y": 1135,
+            "w": 1075,
+            "h": 172
+          }
+        }
+      ],
+      "evidence": "H1 поетичний, послуги й аудиторія — у тексті нижче й у футері",
+      "why": "ux-law-015: нова людина не будує ментальну модель із метафори.",
+      "laws": [
+        "ux-law-015"
+      ],
+      "fix": {
+        "text": "Підзаголовок під H1: «Interactive image mapping for luxury brands.»"
+      }
+    },
+    {
+      "id": "F5",
+      "check": "chk-int-02",
+      "severity": "major",
+      "title": "Клікабельні зони навігації та футера нижчі за 24px (desktop)",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "nav a.block",
+          "note": "пункти навігації 55–98×19",
+          "box": {
+            "x": 1005,
+            "y": 893,
+            "w": 83,
+            "h": 19
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "footer li a",
+          "note": "Linkedin/Privacy 335×19",
+          "box": {
+            "x": 1085,
+            "y": 1560,
+            "w": 335,
+            "h": 57
+          }
+        }
+      ],
+      "evidence": "measure: targets.smallerThan24 (7 елементів)",
+      "why": "Fitts + WCAG 2.5.8.",
+      "laws": [
+        "ux-law-021"
+      ],
+      "fix": {
+        "text": "Перенести padding з обгортки на посилання: висота ≥ 24 px (бажано 36)."
+      }
+    },
+    {
+      "id": "F6",
+      "check": "chk-focus-05",
+      "severity": "polish",
+      "title": "Основний текст 15px / 14px, єдина вага 400",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "footer p",
+          "note": "основний текст 14px",
+          "box": {
+            "x": 15,
+            "y": 1430,
+            "w": 356,
+            "h": 102
+          }
+        }
+      ],
+      "evidence": "typography.fontSizes",
+      "why": "WCAG 1.4.8 / читабельність.",
+      "laws": [
+        "composition-005"
+      ],
+      "fix": {
+        "text": "Основний текст 16 px, міжрядковий 1.5."
+      }
+    },
+    {
+      "id": "F7",
+      "check": "chk-copy-01",
+      "severity": "major",
+      "title": "«Learn More →» не каже, що відкриється",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "a:has(span.transition-colors)",
+          "note": "«Learn More →»",
+          "box": {
+            "x": 972,
+            "y": 1211,
+            "w": 248,
+            "h": 45
+          }
+        }
+      ],
+      "evidence": "візуальна оцінка",
+      "why": "ux-law-015.",
+      "laws": [
+        "ux-law-015"
+      ],
+      "fix": {
+        "text": "«See what we do →» замість «Learn More →»."
+      }
+    },
+    {
+      "id": "F8",
+      "check": "chk-int-01",
+      "severity": "major",
+      "title": "Посилання виглядають як звичайний текст",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "a:has(span.transition-colors)",
+          "note": "CTA без підкреслення",
+          "box": {
+            "x": 972,
+            "y": 106,
+            "w": 248,
+            "h": 45
+          }
+        },
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "a:has(span[class*=\"secondary-color\"])",
+          "note": "CTA без підкреслення",
+          "box": {
+            "x": 1045,
+            "y": 501,
+            "w": 169,
+            "h": 32
+          }
+        }
+      ],
+      "evidence": "сірий текст без підкреслення",
+      "why": "Jakob (ux-law-027).",
+      "laws": [
+        "ux-law-027"
+      ],
+      "fix": {
+        "text": "Підкреслення за замовчуванням і видимий hover."
+      }
+    },
+    {
+      "id": "F9",
+      "check": "chk-cog-04",
+      "severity": "major",
+      "title": "«Our DNA» і «Collaborations» — внутрішня мова",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "nav a.block",
+          "note": "«Collaborations», «Our DNA»",
+          "index": 1,
+          "box": {
+            "x": 1123,
+            "y": 20,
+            "w": 98,
+            "h": 19
+          }
+        }
+      ],
+      "evidence": "оцінка на око",
+      "why": "Mental Model (ux-law-015).",
+      "laws": [
+        "ux-law-015"
+      ],
+      "fix": {
+        "text": "«About us» і «Partners» замість «Our DNA» і «Collaborations»."
+      }
+    },
+    {
+      "id": "F10",
+      "check": "chk-grid-02",
+      "severity": "polish",
+      "title": "Відступи 15px, 35px, 85px поза 4-pt шкалою",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "footer",
+          "note": "відступи 15px×37",
+          "box": {
+            "x": 0,
+            "y": 1174,
+            "w": 390,
+            "h": 574
+          }
+        }
+      ],
+      "evidence": "spacing.offFourPointScale",
+      "why": "composition-008.",
+      "laws": [
+        "composition-008"
+      ],
+      "fix": {
+        "text": "Привести 15→16, 35→32, 85→84 px."
+      }
+    }
+  ],
+  "outside_checklist": [
+    {
+      "text": "Hero-контент (H1, dot-матриця) з'являється анімацією: перші секунди екран майже порожній, у скриншоті першого екрана вмісту немає взагалі.",
+      "proposed_check": "Контент першого екрана видно протягом 1 с без залежності від анімації/JS"
+    }
+  ],
+  "checks": {
+    "chk-focus-01": {
+      "status": "partial",
+      "evidence": "H1 62px домінує, але єдиний CTA «Learn More →» приглушений (контраст 3.05:1) і не читається як головна дія; оцінка на око"
+    },
+    "chk-focus-02": {
+      "status": "pass",
+      "evidence": "primaryCandidates: [] — конкуруючих primary немає (але й primary-дії немає)"
+    },
+    "chk-focus-03": {
+      "status": "partial",
+      "evidence": "H1 «Crafting your vision one dot at a time» поетичний; що робить компанія і для кого — лише в абзаці нижче (interactive image mapping; luxury brands — у футері)"
+    },
+    "chk-focus-04": {
+      "status": "pass",
+      "evidence": "measure: 5 розмірів (62/58/27/22/15), сусідні різняться ≥5px"
+    },
+    "chk-focus-05": {
+      "status": "partial",
+      "evidence": "Одна гарнітура, але основний текст 15px desktop / 14px mobile (< 16), єдина вага 400"
+    },
+    "chk-group-01": {
+      "status": "pass",
+      "evidence": "Футер: колонки розділені, підписи ближче до своїх значень; оцінка на око"
+    },
+    "chk-group-02": {
+      "status": "pass",
+      "evidence": "Кнопкоподібні плашки — це справді посилання навігації"
+    },
+    "chk-group-03": {
+      "status": "pass",
+      "evidence": "Без зайвих рамок; групування простором"
+    },
+    "chk-grid-01": {
+      "status": "pass",
+      "evidence": "Ліві краї hero, абзацу й футера збігаються; оцінка на око"
+    },
+    "chk-grid-02": {
+      "status": "partial",
+      "evidence": "spacing.offFourPointScale: 15px×10 (desktop), 15px×37 (mobile), 85px×1, 35px×1"
+    },
+    "chk-grid-03": {
+      "status": "pass",
+      "evidence": "Великі поля навколо H1 і абзацу, без перевантаження"
+    },
+    "chk-grid-04": {
+      "status": "pass",
+      "evidence": "lineLength.over85cpl: []"
+    },
+    "chk-cons-01": {
+      "status": "pass",
+      "evidence": "Лого зліва, навігація справа, hamburger «Menu» на mobile"
+    },
+    "chk-cons-02": {
+      "status": "pass",
+      "evidence": "Усі пункти навігації — однакові плашки"
+    },
+    "chk-cons-03": {
+      "status": "na",
+      "evidence": "Одна сторінка, внутрішніх розділів не знімали"
+    },
+    "chk-cog-01": {
+      "status": "pass",
+      "evidence": "4 пункти навігації"
+    },
+    "chk-cog-02": {
+      "status": "na",
+      "evidence": "Немає полів і виборів"
+    },
+    "chk-cog-03": {
+      "status": "na",
+      "evidence": "Немає кроків"
+    },
+    "chk-cog-04": {
+      "status": "partial",
+      "evidence": "«Our DNA» і «Collaborations» — не мова користувача; «What We Do» і «Contact» ясні"
+    },
+    "chk-cog-05": {
+      "status": "na",
+      "evidence": "Немає повідомлень"
+    },
+    "chk-int-01": {
+      "status": "partial",
+      "evidence": "«Learn More →» і «Get in touch →» — сірий текст без підкреслення чи форми, лише стрілка; hover не перевіряли"
+    },
+    "chk-int-02": {
+      "status": "partial",
+      "evidence": "targets.smallerThan24 (desktop): nav a 55–98×19, Linkedin 335×19, Privacy 335×19. Видимі плашки навігації вищі (~35px), клікабельна зона — не перевірена"
+    },
+    "chk-int-03": {
+      "status": "na",
+      "evidence": "Дій із відгуком не тестували"
+    },
+    "chk-int-04": {
+      "status": "na",
+      "evidence": "Немає полів"
+    },
+    "chk-int-05": {
+      "status": "na",
+      "evidence": "Немає багатокрокового процесу"
+    },
+    "chk-copy-01": {
+      "status": "partial",
+      "evidence": "«Learn More →» — загальне, не каже, що відкриється; «Get in touch →» нормальне"
+    },
+    "chk-copy-02": {
+      "status": "pass",
+      "evidence": "Короткі абзаци (≤4 рядків), великі заголовки"
+    },
+    "chk-copy-03": {
+      "status": "na",
+      "evidence": "Немає полів"
+    },
+    "chk-a11y-01": {
+      "status": "fail",
+      "evidence": "«Get in touch →» 1.33:1 (потрібно 3:1 desktop / 4.5:1 mobile); «Learn More →» 3.05:1 при потрібних 4.5 на mobile (22px)"
+    },
+    "chk-a11y-02": {
+      "status": "pass",
+      "evidence": "Посилання мають стрілку, а не лише колір"
+    },
+    "chk-a11y-03": {
+      "status": "na",
+      "evidence": "Фокус і порядок Tab не перевіряли. Є «Skip to content» — це плюс"
+    },
+    "chk-a11y-04": {
+      "status": "pass",
+      "evidence": "overflowX: false на 390px"
+    },
+    "chk-mob-01": {
+      "status": "fail",
+      "evidence": "mobile targets.smallerThan24: Linkedin 53×17, Privacy policy 88×17"
+    },
+    "chk-mob-02": {
+      "status": "pass",
+      "evidence": "Hover-залежних функцій не виявлено; «Menu» видно на першому екрані"
+    },
+    "chk-mob-03": {
+      "status": "pass",
+      "evidence": "overflowX: false; H1 переламується на 3 рядки"
+    },
+    "chk-mob-04": {
+      "status": "na",
+      "evidence": "Немає полів"
+    },
+    "chk-flow-01": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-02": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-03": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-04": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-ds-01": {
+      "status": "na",
+      "evidence": "Дизайн-системи не надано"
+    },
+    "chk-ds-02": {
+      "status": "na",
+      "evidence": "Дизайн-системи не надано"
+    },
+    "chk-exp-01": {
+      "status": "na",
+      "evidence": "Екранів успіху/помилок немає"
+    },
+    "chk-exp-02": {
+      "status": "na",
+      "evidence": "Онбордингу немає"
+    }
+  },
+  "rating": null,
+  "scores": {
+    "overall": 59,
+    "blocks": {
+      "focus": 69,
+      "group": 100,
+      "grid": 92,
+      "cons": 100,
+      "cog": 75,
+      "int": 50,
+      "copy": 64,
+      "a11y": 49,
+      "mob": 67,
+      "flow": null,
+      "ds": null,
+      "exp": null
+    },
+    "counts": {
+      "pass": 16,
+      "partial": 8,
+      "fail": 2,
+      "na": 18
+    }
+  },
+  "checklist": {
+    "chk-focus-01": {
+      "title": "Головну дію видно за 2 секунди",
+      "block": "focus",
+      "severity": "critical"
+    },
+    "chk-focus-02": {
+      "title": "Не більше однієї primary-дії на контекст",
+      "block": "focus",
+      "severity": "major"
+    },
+    "chk-focus-03": {
+      "title": "Призначення екрана зрозуміле з першого екрана",
+      "block": "focus",
+      "severity": "major"
+    },
+    "chk-focus-04": {
+      "title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»",
+      "block": "focus",
+      "severity": "major"
+    },
+    "chk-focus-05": {
+      "title": "Типографіка зібрана: мало гарнітур, читабельний текст",
+      "block": "focus",
+      "severity": "polish"
+    },
+    "chk-group-01": {
+      "title": "Пов'язане стоїть разом, непов'язане — розділене",
+      "block": "group",
+      "severity": "major"
+    },
+    "chk-group-02": {
+      "title": "Схожість не обманює",
+      "block": "group",
+      "severity": "major"
+    },
+    "chk-group-03": {
+      "title": "Межі груп не надлишкові й не вкладені без потреби",
+      "block": "group",
+      "severity": "minor"
+    },
+    "chk-grid-01": {
+      "title": "Елементи вирівняні за спільними лініями",
+      "block": "grid",
+      "severity": "polish"
+    },
+    "chk-grid-02": {
+      "title": "Відступи з обмеженої шкали",
+      "block": "grid",
+      "severity": "polish"
+    },
+    "chk-grid-03": {
+      "title": "Простір працює, макет не перевантажений",
+      "block": "grid",
+      "severity": "minor"
+    },
+    "chk-grid-04": {
+      "title": "Довжина рядка придатна для читання",
+      "block": "grid",
+      "severity": "minor"
+    },
+    "chk-cons-01": {
+      "title": "Стандартні патерни там, де їх чекають",
+      "block": "cons",
+      "severity": "major"
+    },
+    "chk-cons-02": {
+      "title": "Однакові ролі — однаковий вигляд",
+      "block": "cons",
+      "severity": "minor"
+    },
+    "chk-cons-03": {
+      "title": "Користувач знає, де він",
+      "block": "cons",
+      "severity": "major"
+    },
+    "chk-cog-01": {
+      "title": "Кількість одночасних рівноцінних варіантів обмежена",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-cog-02": {
+      "title": "Розумні значення за замовчуванням",
+      "block": "cog",
+      "severity": "minor"
+    },
+    "chk-cog-03": {
+      "title": "Не треба пам'ятати між кроками",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-cog-04": {
+      "title": "Структура навігації відповідає моделі користувача",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-cog-05": {
+      "title": "Важливе повідомлення там, куди дивляться",
+      "block": "cog",
+      "severity": "major"
+    },
+    "chk-int-01": {
+      "title": "Інтерактивне виглядає інтерактивним",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-02": {
+      "title": "Цілі достатнього розміру й на зручній відстані",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-03": {
+      "title": "Кожна дія дає миттєвий відгук",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-04": {
+      "title": "Введення прощає формат, помилки пояснюють, як виправити",
+      "block": "int",
+      "severity": "major"
+    },
+    "chk-int-05": {
+      "title": "Прогрес у багатокрокових процесах видно",
+      "block": "int",
+      "severity": "minor"
+    },
+    "chk-copy-01": {
+      "title": "Заголовки й кнопки кажуть, що буде",
+      "block": "copy",
+      "severity": "major"
+    },
+    "chk-copy-02": {
+      "title": "Текст сканується",
+      "block": "copy",
+      "severity": "minor"
+    },
+    "chk-copy-03": {
+      "title": "Підписи й інструкції там, де потрібні",
+      "block": "copy",
+      "severity": "major"
+    },
+    "chk-a11y-01": {
+      "title": "Контраст тексту і UI достатній",
+      "block": "a11y",
+      "severity": "critical"
+    },
+    "chk-a11y-02": {
+      "title": "Колір не єдиний носій сенсу",
+      "block": "a11y",
+      "severity": "major"
+    },
+    "chk-a11y-03": {
+      "title": "Фокус видно, порядок логічний",
+      "block": "a11y",
+      "severity": "major"
+    },
+    "chk-a11y-04": {
+      "title": "Макет витримує вузький екран і збільшення тексту",
+      "block": "a11y",
+      "severity": "major"
+    },
+    "chk-mob-01": {
+      "title": "Цілі для дотику зручного розміру",
+      "block": "mob",
+      "severity": "major"
+    },
+    "chk-mob-02": {
+      "title": "Ключові дії досяжні й не залежать від hover",
+      "block": "mob",
+      "severity": "major"
+    },
+    "chk-mob-03": {
+      "title": "Мобільний макет — не стиснутий десктоп",
+      "block": "mob",
+      "severity": "major"
+    },
+    "chk-mob-04": {
+      "title": "Поля введення зручні на телефоні",
+      "block": "mob",
+      "severity": "minor"
+    },
+    "chk-flow-01": {
+      "title": "Екрани флоу говорять однією мовою",
+      "block": "flow",
+      "severity": "major"
+    },
+    "chk-flow-02": {
+      "title": "Зрозуміло, де ти у флоу, і можна повернутись",
+      "block": "flow",
+      "severity": "major"
+    },
+    "chk-flow-03": {
+      "title": "Контекст переноситься між екранами",
+      "block": "flow",
+      "severity": "major"
+    },
+    "chk-flow-04": {
+      "title": "Немає зайвих кроків",
+      "block": "flow",
+      "severity": "minor"
+    },
+    "chk-ds-01": {
+      "title": "Значення беруться з дизайн-системи",
+      "block": "ds",
+      "severity": "minor"
+    },
+    "chk-ds-02": {
+      "title": "Компоненти використані за призначенням",
+      "block": "ds",
+      "severity": "minor"
+    },
+    "chk-exp-01": {
+      "title": "Фінал і моменти болю спроєктовані",
+      "block": "exp",
+      "severity": "minor"
+    },
+    "chk-exp-02": {
+      "title": "Онбординг не стоїть між користувачем і цінністю",
+      "block": "exp",
+      "severity": "minor"
+    }
+  }
+}

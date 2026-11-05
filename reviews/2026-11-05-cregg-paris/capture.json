@@ -1,0 +1,26 @@
+{
+  "captured": "2026-11-05T16:27:33.509Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "https://www.cregg-paris.com/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 1773
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 1748
+        }
+      },
+      "title": "Crafting your vision one dot at a time. | CREGG Paris"
+    }
+  ]
+}

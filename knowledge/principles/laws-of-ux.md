@@ -14,7 +14,7 @@ _Базові закони UX. Каркас — 30 законів з [lawsofux.c
 | Мотивація й емоції | Goal-Gradient, Peak-End Rule, Flow, Parkinson's Law |
 | Система й поведінка | Jakob's Law, Tesler's Law, Postel's Law, Paradox of the Active User |
 
-**Статус перевірки.** Походження законів Fitts, Proximity, Peak-End і Tesler звірені зі сторінками lawsofux.com 2026-11-05. Решта поки за загальновідомими джерелами — перевірка запланована в щоденній рутині.
+**Статус перевірки.** Походження законів Fitts, Proximity, Peak-End і Tesler звірені зі сторінками lawsofux.com 2026-11-05; Hick, Miller, Doherty, Cognitive Load, Aesthetic-Usability, Paradox of the Active User, Serial Position, Zeigarnik, Jakob і Postel звірені 2026-11-07. Невзгоджені деталі: рік 2000 для Jakob і RFC 760 для Postel на сторінках lawsofux не вказані (залишено з памʼяті), рік 1885 для Serial Position там теж не названо. Решта поки за загальновідомими джерелами — перевірка запланована в щоденній рутині.
 
 ---
 

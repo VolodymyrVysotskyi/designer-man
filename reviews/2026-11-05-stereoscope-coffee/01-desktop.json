@@ -1,0 +1,162 @@
+{
+  "url": "https://www.stereoscopecoffee.com/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "16px": 42,
+      "14px": 15,
+      "30px": 2,
+      "24px": 1,
+      "12px": 4,
+      "18px": 1
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16",
+      "16/18"
+    ],
+    "weights": {
+      "400": 63,
+      "500": 2
+    }
+  },
+  "contrast": {
+    "failing": [
+      {
+        "el": "a.uppercase «SHOP»",
+        "ratio": 1.24,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "a.uppercase «CONNECT»",
+        "ratio": 1.24,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "a.uppercase «WHOLESALE»",
+        "ratio": 1.24,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "a.uppercase «SIGN IN»",
+        "ratio": 1.24,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "button.uppercase «BAG (0)»",
+        "ratio": 1.24,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "h2.col-span-2 «SOCIAL MEDIA»",
+        "ratio": 2.07,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "p.col-span-2 «Follow us on our social media to get the»",
+        "ratio": 2.07,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "span «I agree to the privacy policy and consen»",
+        "ratio": 3.72,
+        "need": 4.5,
+        "size": 12
+      },
+      {
+        "el": "a.underline «privacy policy»",
+        "ratio": 3.72,
+        "need": 4.5,
+        "size": 12
+      }
+    ],
+    "failingCount": 9,
+    "textElements": 65
+  },
+  "targets": {
+    "interactive": 48,
+    "smallerThan24": [
+      {
+        "el": "a.w-[200px] «»",
+        "w": 200,
+        "h": 21
+      },
+      {
+        "el": "input.mt-0.5 «on»",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "input.mt-0.5 «on»",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "button.text-black «»",
+        "w": 14,
+        "h": 14
+      },
+      {
+        "el": "button.text-black «»",
+        "w": 14,
+        "h": 14
+      }
+    ],
+    "smallCount": 5
+  },
+  "primaryCandidates": [
+    "button.px-4 «Subscribe»",
+    "button.px-4 «Subscribe»"
+  ],
+  "spacing": {
+    "values": {
+      "1": 16,
+      "2": 2,
+      "4": 2,
+      "8": 19,
+      "12": 5,
+      "16": 81,
+      "24": 2,
+      "30": 45,
+      "31": 2,
+      "32": 21,
+      "48": 14,
+      "64": 1,
+      "80": 1,
+      "96": 3,
+      "288": 2
+    },
+    "offFourPointScale": [
+      "1px×16",
+      "2px×2",
+      "30px×45",
+      "31px×2"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H2 PURSUIT OF DEPTH AND SIMPLICITY IN COFFEE, IN CULT",
+    "H2 Coffee as Life: The Flower, the Seed, and the Spir",
+    "H2 NEW RELEASE",
+    "H3 KENYA - GICHATHAINI AA",
+    "H3 D. R. CONGO - RWH - IDJWI ISLAND",
+    "H3 JAVA - PANGALENGAN",
+    "H2 LEARN MORE ABOUT OUR NEW COFFE",
+    "H3 HIGHLIGHTED AWARDS",
+    "H2 SOCIAL MEDIA",
+    "H1 NEWSLETTER",
+    "H2 VISIT OUR STORE (1/7)",
+    "H3 Seoul - Gangnam"
+  ]
+}

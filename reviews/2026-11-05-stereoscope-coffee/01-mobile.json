@@ -1,0 +1,125 @@
+{
+  "url": "https://www.stereoscopecoffee.com/",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "14px": 18,
+      "30px": 2,
+      "16px": 34,
+      "24px": 1,
+      "12px": 4,
+      "18px": 1
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16",
+      "16/18"
+    ],
+    "weights": {
+      "400": 58,
+      "500": 2
+    }
+  },
+  "contrast": {
+    "failing": [
+      {
+        "el": "h2.col-span-2 «SOCIAL MEDIA»",
+        "ratio": 2.07,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "p.col-span-2 «Follow us on our social media to get the»",
+        "ratio": 2.07,
+        "need": 4.5,
+        "size": 16
+      },
+      {
+        "el": "span «I agree to the privacy policy and consen»",
+        "ratio": 3.72,
+        "need": 4.5,
+        "size": 12
+      },
+      {
+        "el": "a.underline «privacy policy»",
+        "ratio": 3.72,
+        "need": 4.5,
+        "size": 12
+      }
+    ],
+    "failingCount": 4,
+    "textElements": 60
+  },
+  "targets": {
+    "interactive": 71,
+    "smallerThan24": [
+      {
+        "el": "a.w-[150px] «»",
+        "w": 150,
+        "h": 16
+      },
+      {
+        "el": "input.mt-0.5 «on»",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "input.mt-0.5 «on»",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "button.text-black «»",
+        "w": 14,
+        "h": 14
+      },
+      {
+        "el": "button.text-black «»",
+        "w": 14,
+        "h": 14
+      }
+    ],
+    "smallCount": 5
+  },
+  "primaryCandidates": [
+    "button.px-4 «Subscribe»",
+    "button.px-4 «Subscribe»"
+  ],
+  "spacing": {
+    "values": {
+      "1": 12,
+      "2": 2,
+      "8": 25,
+      "12": 5,
+      "16": 94,
+      "24": 22,
+      "32": 17,
+      "48": 17,
+      "64": 1,
+      "96": 2
+    },
+    "offFourPointScale": [
+      "1px×12",
+      "2px×2"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H2 PURSUIT OF DEPTH AND SIMPLICITY IN COFFEE, IN CULT",
+    "H2 Coffee as Life: The Flower, the Seed, and the Spir",
+    "H2 NEW RELEASE",
+    "H3 KENYA - GICHATHAINI AA",
+    "H3 D. R. CONGO - RWH - IDJWI ISLAND",
+    "H3 JAVA - PANGALENGAN",
+    "H2 LEARN MORE ABOUT OUR NEW COFFE",
+    "H3 HIGHLIGHTED AWARDS",
+    "H2 SOCIAL MEDIA",
+    "H1 NEWSLETTER",
+    "H2 VISIT OUR STORE (1/7)",
+    "H3 Seoul - Gangnam"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "url": "https://www.cregg-paris.com/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "10px": 1,
+      "15px": 12,
+      "42px": 2,
+      "64px": 3,
+      "27px": 2
+    },
+    "distinctSizes": 5,
+    "nearDuplicateSizes": [],
+    "weights": {
+      "400": 20
+    }
+  },
+  "contrast": {
+    "failing": [
+      {
+        "el": "span.!text-(--secondary-color)/40 «Get in touch →»",
+        "ratio": 1.33,
+        "need": 3,
+        "size": 27
+      }
+    ],
+    "failingCount": 1,
+    "textElements": 20
+  },
+  "targets": {
+    "interactive": 12,
+    "smallerThan24": [
+      {
+        "el": "a.absolute «Skip to content»",
+        "w": 68,
+        "h": 15
+      },
+      {
+        "el": "a.block «What We Do»",
+        "w": 83,
+        "h": 19
+      },
+      {
+        "el": "a.block «Collaborations»",
+        "w": 98,
+        "h": 19
+      },
+      {
+        "el": "a.block «Our DNA»",
+        "w": 60,
+        "h": 19
+      },
+      {
+        "el": "a.block «Contact»",
+        "w": 55,
+        "h": 19
+      },
+      {
+        "el": "a.block «Linkedin»",
+        "w": 335,
+        "h": 19
+      },
+      {
+        "el": "a.block «Privacy policy»",
+        "w": 335,
+        "h": 19
+      }
+    ],
+    "smallCount": 7
+  },
+  "primaryCandidates": [],
+  "spacing": {
+    "values": {
+      "8": 10,
+      "12": 2,
+      "15": 10,
+      "20": 15,
+      "30": 1,
+      "35": 1,
+      "50": 1,
+      "270": 1
+    },
+    "offFourPointScale": [
+      "15px×10",
+      "30px×1",
+      "35px×1",
+      "50px×1",
+      "270px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 Crafting your vision\none dot at a time.",
+    "H2 Excellence.",
+    "H2 Agility.",
+    "H2 Commitment."
+  ]
+}

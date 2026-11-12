@@ -52,7 +52,7 @@ _Сітки, відступи, адаптивність і безпечні зо
 
 
 ### Брейкпоінти ставлять там, де ламається контент
-- **id:** layout-004 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / — · **звірено:** ні
+- **id:** layout-004 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-12 · **звірено:** так
 - **джерела:** [web.dev — Responsive web design basics](https://web.dev/articles/responsive-web-design-basics)
 
 **Правило.** Брейкпоінт додається там, де конкретний контент перестає працювати (рядок задовгий, картки стискаються), а не під модель телефона.
@@ -64,7 +64,7 @@ _Сітки, відступи, адаптивність і безпечні зо
 **Як перевірити.** Плавно змінити ширину вікна від 320 до 1600 px. На яких ширинах щось ламається між брейкпоінтами?
 
 ### Ширина текстового блоку обмежена
-- **id:** layout-005 · **рівень:** A · **статус:** active · **додано / перевірено:** 2026-11-05 / — · **звірено:** ні
+- **id:** layout-005 · **рівень:** A · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-12 · **звірено:** так
 - **джерела:** [Baymard — Line Length Readability](https://baymard.com/blog/line-length-readability)
 
 **Правило.** Основний текст займає 50–75 символів у рядку (приблизно 60–70ch), навіть на широкому екрані. Решту ширини заповнюють поля, бічні колонки або медіа.
@@ -76,8 +76,8 @@ _Сітки, відступи, адаптивність і безпечні зо
 **Як перевірити.** Порахувати символи в типовому рядку абзацу на 1440 px (chk-grid-04).
 
 ### Контент не залазить під системні елементи
-- **id:** layout-006 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / — · **звірено:** ні
-- **джерела:** [Apple HIG — Layout (safe areas)](https://developer.apple.com/design/human-interface-guidelines/layout), [Android — Edge-to-edge](https://developer.android.com/develop/ui/views/layout/edge-to-edge), [MDN — env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
+- **id:** layout-006 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-12 · **звірено:** так
+- **джерела:** [Apple HIG — Layout (safe areas)](https://developer.apple.com/design/human-interface-guidelines/layout), [Android — Edge-to-edge](https://developer.android.com/develop/ui/views/layout/edge-to-edge), [MDN — env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env), [MDN — meta viewport (viewport-fit)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport)
 
 **Правило.** Фон може йти під статус-бар, виріз камери й індикатор жестів (edge-to-edge), але текст і кнопки лежать у безпечній зоні.
 

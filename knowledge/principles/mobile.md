@@ -3,7 +3,7 @@
 _Мобільний вебінтерфейс і нативні застосунки iOS та Android. Записи 2026-11-05 зроблені з памʼяті (звірено: ні)._
 
 ### Цілі для дотику — 44 pt на iOS, 48 dp на Android
-- **id:** mobile-001 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / — · **звірено:** ні
+- **id:** mobile-001 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-13 · **звірено:** так
 - **джерела:** [Apple HIG — Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Material Design 3 — Accessibility basics](https://m3.material.io/foundations/designing/structure), [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 
 **Правило.** Зона натискання ≥ 44×44 pt (iOS) або 48×48 dp (Android), навіть якщо видима іконка менша. Між сусідніми цілями — щонайменше 8 dp. Мінімум WCAG AA для вебу — 24×24 CSS px, але це нижня межа, а не ціль.
@@ -45,8 +45,8 @@ _Мобільний вебінтерфейс і нативні застосун�
 **Як перевірити.** Телефон з вирізом і жестовою навігацією, обидві орієнтації.
 
 ### Шрифт масштабується системними налаштуваннями
-- **id:** mobile-005 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / — · **звірено:** ні
-- **джерела:** [Apple HIG — Typography (Dynamic Type)](https://developer.apple.com/design/human-interface-guidelines/typography), [Android — Text scaling (sp)](https://developer.android.com/develop/ui/views/text-and-emoji/fonts), [WCAG 1.4.4](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)
+- **id:** mobile-005 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-13 · **звірено:** так
+- **джерела:** [Apple HIG — Typography (Dynamic Type)](https://developer.apple.com/design/human-interface-guidelines/typography), [Android — FontScaleConverter (sp → dp)](https://developer.android.com/reference/android/content/res/FontScaleConverter), [WCAG 1.4.4](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)
 
 **Правило.** Текст підтримує Dynamic Type (iOS) і розміри в sp (Android). Макет витримує найбільший розмір: рядки переносяться, контейнери ростуть, нічого не обрізається.
 

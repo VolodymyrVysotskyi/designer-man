@@ -34,6 +34,7 @@ description: Designer Man — калібрування смаку власник
 |---|---|
 | Типографіка | `type.display-tracking`, `type.display-case` (капс / звичайний), `type.weight-contrast`, `type.line-height-body`, `type.measure`, `type.label-style` (дрібний капс / звичайний) |
 | Простір і сітка | `space.density`, `space.section-gap`, `space.card-padding`, `grid.alignment` (ліво / центр), `grid.columns` |
+| Сітка (з дослідження 2026-11-13, `principles/grid.md`) | `grid.margin` (16 / 24 px на телефоні, 64 / 96 на десктопі), `grid.gutter` (16 / 32 між картками), `grid.max-width` (1200 / 1440 по центру на 1920), `grid.margin-symmetry` (симетричні поля / за каноном: нижнє більше, grid-016), `grid.rhythm` (суворо кратно інтервалу / вільно на око, grid-014), `grid.media-breakout` (зображення в текстовій колонці / виходить за неї, grid-011), `grid.caption-position` (підпис збоку в полі / під зображенням), `grid.feed-min` (мінімальна картка 180 / 300 на 1280, grid-018), `grid.image-rows` (вирівняні ряди / зигзаг на 3 ряди, grid-024), `grid.lead-span` (лід на 6 / 8 колонок з 12 — тільки синтетика, портфоліо вже 8) |
 | Композиція | `comp.focal-scale` (наскільки домінує головне), `comp.symmetry`, `comp.whitespace-ratio`, `comp.image-text-balance` |
 | Ілюстрації й схеми | `illo.stroke-weight`, `illo.labels` (на схемі / у легенді / без), `illo.depth` (плоско / аксонометрія), `illo.detail-level` |
 

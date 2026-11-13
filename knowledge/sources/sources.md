@@ -14,6 +14,11 @@
 | Google PAIR / People + AI Guidebook | гайдлайн | B | AI-UX |
 | Microsoft HAX Toolkit | дослідження | A/B | AI-UX |
 | GOV.UK Design System | гайдлайн + ресерч | A/B | форми, доступність, контент |
+| IBM Carbon Design System (2x Grid) | гайдлайн | B | сітка, проміжки, поля, максимальна ширина |
+| USWDS (designsystem.digital.gov) | гайдлайн | B | сітка, контейнер |
+| Android Developers — adaptive layouts | гайдлайн | B | брейкпоінти, канонічні розкладки (панелі) |
+| A List Apart / 24 ways | статті | B/C | гнучкі сітки, базова лінія, вертикальний ритм |
+| OBYS Grids (grids.obys.agency) | натхнення | — | типи сіток на живих проєктах студії |
 | EUR-Lex (eur-lex.europa.eu) | право ЄС | B | тексти директив і рішень (EAA, WAD) |
 | ETSI (etsi.org) | стандарт | B | EN 301 549 |
 | W3C WAI — WCAG 2.2 | стандарт | B | критерії успіху, Understanding-документи |

@@ -24,7 +24,7 @@
 
 ## Теми (principles/)
 **Фундамент:** composition, gestalt, laws-of-ux
-**Теми:** accessibility-law, visual-hierarchy, typography, color, layout-spacing, interaction, forms, navigation, accessibility, motion, design-systems, ux-writing, ai-ux, mobile, data-viz, research-methods
+**Теми:** accessibility-law, visual-hierarchy, typography, color, grid, layout-spacing, interaction, forms, navigation, accessibility, motion, design-systems, ux-writing, ai-ux, mobile, data-viz, research-methods
 
 ## Перевірки й ревʼю
 - `knowledge/checks/review-core.md` — атомарні перевірки для design review. Кожна посилається на id законів і принципів. Нова перевірка — тільки з посиланням на закон або стандарт. У рядку `id` кожна перевірка має `**тип:** поріг | евристика | ремесло` (поріг не можна виправдати наміром; пояснення — у шапці review-core).

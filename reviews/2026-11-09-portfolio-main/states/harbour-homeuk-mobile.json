@@ -1,0 +1,57 @@
+{
+  "url": "http://127.0.0.1:4321/uk/",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "13px": 6,
+      "109.141px": 1,
+      "16px": 11,
+      "49.039px": 1,
+      "89.3883px": 1,
+      "104.655px": 1
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [],
+    "weights": {
+      "400": 9,
+      "600": 7,
+      "800": 5
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 21
+  },
+  "targets": {
+    "interactive": 13,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.ct «Контакт →»",
+    "button.fab «Фідбек»"
+  ],
+  "spacing": {
+    "values": {
+      "6": 5,
+      "8": 5,
+      "16": 24,
+      "24": 1,
+      "15.6": 2,
+      "6.5": 2,
+      "16.0256": 1
+    },
+    "offFourPointScale": [
+      "6px×5",
+      "15.6px×2",
+      "6.5px×2",
+      "16.0256px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": []
+}

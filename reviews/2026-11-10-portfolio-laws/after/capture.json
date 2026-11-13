@@ -1,0 +1,47 @@
+{
+  "captured": "2026-11-09T22:23:35.910Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "http://127.0.0.1:4321/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 900
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 844
+        }
+      },
+      "title": "Volodya — builds products end to end"
+    },
+    {
+      "n": "02",
+      "url": "http://127.0.0.1:4321/research/testing-platform/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "02-desktop.png",
+          "full": "02-desktop-full.png",
+          "measure": "02-desktop.json",
+          "pageHeight": 2542
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "02-mobile.png",
+          "full": "02-mobile-full.png",
+          "measure": "02-mobile.json",
+          "pageHeight": 3642
+        }
+      },
+      "title": "Testing platform · Research — Volodya"
+    }
+  ]
+}

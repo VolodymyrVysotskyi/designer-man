@@ -1,0 +1,344 @@
+{
+ "date": "2026-11-13",
+ "pairs": [
+  {
+   "id": "p01",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.display-tracking",
+   "context": "фінанси / банк",
+   "twin": "g1",
+   "question": "Який заголовок тобі ближчий?",
+   "diff": "трекінг великого заголовка",
+   "viewport": {
+    "width": 680,
+    "height": 300
+   },
+   "css": ".f{padding:44px 48px}.f small{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#5B5B63;margin-bottom:14px}.f h1{font-size:60px;line-height:1.02;margin:0;font-weight:700}.f p{color:#5B5B63;margin:16px 0 0;font-size:18px}",
+   "html": "<div class='f'><small>Бізнес-рахунок</small><h1>Рахунок для ФОП за 5 хвилин</h1><p>Без комісії за обслуговування перший рік</p></div>",
+   "a": {
+    "css": ".f h1{letter-spacing:0}",
+    "label": "0"
+   },
+   "b": {
+    "css": ".f h1{letter-spacing:-0.035em}",
+    "label": "−0.035em"
+   }
+  },
+  {
+   "id": "p02",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.display-tracking",
+   "context": "продукт / дашборд",
+   "twin": "g1",
+   "question": "Який заголовок тобі ближчий?",
+   "diff": "трекінг великого заголовка",
+   "viewport": {
+    "width": 680,
+    "height": 300
+   },
+   "css": ".f{padding:44px 48px;font-family:'Inter Tight',sans-serif}.f small{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#5B5B63;margin-bottom:14px}.f h1{font-size:60px;line-height:1.02;margin:0;font-weight:700}.f .k{display:flex;gap:32px;margin-top:20px;font-size:15px;color:#5B5B63}.f .k b{display:block;color:#1B1B1F;font-size:22px}",
+   "html": "<div class='f'><small>Огляд · листопад</small><h1>Виручка 1,24 млн ₴</h1><div class='k'><span><b>+12%</b>до жовтня</span><span><b>318</b>нових клієнтів</span><span><b>4,2%</b>відтік</span></div></div>",
+   "a": {
+    "css": ".f h1{letter-spacing:0}",
+    "label": "0"
+   },
+   "b": {
+    "css": ".f h1{letter-spacing:-0.035em}",
+    "label": "−0.035em"
+   }
+  },
+  {
+   "id": "p03",
+   "part": "synthetic",
+   "topic": "Простір і сітка",
+   "dimension": "space.list-density",
+   "context": "e-commerce",
+   "twin": "g2",
+   "question": "Який список товарів тобі ближчий?",
+   "diff": "щільність списку (вертикальні відступи)",
+   "viewport": {
+    "width": 560,
+    "height": 420
+   },
+   "css": ".l{padding:24px 32px}.l h2{font-size:20px;margin:0 0 8px}.i{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;border-top:1px solid #E2E1DC}.i .ph{width:56px;height:56px;background:#E8E6E0}.i b{display:block;font-size:16px}.i span{font-size:14px;color:#5B5B63}.i .pr{font-weight:600}",
+   "html": "<div class='l'><h2>Кошик · 3 товари</h2><div class='i'><div class='ph'></div><div><b>Кавомолка ручна</b><span>Сталь, 30 г</span></div><div class='pr'>1 450 ₴</div></div><div class='i'><div class='ph'></div><div><b>Фільтри паперові</b><span>100 шт</span></div><div class='pr'>220 ₴</div></div><div class='i'><div class='ph'></div><div><b>Ваги з таймером</b><span>До 2 кг</span></div><div class='pr'>980 ₴</div></div></div>",
+   "a": {
+    "css": ".i{padding:8px 0}",
+    "label": "щільно (8 px)"
+   },
+   "b": {
+    "css": ".i{padding:18px 0}",
+    "label": "вільно (18 px)"
+   }
+  },
+  {
+   "id": "p04",
+   "part": "synthetic",
+   "topic": "Простір і сітка",
+   "dimension": "space.list-density",
+   "context": "мобільний застосунок",
+   "twin": "g2",
+   "question": "Який список тобі ближчий?",
+   "diff": "щільність списку (вертикальні відступи)",
+   "viewport": {
+    "width": 390,
+    "height": 520,
+    "mobile": true,
+    "dpr": 2
+   },
+   "css": ".l{padding:20px 16px}.l h2{font-size:22px;margin:0 0 8px;font-weight:700}.i{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E2E1DC}.i b{display:block;font-size:16px;font-weight:600}.i span{font-size:14px;color:#5B5B63}.i .s{font-size:15px;font-weight:600}",
+   "html": "<div class='l'><h2>Платежі</h2><div class='i'><div><b>Комуналка</b><span>Щомісяця, 12 число</span></div><div class='s'>−2 340 ₴</div></div><div class='i'><div><b>Інтернет</b><span>Щомісяця, 1 число</span></div><div class='s'>−250 ₴</div></div><div class='i'><div><b>Спортзал</b><span>Щомісяця, 20 число</span></div><div class='s'>−900 ₴</div></div><div class='i'><div><b>Хмара</b><span>Щороку, 3 березня</span></div><div class='s'>−1 200 ₴</div></div></div>",
+   "a": {
+    "css": ".i{padding:10px 0}",
+    "label": "щільно (10 px)"
+   },
+   "b": {
+    "css": ".i{padding:18px 0}",
+    "label": "вільно (18 px)"
+   }
+  },
+  {
+   "id": "p05",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.label-style",
+   "context": "продукт / дашборд",
+   "question": "Які підписи до метрик тобі ближчі?",
+   "diff": "стиль дрібних підписів",
+   "viewport": {
+    "width": 640,
+    "height": 220
+   },
+   "css": ".m{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 44px}.m div{border-top:1.5px solid #1B1B1F;padding-top:12px}.m small{display:block;color:#5B5B63;margin-bottom:6px}.m b{font-size:34px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}",
+   "html": "<div class='m'><div><small>Активні користувачі</small><b>12 480</b></div><div><small>Конверсія</small><b>3,8%</b></div><div><small>Середній чек</small><b>640 ₴</b></div></div>",
+   "a": {
+    "css": ".m small{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}",
+    "label": "дрібний капс з трекінгом"
+   },
+   "b": {
+    "css": ".m small{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}",
+    "label": "звичайний регістр"
+   },
+   "twin": "g3"
+  },
+  {
+   "id": "p06",
+   "part": "synthetic",
+   "topic": "Композиція",
+   "dimension": "comp.focal-scale",
+   "context": "фінанси / банк",
+   "question": "Який екран рахунку тобі ближчий?",
+   "diff": "наскільки домінує головне число",
+   "viewport": {
+    "width": 390,
+    "height": 480,
+    "mobile": true,
+    "dpr": 2
+   },
+   "css": ".s{padding:28px 20px}.s small{display:block;font-size:14px;color:#5B5B63}.s .bal{font-weight:700;letter-spacing:-.03em;line-height:1;margin:8px 0 24px;font-variant-numeric:tabular-nums}.s .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}.s .r div{background:#EFEDE7;padding:14px}.s .r b{display:block;font-size:17px}.s .r span{font-size:13px;color:#5B5B63}.s .btn{margin-top:20px;background:#1B1B1F;color:#FBFBF9;text-align:center;padding:15px;font-weight:600}",
+   "html": "<div class='s'><small>Основний рахунок</small><div class='bal'>48 210,55 ₴</div><div class='r'><div><b>12 400 ₴</b><span>Витрати за місяць</span></div><div><b>3 200 ₴</b><span>Кешбек</span></div></div><div class='btn'>Переказати</div></div>",
+   "a": {
+    "css": ".s .bal{font-size:56px}",
+    "label": "домінує (56 px)"
+   },
+   "b": {
+    "css": ".s .bal{font-size:36px}",
+    "label": "стримано (36 px)"
+   }
+  },
+  {
+   "id": "p07",
+   "part": "synthetic",
+   "topic": "Ілюстрації й схеми",
+   "dimension": "illo.labels",
+   "context": "продукт / дашборд",
+   "question": "Яка схема тобі ближча?",
+   "diff": "де стоять підписи: на схемі чи в легенді",
+   "viewport": {
+    "width": 640,
+    "height": 300
+   },
+   "css": ".d{padding:28px 36px;display:flex;gap:28px;align-items:center}.d svg{flex:none}.d text{font:600 13px 'Instrument Sans',sans-serif;fill:#1B1B1F}.d ol{margin:0;padding-left:20px;font-size:14px;line-height:1.9;color:#1B1B1F}",
+   "html": "<div class='d'><svg width='400' height='230' viewBox='0 0 400 230'><g fill='none' stroke='#1B1B1F' stroke-width='1.5'><rect x='10' y='90' width='90' height='50'/><rect x='155' y='20' width='90' height='50'/><rect x='155' y='160' width='90' height='50'/><rect x='300' y='90' width='90' height='50'/><path d='M100 115 L155 45 M100 115 L155 185 M245 45 L300 115 M245 185 L300 115'/></g><g class='on'><text x='55' y='120' text-anchor='middle'>Заявка</text><text x='200' y='50' text-anchor='middle'>Скоринг</text><text x='200' y='190' text-anchor='middle'>Документи</text><text x='345' y='120' text-anchor='middle'>Рішення</text></g><g class='num'><text x='55' y='120' text-anchor='middle'>1</text><text x='200' y='50' text-anchor='middle'>2</text><text x='200' y='190' text-anchor='middle'>3</text><text x='345' y='120' text-anchor='middle'>4</text></g></svg><ol class='lg'><li>Заявка</li><li>Скоринг</li><li>Документи</li><li>Рішення</li></ol></div>",
+   "a": {
+    "css": ".num,.lg{display:none}",
+    "label": "підписи на схемі"
+   },
+   "b": {
+    "css": ".on{display:none}",
+    "label": "номери й легенда"
+   }
+  },
+  {
+   "id": "p08",
+   "part": "synthetic",
+   "topic": "Ілюстрації й схеми",
+   "dimension": "illo.depth",
+   "context": "портфоліо",
+   "question": "Яка ілюстрація тобі ближча?",
+   "diff": "проєкція: пласко чи аксонометрія",
+   "viewport": {
+    "width": 560,
+    "height": 320
+   },
+   "css": ".w{display:flex;justify-content:center;align-items:center;height:320px}.w svg{display:none}",
+   "html": "<div class='w'><svg class='flat' width='300' height='240' viewBox='0 0 300 240'><g fill='none' stroke='#1B1B1F' stroke-width='1.5'><rect x='30' y='40' width='240' height='160'/><rect x='50' y='60' width='90' height='60'/><rect x='160' y='60' width='90' height='120'/><rect x='50' y='140' width='90' height='40'/></g></svg><svg class='axo' width='360' height='260' viewBox='0 0 360 260'><g fill='#FBFBF9' stroke='#1B1B1F' stroke-width='1.5' stroke-linejoin='round'><path d='M180 30 L330 105 L180 180 L30 105 Z'/><path d='M30 105 L30 125 L180 200 L180 180 Z'/><path d='M180 180 L180 200 L330 125 L330 105 Z'/><path d='M120 70 L170 95 L130 115 L80 90 Z'/><path d='M190 75 L270 115 L230 135 L150 95 Z'/><path d='M100 110 L135 127 L110 140 L75 122 Z'/></g></svg></div>",
+   "a": {
+    "css": ".w .flat{display:block}",
+    "label": "пласко"
+   },
+   "b": {
+    "css": ".w .axo{display:block}",
+    "label": "аксонометрія"
+   }
+  },
+  {
+   "id": "p09",
+   "part": "portfolio",
+   "topic": "Типографіка",
+   "dimension": "type.label-style",
+   "context": "портфоліо",
+   "twin": "g3",
+   "question": "Які підписи рядків кейса тобі ближчі?",
+   "diff": "стиль дрібних підписів («Роль», «Контекст»)",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "dl.rows",
+   "maxHeight": 420,
+   "a": {
+    "css": "",
+    "label": "дрібний капс з трекінгом (як зараз)"
+   },
+   "b": {
+    "css": "dl.rows .lbl{font-size:14px !important;font-weight:500 !important;letter-spacing:0 !important;text-transform:none !important}",
+    "label": "звичайний регістр"
+   }
+  },
+  {
+   "id": "p10",
+   "part": "portfolio",
+   "topic": "Простір і сітка",
+   "dimension": "space.list-density",
+   "context": "портфоліо",
+   "twin": "g2",
+   "question": "Які рядки кейса тобі ближчі?",
+   "diff": "щільність рядків «Роль / Контекст / Знахідка»",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "dl.rows",
+   "maxHeight": 760,
+   "a": {
+    "css": "",
+    "label": "20 px (як зараз)"
+   },
+   "b": {
+    "css": "dl.rows .r{padding:12px 0 !important}",
+    "label": "12 px"
+   }
+  },
+  {
+   "id": "p11",
+   "part": "portfolio",
+   "topic": "Типографіка",
+   "dimension": "type.weight-contrast",
+   "context": "портфоліо",
+   "question": "Як має виділятися рядок «Роль»?",
+   "diff": "вага тексту в рядку «Роль»",
+   "url": "https://volodya-portfolio.netlify.app/research/testing-platform/",
+   "selector": "dl.rows",
+   "maxHeight": 520,
+   "a": {
+    "css": "",
+    "label": "600 і товща лінія (як зараз)"
+   },
+   "b": {
+    "css": "dl.rows .r.role dd{font-weight:400 !important}dl.rows .r.role{border-top-width:1.5px !important}",
+    "label": "як інші рядки"
+   }
+  },
+  {
+   "id": "p12",
+   "part": "portfolio",
+   "topic": "Композиція",
+   "dimension": "comp.lead-measure",
+   "context": "портфоліо",
+   "question": "Яка ширина ліду під заголовком тобі ближча?",
+   "diff": "ширина ліду: 8 колонок чи на всю ширину",
+   "url": "https://volodya-portfolio.netlify.app/code/design-lab/",
+   "selector": "main.body",
+   "maxHeight": 640,
+   "a": {
+    "css": "",
+    "label": "8 з 12 колонок (як зараз)"
+   },
+   "b": {
+    "css": "main.body .line{grid-column:1 / -1 !important}",
+    "label": "на всю ширину"
+   }
+  },
+  {
+   "id": "p13",
+   "part": "reference",
+   "topic": "Композиція",
+   "dimension": "comp.hero",
+   "question": "Який перший екран тобі ближчий?",
+   "diff": "два підходи до першого екрана продукту",
+   "a": {
+    "url": "https://linear.app",
+    "title": "Linear"
+   },
+   "b": {
+    "url": "https://vercel.com",
+    "title": "Vercel"
+   }
+  },
+  {
+   "id": "p14",
+   "part": "reference",
+   "topic": "Композиція",
+   "dimension": "comp.personal-site",
+   "question": "Який особистий сайт тобі ближчий?",
+   "diff": "два підходи до особистого сайту дизайн-інженера",
+   "a": {
+    "url": "https://rauno.me",
+    "title": "Rauno Freiberg"
+   },
+   "b": {
+    "url": "https://emilkowal.ski",
+    "title": "Emil Kowalski"
+   }
+  },
+  {
+   "id": "p15",
+   "part": "reference",
+   "topic": "Простір і сітка",
+   "dimension": "space.pricing",
+   "question": "Яка сторінка цін тобі ближча?",
+   "diff": "два підходи до сітки тарифів",
+   "a": {
+    "url": "https://linear.app/pricing",
+    "title": "Linear · ціни"
+   },
+   "b": {
+    "url": "https://www.notion.com/pricing",
+    "title": "Notion · ціни"
+   }
+  },
+  {
+   "id": "p16",
+   "part": "reference",
+   "topic": "Типографіка",
+   "dimension": "type.docs",
+   "question": "Яка документація тобі ближча на перший погляд?",
+   "diff": "два підходи до типографіки документації",
+   "a": {
+    "url": "https://docs.stripe.com",
+    "title": "Stripe Docs"
+   },
+   "b": {
+    "url": "https://vercel.com/docs",
+    "title": "Vercel Docs"
+   }
+  }
+ ]
+}

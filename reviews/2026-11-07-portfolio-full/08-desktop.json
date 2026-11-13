@@ -1,0 +1,75 @@
+{
+  "url": "https://volodya-portfolio.vercel.app/research/research-agent/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 12,
+      "15px": 2,
+      "129.6px": 1,
+      "25.92px": 1,
+      "11px": 4,
+      "13px": 1,
+      "14px": 1,
+      "19px": 12
+    },
+    "distinctSizes": 8,
+    "nearDuplicateSizes": [
+      "11/12",
+      "12/13",
+      "13/14",
+      "14/15"
+    ],
+    "weights": {
+      "400": 10,
+      "600": 19,
+      "700": 4,
+      "800": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 34
+  },
+  "targets": {
+    "interactive": 6,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "a.btn «Close ✕»",
+    "button.btn «Ask»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 9,
+      "6": 10,
+      "8": 10,
+      "10": 2,
+      "12": 4,
+      "14": 8,
+      "16": 10,
+      "20": 22,
+      "24": 12,
+      "40": 4,
+      "48": 2,
+      "54": 1,
+      "56": 1,
+      "64": 1,
+      "72": 1
+    },
+    "offFourPointScale": [
+      "6px×10",
+      "10px×2",
+      "14px×8",
+      "54px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 RESEARCH AGENT"
+  ]
+}

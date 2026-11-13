@@ -37,6 +37,7 @@
       "evidence": "measure: targets.smallerThan24 → a.nm 69×15",
       "why": "Fitts (ux-law-021): мала ціль — довше влучати і більше промахів. HIG вимагає 44 pt.",
       "laws": ["ux-law-021"],
+      "change": { "before": "`69×15` px", "after": "`≥ 44` px заввишки" },   // обов'язково: точне «було» і «стало»; "why" — опційно, інакше береться why знахідки
       "fix": { "text": "Зона натискання логотипа ≥ 44 px заввишки, вигляд той самий." },   // один рядок словами
       // "fix.code", "before", "after" — лише якщо користувач попросив
       "before": "F1-before.png",                 // лише якщо користувач попросив «після»; capture.mjs fix
@@ -48,13 +49,19 @@
   ],
   "checks": {                                    // КОЖНА перевірка з review-core.md
     "chk-focus-01": { "status": "pass", "evidence": "Blur-тест: домінує заголовок MARKET і Contact" },
-    "chk-flow-01": { "status": "na", "evidence": "Один екран" }
+    "chk-flow-01": { "status": "na", "evidence": "Один екран" },
+    "chk-cons-01": { "status": "intent", "evidence": "Навігація-постер замість меню",
+                     "intent_reason": "Ефект: … Компенсація: …" }   // intent — тільки евристика/ремесло, не поріг
     // "severity": "minor", "severity_reason": "…" — лише при зміні серйозності
   },
   "rating": null,
   "published_url": null,                         // посилання на Artifact після першої публікації                                // { "score": 1-5, "extra": "…", "missing": "…", "date": "…" }
 
-  "scores": { "overall": 78, "blocks": { "focus": 90 }, "counts": { "pass": 30 } },   // ← score.py
+  "scores": { "overall": 78, "blocks": { "focus": 90 }, "counts": { "pass": 30 },
+              "thresholds": { "passed": 6, "total": 7, "failed": ["chk-mob-01"] },   // пороги «X з N»
+              "craft": 67,                                                          // якість виконання
+              "intents": [{ "check": "chk-cons-01", "reason": "…" }],
+              "verdict": { "decision": "block", "reasons": [{ "check": "chk-mob-01", "type": "поріг", "status": "fail" }] } },   // ← score.py; overall — бал евристик
   "checklist": { "chk-focus-01": { "title": "…", "block": "focus", "severity": "critical" } }  // ← score.py
 }
 ```

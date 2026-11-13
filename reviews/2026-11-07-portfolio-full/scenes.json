@@ -1,0 +1,471 @@
+{
+  "scene_checks": {
+    "sc-01": {
+      "title": "Ідею сцени видно за секунду без легенди",
+      "severity": "major",
+      "source": "DESIGN.md · vh-009"
+    },
+    "sc-02": {
+      "title": "Вміст заповнює кадр, масштаб придатний (оцінка на око)",
+      "severity": "major",
+      "source": "DESIGN.md · composition-006/007"
+    },
+    "sc-03": {
+      "title": "Підписи не накладаються й не вилазять із рамки",
+      "severity": "major",
+      "source": "DESIGN.md «labels never overflow or pile up»"
+    },
+    "sc-04": {
+      "title": "Підписи читабельні: ≥ 12 px і контраст ≥ 4.5:1",
+      "severity": "major",
+      "source": "ty-001 · cl-001"
+    },
+    "sc-05": {
+      "title": "Кожна кнопка дає видимий відгук ≤ 400 мс",
+      "severity": "major",
+      "source": "ux-law-022 · chk-int-03"
+    },
+    "sc-06": {
+      "title": "Кнопки: ціль ≥ 44 px на mobile, ≥ 24 px на desktop",
+      "severity": "major",
+      "source": "chk-mob-01 · chk-int-02"
+    },
+    "sc-07": {
+      "title": "Перетягування: пружина, структура тримається, нічого не розлітається",
+      "severity": "minor",
+      "source": "DESIGN.md «Scene quality»"
+    },
+    "sc-08": {
+      "title": "Усе зміст-несуче доступне без перетягування й без миші",
+      "severity": "major",
+      "source": "cand-a11y-08 · WCAG 2.5.7, 2.1.1"
+    },
+    "sc-09": {
+      "title": "Є текстовий опис сцени (aria-label), полотно сховане від AT",
+      "severity": "major",
+      "source": "WCAG 1.1.1"
+    },
+    "sc-10": {
+      "title": "reduced-motion: сцена в усталеному стані",
+      "severity": "minor",
+      "source": "mo-002 · DESIGN.md"
+    }
+  },
+  "scenes": {
+    "ecosystem": {
+      "title": "Design lab · code/design-lab",
+      "score": 77,
+      "checks": {
+        "sc-01": {
+          "status": "pass",
+          "evidence": "Загони команд, агенти й продукти читаються за підписами Product team / Marketing / Engineering"
+        },
+        "sc-02": {
+          "status": "partial",
+          "evidence": "Desktop: вміст ≈ 50 % ширини рамки, підписи дрібні; mobile заповнює кадр"
+        },
+        "sc-03": {
+          "status": "partial",
+          "evidence": "Під час перетягування підписи Motion і 3D накладаються; на mobile «Product team» перекриває рамку продукту"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "pass",
+          "evidence": "Підказка змінюється одразу («Automated: export.», «New rule…»)"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Продукт перетягується, інші тримаються"
+        },
+        "sc-08": {
+          "status": "partial",
+          "evidence": "Два кнопкові сценарії є, але перетягування агентів — основна взаємодія без альтернативи"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "corridor": {
+      "title": "WizzPay · market/wizzpay",
+      "score": 83,
+      "checks": {
+        "sc-01": {
+          "status": "pass",
+          "evidence": "Чат як коридор UAE ↔ India, перекази — повідомлення; підписи читаються"
+        },
+        "sc-02": {
+          "status": "partial",
+          "evidence": "Desktop: вміст ≈ 45 % рамки; mobile добре"
+        },
+        "sc-03": {
+          "status": "partial",
+          "evidence": "Mobile: бульбашки з підписами накладаються одна на одну («Thank you», «Got it, thanks!»)"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "pass",
+          "evidence": "Підказка змінюється: «The reverse corridor…», «Bills from the same chat.»"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Нитка чату стає на місце"
+        },
+        "sc-08": {
+          "status": "pass",
+          "evidence": "Усі три сценарії запускаються кнопками"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "wallet": {
+      "title": "IN1 · market/in1",
+      "score": 55,
+      "checks": {
+        "sc-01": {
+          "status": "fail",
+          "evidence": "Desktop: вміст — крихітний купчик карток і монет ≈ 10 % кадру; без дослідження незрозуміло, що це"
+        },
+        "sc-02": {
+          "status": "fail",
+          "evidence": "Desktop і mobile: 85–90 % кадру порожні"
+        },
+        "sc-03": {
+          "status": "pass",
+          "evidence": "Лише Fiat і Crypto, не накладаються"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "fail",
+          "evidence": "«Add a card» / «Add crypto»: підказка не змінюється, змін у кадрі не видно за 3.5 с"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Весь застосунок ковзає разом з вмістом"
+        },
+        "sc-08": {
+          "status": "partial",
+          "evidence": "Кнопки додають, але «кинути й нахилити» — лише перетягуванням"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "migrate": {
+      "title": "Bank relaunch · research/bank-relaunch",
+      "score": 83,
+      "checks": {
+        "sc-01": {
+          "status": "pass",
+          "evidence": "Old app → New app 0/16, провальні сценарії позначені (!)"
+        },
+        "sc-02": {
+          "status": "partial",
+          "evidence": "Desktop ≈ 45 % ширини, підписи дрібні; mobile добре"
+        },
+        "sc-03": {
+          "status": "pass",
+          "evidence": "Два підписи, не накладаються"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "pass",
+          "evidence": "«Moved what is ready; fix the rest first.» одразу"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Куб перетягується в слот"
+        },
+        "sc-08": {
+          "status": "partial",
+          "evidence": "«Migrate» запускає перенос, але виправлення (!) — тап по маленькому об'єкту в полотні"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "feeds": {
+      "title": "Research agent · research/research-agent",
+      "score": 77,
+      "checks": {
+        "sc-01": {
+          "status": "pass",
+          "evidence": "Три потоки (News, Top-100 apps, Blockchain) втягуються в агента, лічильник «knows N»"
+        },
+        "sc-02": {
+          "status": "partial",
+          "evidence": "Desktop ≈ 45 % ширини; mobile добре"
+        },
+        "sc-03": {
+          "status": "partial",
+          "evidence": "Mobile: частина частинок виходить за праву межу рамки під час руху"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "pass",
+          "evidence": "Лічильник «knows» росте, сфера збільшується"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Агент тягнеться, потік реагує"
+        },
+        "sc-08": {
+          "status": "partial",
+          "evidence": "«Ask» є, але головна взаємодія — перетягування агента"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "funnel": {
+      "title": "Testing platform · research/testing-platform",
+      "score": 82,
+      "checks": {
+        "sc-01": {
+          "status": "pass",
+          "evidence": "Раннер, чотири кроки Open→Form→Confirm→Done, варіант A/B"
+        },
+        "sc-02": {
+          "status": "pass",
+          "evidence": "Desktop ≈ 65 % ширини — найкраще заповнення; mobile добре"
+        },
+        "sc-03": {
+          "status": "partial",
+          "evidence": "Mobile: підписи Form / Confirm / Done лежать на краях екранів і перекривають їхній вміст"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "partial",
+          "evidence": "Підказка «Sessions running…» миттєво, але сесій у моїх кадрах (headless, 3.5 с) не видно — не підтверджено"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "na",
+          "evidence": "Перетягування не змінює кадр — нічого перетягувати"
+        },
+        "sc-08": {
+          "status": "pass",
+          "evidence": "Обидві дії — кнопки"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "onboard": {
+      "title": "International neobank · design/international-neobank",
+      "score": 72,
+      "checks": {
+        "sc-01": {
+          "status": "partial",
+          "evidence": "Картки, монети, документи, «Onboarding» і лічильник — метафора тяжка без пояснення"
+        },
+        "sc-02": {
+          "status": "partial",
+          "evidence": "Desktop ≈ 35 %; mobile — вміст у нижній половині, верх порожній"
+        },
+        "sc-03": {
+          "status": "fail",
+          "evidence": "Mobile: 6+ підписів «Account» утворюють накладену купу, не читаються"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "pass",
+          "evidence": "Лічильник «Accounts opened» змінюється"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Купа тримається, об'єкти розсуваються"
+        },
+        "sc-08": {
+          "status": "pass",
+          "evidence": "Єдина дія — кнопка Onboard"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "release": {
+      "title": "Muscreators · market/muscreators",
+      "score": 72,
+      "checks": {
+        "sc-01": {
+          "status": "partial",
+          "evidence": "Диск Release, кільця-треки, куби Press — читається після підказки, не одразу"
+        },
+        "sc-02": {
+          "status": "partial",
+          "evidence": "Desktop ≈ 50 %; mobile добре"
+        },
+        "sc-03": {
+          "status": "pass",
+          "evidence": "Три підписи, не накладаються"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "partial",
+          "evidence": "Кнопки «Assistant» / «New release»: підказка не змінилась, зміна в кадрі непомітна"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Кільця тягаються, куби лишаються"
+        },
+        "sc-08": {
+          "status": "partial",
+          "evidence": "Головна дія — кинути трек на редактор; кнопки лише запускають показ"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    },
+    "tower": {
+      "title": "Swiss business banking · design/swiss-business-banking",
+      "score": 89,
+      "checks": {
+        "sc-01": {
+          "status": "pass",
+          "evidence": "Вежа модулів Onboarding→Accounts→Payments→Workflows, пунктирні майбутні модулі"
+        },
+        "sc-02": {
+          "status": "partial",
+          "evidence": "Desktop ≈ 25 % ширини; mobile добре"
+        },
+        "sc-03": {
+          "status": "pass",
+          "evidence": "Підписи на модулях, не накладаються"
+        },
+        "sc-04": {
+          "status": "partial",
+          "evidence": "підпис-застереження 11 px, opacity .6 = 3.81:1 (Snow); підписи в полотні ≈ 11 px на desktop"
+        },
+        "sc-05": {
+          "status": "pass",
+          "evidence": "Підказка змінюється («Onboarding.», «Bill pay…»), модуль додається"
+        },
+        "sc-06": {
+          "status": "pass",
+          "evidence": "mobile 44 px; desktop 40 px (≥ 24 — проходить, нижче 44 з DESIGN.md)"
+        },
+        "sc-07": {
+          "status": "pass",
+          "evidence": "Модуль ковзає, вежа тримається"
+        },
+        "sc-08": {
+          "status": "pass",
+          "evidence": "Додавання — кнопка"
+        },
+        "sc-09": {
+          "status": "pass",
+          "evidence": "section.scene має aria-label з описом; canvas aria-hidden=true"
+        },
+        "sc-10": {
+          "status": "pass",
+          "evidence": "за кодом wire3d.ts: reduced → усталений стан (на живому не емулювалось)"
+        }
+      }
+    }
+  },
+  "overall": 77
+}

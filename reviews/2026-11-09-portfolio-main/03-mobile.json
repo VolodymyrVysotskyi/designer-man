@@ -1,0 +1,75 @@
+{
+  "url": "http://127.0.0.1:4321/research/testing-platform/",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "12px": 14,
+      "15px": 2,
+      "40px": 1,
+      "18px": 1,
+      "16px": 1,
+      "14px": 2,
+      "19px": 15,
+      "11px": 4
+    },
+    "distinctSizes": 8,
+    "nearDuplicateSizes": [
+      "11/12",
+      "12/14",
+      "14/15",
+      "15/16",
+      "16/18",
+      "18/19"
+    ],
+    "weights": {
+      "400": 11,
+      "600": 23,
+      "700": 5,
+      "800": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 40
+  },
+  "targets": {
+    "interactive": 9,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "a.btn «Close ✕»",
+    "button.btn «Run sessions»",
+    "button.fab «Feedback»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 22,
+      "6": 11,
+      "8": 12,
+      "12": 11,
+      "14": 8,
+      "16": 16,
+      "20": 26,
+      "24": 14,
+      "48": 2,
+      "56": 1,
+      "64": 1,
+      "72": 1,
+      "50.64": 1
+    },
+    "offFourPointScale": [
+      "6px×11",
+      "14px×8",
+      "50.64px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 TESTING PLATFORM"
+  ]
+}

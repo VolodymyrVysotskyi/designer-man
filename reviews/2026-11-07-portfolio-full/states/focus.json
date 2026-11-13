@@ -1,0 +1,458 @@
+{
+  "home": [
+    {
+      "tag": "a",
+      "text": "Volodya",
+      "href": "/",
+      "r": [
+        40,
+        10,
+        87,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Colour palette",
+      "href": null,
+      "r": [
+        1184,
+        10,
+        44,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "Українською",
+      "href": "/uk/",
+      "r": [
+        1236,
+        10,
+        44,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Contact → Close ✕",
+      "href": null,
+      "r": [
+        1288,
+        10,
+        112,
+        44
+      ],
+      "outline": "solid 3px rgb(241, 240, 244)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Market",
+      "href": null,
+      "r": [
+        0,
+        63,
+        1440,
+        488
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "Muscreators ↗ 2021 — now  Years2021 — no",
+      "href": "/market/muscreators/",
+      "r": [
+        40,
+        133,
+        107,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "WizzPay ↗ 2022 — 24  Years2022 — 24 Proj",
+      "href": "/market/wizzpay/",
+      "r": [
+        171,
+        133,
+        78,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "IN1 ↗ 2023 — 25  Years2023 — 25 ProjectF",
+      "href": "/market/in1/",
+      "r": [
+        273,
+        133,
+        37,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Research",
+      "href": null,
+      "r": [
+        0,
+        551,
+        1440,
+        116
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Design",
+      "href": null,
+      "r": [
+        0,
+        668,
+        1440,
+        116
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Code",
+      "href": null,
+      "r": [
+        0,
+        784,
+        1440,
+        116
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    }
+  ],
+  "homeuk": [
+    {
+      "tag": "a",
+      "text": "Volodya",
+      "href": "/uk/",
+      "r": [
+        40,
+        10,
+        87,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Палітра кольорів",
+      "href": null,
+      "r": [
+        1179,
+        10,
+        44,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "In English",
+      "href": "/",
+      "r": [
+        1231,
+        10,
+        46,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Контакт → Закрити ✕",
+      "href": null,
+      "r": [
+        1285,
+        10,
+        115,
+        44
+      ],
+      "outline": "solid 3px rgb(241, 240, 244)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Ринок",
+      "href": null,
+      "r": [
+        0,
+        63,
+        1440,
+        488
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "Muscreators ↗ 2021 — зараз  Роки2021 — з",
+      "href": "/uk/market/muscreators/",
+      "r": [
+        40,
+        133,
+        107,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "WizzPay ↗ 2022 — 24  Роки2022 — 24 Проєк",
+      "href": "/uk/market/wizzpay/",
+      "r": [
+        171,
+        133,
+        78,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "IN1 ↗ 2023 — 25  Роки2023 — 25 ПроєктФіа",
+      "href": "/uk/market/in1/",
+      "r": [
+        273,
+        133,
+        37,
+        44
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Дослідження",
+      "href": null,
+      "r": [
+        0,
+        551,
+        1440,
+        116
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Дизайн",
+      "href": null,
+      "r": [
+        0,
+        668,
+        1440,
+        116
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Код",
+      "href": null,
+      "r": [
+        0,
+        784,
+        1440,
+        116
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "-6px",
+      "boxShadow": null,
+      "vis": true
+    }
+  ],
+  "case": [
+    {
+      "tag": "a",
+      "text": "Close ✕",
+      "href": "/#research",
+      "r": [
+        1302,
+        12,
+        98,
+        48
+      ],
+      "outline": "solid 3px rgb(207, 206, 213)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Run sessions",
+      "href": null,
+      "r": [
+        1158,
+        860,
+        113,
+        40
+      ],
+      "outline": "solid 3px rgb(207, 206, 213)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "button",
+      "text": "Swap variant",
+      "href": null,
+      "r": [
+        1277,
+        860,
+        112,
+        40
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "CodeApp prototypes →",
+      "href": "/code/app-prototypes/",
+      "r": [
+        40,
+        624,
+        220,
+        88
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": "rgb(28, 28, 32) 0px 0px 0px 1.5px",
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "CodeDesign lab →",
+      "href": "/code/design-lab/",
+      "r": [
+        268,
+        624,
+        220,
+        88
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": "rgb(28, 28, 32) 0px 0px 0px 1.5px",
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "ResearchResearch agent →",
+      "href": "/research/research-agent/",
+      "r": [
+        496,
+        624,
+        220,
+        88
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": "rgb(28, 28, 32) 0px 0px 0px 1.5px",
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "DesignInternational neobank →",
+      "href": "/design/international-neobank/",
+      "r": [
+        724,
+        624,
+        220,
+        92
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": "rgb(28, 28, 32) 0px 0px 0px 1.5px",
+      "vis": true
+    },
+    {
+      "tag": "a",
+      "text": "Back to the processes",
+      "href": "/#research",
+      "r": [
+        1209,
+        788,
+        191,
+        48
+      ],
+      "outline": "solid 3px rgb(28, 28, 32)",
+      "outlineOffset": "3px",
+      "boxShadow": null,
+      "vis": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "url": "https://volodya-portfolio.vercel.app/market/muscreators/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 10,
+      "15px": 2,
+      "129.6px": 1,
+      "25.92px": 1,
+      "11px": 1,
+      "13px": 1,
+      "14px": 2,
+      "19px": 5,
+      "48px": 3
+    },
+    "distinctSizes": 9,
+    "nearDuplicateSizes": [
+      "11/12",
+      "12/13",
+      "13/14",
+      "14/15"
+    ],
+    "weights": {
+      "300": 3,
+      "400": 6,
+      "600": 15,
+      "700": 1,
+      "800": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 26
+  },
+  "targets": {
+    "interactive": 4,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "a.btn «Close ✕»",
+    "button.btn «Assistant»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 11,
+      "6": 4,
+      "8": 10,
+      "10": 2,
+      "12": 5,
+      "14": 4,
+      "16": 4,
+      "20": 14,
+      "24": 10,
+      "40": 4,
+      "48": 2,
+      "54": 1,
+      "64": 1,
+      "72": 1
+    },
+    "offFourPointScale": [
+      "6px×4",
+      "10px×2",
+      "14px×4",
+      "54px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 MUSCREATORS"
+  ]
+}

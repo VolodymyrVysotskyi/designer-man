@@ -54,6 +54,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .total { text-align: right; }
 .total b { display: block; font-size: clamp(80px, 11vw, 136px); font-weight: 700; letter-spacing: -.05em; line-height: .85; }
 .total span { display: block; margin-top: 10px; font-size: 13px; color: var(--text2); }
+.total .verdict { display: inline-block; margin-top: 14px; padding: 4px 12px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
+.total .verdict.block { color: var(--mark); }
+.btable th { text-align: left; font-size: 12px; color: var(--text2); font-weight: 600; padding: 8px 10px; }
+.btable td { vertical-align: top; }
+.total .th-line { margin-top: 12px; color: var(--text); font-size: 14px; } .total .th-line b { display: inline; font-size: inherit; letter-spacing: 0; line-height: inherit; }
+h3.sub { margin: 28px 0 8px; font-size: 18px; } h3.sub:first-of-type { margin-top: 0; }
+.st-intent { color: var(--text); }
 .tally { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 28px; font-size: 14px; font-weight: 600; }
 .tally i { font-style: normal; color: var(--text2); font-weight: 400; }
 
@@ -177,17 +184,27 @@ const T = {
     scores: "Бали", checks: "Усі перевірки", where: "Де", evidence: "Доказ", why: "Чому", fix: "Як виправити", more: n => `Показати ще ${n} дрібніших`,
     showAll: "Показати всю сторінку", collapse: "Згорнути", desktop: "Desktop 1440", mobile: "Mobile 390", total: "загальний бал зі 100",
     nomap: "без місця на екрані", goal: "Мета", audience: "Аудиторія", platform: "Платформа", ds: "Дизайн-система", none: "немає", assumptions: "Припущення",
-    status: { pass: "✓ так", partial: "◐ частково", fail: "✕ ні", na: "— н/з" }, sev: { critical: "критично", major: "суттєво", minor: "дрібно", polish: "шліфування" },
+    status: { pass: "✓ так", intent: "◇ свідомо", partial: "◐ частково", fail: "✕ ні", na: "— н/з" }, sev: { critical: "критично", major: "суттєво", minor: "дрібно", polish: "шліфування" },
     blocks: { focus: "Фокус та ієрархія", group: "Групування", grid: "Сітка й простір", cons: "Консистентність", cog: "Когнітивне навантаження", int: "Взаємодія", copy: "Контент", a11y: "Доступність", mob: "Мобільний", flow: "Флоу", ds: "Дизайн-система", exp: "Емоція й фінал" },
-    formula: "Бали рахуються формулою, а не на око: вага перевірки — критично 10, суттєво 5, дрібно 2, шліфування 1; «ні» — повний штраф, «частково» — половина. Блок = 100 × (1 − штрафи / ваги). Блоки, позначені ×1.5, важать більше в загальному балі. Провалене критичне обмежує блок до 49, загальний — до 59.",
+    formula: "Бали рахуються формулою, а не на око: вага перевірки — критично 10, суттєво 5, дрібно 2, шліфування 1; «ні» — повний штраф, «частково» — половина. Блок = 100 × (1 − штрафи / ваги). Блоки, позначені ×1.5, важать більше в загальному балі. Провалене критичне обмежує блок до 49, загальний — до 59. Пороги в бал не входять: їх рахують окремо «X з N», і будь-який непройдений дає Block. Ремесло має окремий бал. Свідоме порушення евристики («свідомо») — без штрафу.",
+    verdict: { approve: "Approve", block: "Block" }, verdictWhy: { approve: "немає провалених critical і major", block: "блокують:" },
+    table: "Було → стало", before: "Було", after: "Стало",
+    thresholds: "Пороги", thOf: (a, b) => `${a} з ${b}`, thNote: "без них частина людей не зможе користуватися; свідомо порушити не можна",
+    totalH: "бал евристик зі 100", craft: "Якість виконання", intents: "Свідомі порушення", intentNote: "евристики, порушені навмисно з прийнятою причиною — без штрафу",
+    types: { "поріг": "поріг", "евристика": "евристика", "ремесло": "ремесло" },
     method: (n) => `Designer Man · design-review · ${n} перевірок · кожна знахідка спирається на перевірку й закон із бази знань` },
   en: { review: "Review", screen: "screen", screens: ["screen", "screens", "screens"], map: "Where the problems are", wrong: "What's wrong", details: "Details", change: "What to change", overview: "All problems", context: "Context and assumptions", right: "What works",
     scores: "Scores", checks: "All checks", where: "Where", evidence: "Evidence", why: "Why", fix: "How to fix", more: n => `Show ${n} smaller ones`,
     showAll: "Show full page", collapse: "Collapse", desktop: "Desktop 1440", mobile: "Mobile 390", total: "overall score out of 100",
     nomap: "not tied to a spot", goal: "Goal", audience: "Audience", platform: "Platform", ds: "Design system", none: "none", assumptions: "Assumptions",
-    status: { pass: "✓ pass", partial: "◐ partial", fail: "✕ fail", na: "— n/a" }, sev: { critical: "critical", major: "major", minor: "minor", polish: "polish" },
+    status: { pass: "✓ pass", intent: "◇ deliberate", partial: "◐ partial", fail: "✕ fail", na: "— n/a" }, sev: { critical: "critical", major: "major", minor: "minor", polish: "polish" },
     blocks: { focus: "Focus & hierarchy", group: "Grouping", grid: "Grid & space", cons: "Consistency", cog: "Cognitive load", int: "Interaction", copy: "Content", a11y: "Accessibility", mob: "Mobile", flow: "Flow", ds: "Design system", exp: "Emotion & finish" },
-    formula: "Scores come from a formula: check weight — critical 10, major 5, minor 2, polish 1; fail = full penalty, partial = half. Block = 100 × (1 − penalties / weights). Blocks marked ×1.5 weigh more overall. A failed critical caps the block at 49 and the total at 59.",
+    formula: "Scores come from a formula: check weight — critical 10, major 5, minor 2, polish 1; fail = full penalty, partial = half. Block = 100 × (1 − penalties / weights). Blocks marked ×1.5 weigh more overall. A failed critical caps the block at 49 and the total at 59. Thresholds are not in the score: they are counted separately as X of N, and any miss means Block. Craft has its own score. A deliberate departure from a heuristic carries no penalty.",
+    verdict: { approve: "Approve", block: "Block" }, verdictWhy: { approve: "no failed critical or major checks", block: "blocked by:" },
+    table: "Before → after", before: "Before", after: "After",
+    thresholds: "Thresholds", thOf: (a, b) => `${a} of ${b}`, thNote: "without them some people cannot use the interface; cannot be broken on purpose",
+    totalH: "heuristics score out of 100", craft: "Craft", intents: "Deliberate departures", intentNote: "heuristics broken on purpose with an accepted reason — no penalty",
+    types: { "поріг": "threshold", "евристика": "heuristic", "ремесло": "craft" },
     method: (n) => `Designer Man · design-review · ${n} checks · every finding rests on a check and a law from the knowledge base` },
 }[R.lang === "en" ? "en" : "uk"];
 const PRIO = new Set(["focus", "group", "grid", "cons", "a11y"]);
@@ -279,7 +296,7 @@ function render() {
     <div class="hero-top label"><span>Designer Man · ${T.review}</span><span class="num">${esc(R.date)} · ${plural(flow.length, T.screens)}</span></div>
     <div class="hero-main">
       <div><h1 class="display">${esc(R.title)}</h1>${R.summary ? `<p class="lead">${esc(R.summary)}</p>` : ""}</div>
-      <div class="total num"><b>${sc.overall ?? "—"}</b><span>${T.total}</span></div>
+      <div class="total num"><b>${sc.overall ?? "—"}</b><span>${sc.thresholds ? T.totalH : T.total}</span>${sc.thresholds ? `<span class="th-line"><b>${T.thresholds} ${T.thOf(sc.thresholds.passed, sc.thresholds.total)}</b>${sc.craft != null ? ` · ${T.craft} ${sc.craft}` : ""}</span>` : ""}${sc.verdict ? `<span class="verdict ${sc.verdict.decision}">${T.verdict[sc.verdict.decision]}</span><span>${T.verdictWhy[sc.verdict.decision]} ${sc.verdict.reasons.map(r => esc(r.check)).join(", ")}</span>` : ""}</div>
     </div>
     ${false ? `<div class="tally num"><span>${sc.counts.fail} <i>${T.status.fail.slice(2)}</i></span><span>${sc.counts.partial} <i>${T.status.partial.slice(2)}</i></span><span>${sc.counts.pass} <i>${T.status.pass.slice(2)}</i></span><span>${sc.counts.na} <i>${T.status.na.slice(2)}</i></span></div>` : ""}
   </div></header>
@@ -300,6 +317,19 @@ function render() {
     ${rest.length ? `<details class="rest"><summary>${T.more(rest.length)}</summary><div class="compact">${rest.map(f => finding(f, fs.indexOf(f))).join("")}</div></details>` : ""}
   </div></section>
 
+  ${fs.some(f => f.change) ? `<section class="stripe wrap" aria-label="${T.table}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.table}</h2></div>
+    <div class="ctable-wrap"><table class="ctable btable"><thead><tr><th>#</th><th>${T.before}</th><th>${T.after}</th><th>${T.why}</th></tr></thead><tbody>
+      ${fs.map((f, i) => f.change ? `<tr><td class="num"><a href="#${esc(f.id || "F" + (i + 1))}">${esc(f.id || "F" + (i + 1))}</a></td><td>${inl(f.change.before)}</td><td>${inl(f.change.after)}</td><td class="muted">${inl(f.change.why || f.why || "")}</td></tr>` : "").join("")}
+    </tbody></table></div>
+  </div></section>` : ""}
+
+  ${(sc.intents || []).length ? `<section class="stripe wrap" aria-label="${T.intents}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.intents}</h2><span class="count num">${sc.intents.length}</span></div>
+    <p class="muted">${T.intentNote}</p>
+    <div class="ctable-wrap"><table class="ctable"><tbody>${sc.intents.map(x => `<tr><td class="st-intent">${T.status.intent}</td><td>${esc(R.checklist?.[x.check]?.title || x.check)}<br><span class="cid">${esc(x.check)}</span></td><td class="muted">${inl(x.reason)}</td></tr>`).join("")}</tbody></table></div>
+  </div></section>` : ""}
+
   ${(R.strengths || []).length ? `<section class="stripe wrap" aria-label="${T.right}"><div class="inner">
     <div class="sec-title"><h2 class="display">${T.right}</h2></div>
     ${R.strengths.map(strength).join("")}
@@ -307,13 +337,18 @@ function render() {
 
   <section class="stripe wrap" aria-label="${T.scores}"><div class="inner">
     <div class="sec-title"><h2 class="display">${T.scores}</h2></div>
-    <div class="bars">${Object.entries(T.blocks).map(([b, name]) => { const v = sc.blocks?.[b];
+    ${sc.thresholds ? `<h3 class="sub">${T.thresholds} · ${T.thOf(sc.thresholds.passed, sc.thresholds.total)}</h3><p class="muted">${T.thNote}</p>
+    <div class="ctable-wrap"><table class="ctable"><tbody>${Object.entries(R.checklist || {}).filter(([, m]) => m.type === "поріг").map(([cid, m]) => { const r0 = R.checks?.[cid] || { status: "na" }, r = r0.status === "intent" ? { ...r0, status: "fail" } : r0;
+      return `<tr><td class="st-${r.status}">${T.status[r.status] || esc(r.status)}</td><td>${esc(m.title)}<br><span class="cid">${esc(cid)}</span></td><td class="muted">${inl(r.evidence || "")}</td></tr>`; }).join("")}</tbody></table></div>
+    <h3 class="sub">${T.totalH}</h3>` : ""}
+    <div class="bars">${Object.entries(T.blocks).filter(([b]) => !sc.thresholds || sc.blocks?.[b] != null).map(([b, name]) => { const v = sc.blocks?.[b];
       return `<div class="bar ${v == null ? "na" : v < 50 ? "low" : ""}"><span class="name">${name}${PRIO.has(b) ? "<small>×1.5</small>" : ""}</span><span class="v num">${v ?? "—"}</span>
         <span class="track" role="img" aria-label="${name}: ${v ?? "n/a"}"><span style="width:${v ?? 0}%"></span></span></div>`; }).join("")}</div>
+    ${sc.craft != null ? `<h3 class="sub">${T.craft}</h3><div class="bars"><div class="bar ${sc.craft < 50 ? "low" : ""}"><span class="name">${T.craft}</span><span class="v num">${sc.craft}</span><span class="track" role="img" aria-label="${T.craft}: ${sc.craft}"><span style="width:${sc.craft}%"></span></span></div></div>` : ""}
     <details class="checks"><summary>${T.checks} · ${nChecks}</summary><p class="formula">${T.formula}</p><div class="ctable-wrap"><table class="ctable"><tbody>
       ${Object.entries(R.checklist || {}).map(([cid, m]) => { const r = R.checks?.[cid] || { status: "na" };
         const g = m.block !== last ? `<tr class="grp"><td colspan="3">${T.blocks[m.block] || m.block}</td></tr>` : ""; last = m.block;
-        return g + `<tr><td class="st-${r.status}">${T.status[r.status] || esc(r.status)}</td><td>${esc(m.title)}<br><span class="cid">${esc(cid)} · ${T.sev[r.severity || m.severity]}</span></td><td class="muted">${inl(r.evidence || "")}</td></tr>`; }).join("")}
+        return g + `<tr><td class="st-${r.status}">${T.status[r.status] || esc(r.status)}</td><td>${esc(m.title)}<br><span class="cid">${esc(cid)} · ${T.sev[r.severity || m.severity]}${m.type ? " · " + (T.types[m.type] || esc(m.type)) : ""}</span></td><td class="muted">${inl(r.evidence || "")}</td></tr>`; }).join("")}
     </tbody></table></div></details>
   </div></section>
 

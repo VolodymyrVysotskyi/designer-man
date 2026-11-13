@@ -1,0 +1,58 @@
+{
+  "url": "http://127.0.0.1:4321/",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "14px": 10,
+      "91.4249px": 1,
+      "16px": 11,
+      "72.8568px": 1,
+      "102.27px": 2
+    },
+    "distinctSizes": 5,
+    "nearDuplicateSizes": [
+      "14/16"
+    ],
+    "weights": {
+      "400": 13,
+      "600": 7,
+      "800": 5
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 25
+  },
+  "targets": {
+    "interactive": 13,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.ct «Contact →»",
+    "button.fab «Feedback»"
+  ],
+  "spacing": {
+    "values": {
+      "6": 5,
+      "7": 2,
+      "8": 9,
+      "16": 24,
+      "24": 1,
+      "16.8": 2,
+      "15.6592": 1
+    },
+    "offFourPointScale": [
+      "6px×5",
+      "7px×2",
+      "16.8px×2",
+      "15.6592px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": []
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калібрування смаку</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ground: #FBFBF9; --text: #1B1B1F; --text2: #5B5B63; --line: #E2E1DC; --card: #F2F1EC; --accent: #1B1B1F; --on-accent: #FBFBF9; --ease: cubic-bezier(.23, 1, .32, 1); }
+@media (prefers-color-scheme: dark) { :root { --ground: #121214; --text: #ECE9E4; --text2: #A3A0A8; --line: #2A2A2E; --card: #1A1A1D; --accent: #ECE9E4; --on-accent: #121214; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 16px/1.55 "Instrument Sans", system-ui, sans-serif; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--ground); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+.progress { font-variant-numeric: tabular-nums; font-weight: 600; }
+.hero { padding: 56px 0 24px; }
+h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 16px; text-transform: uppercase; }
+.lead { max-width: 60ch; color: var(--text2); margin: 0; }
+.status { margin-top: 14px; font-size: 14px; color: var(--text2); }
+section.part { padding: 40px 0 8px; border-top: 1px solid var(--line); margin-top: 32px; }
+.part-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 4px; }
+.part-head .n { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.025em; line-height: 1.1; margin: 0; }
+.part-note { color: var(--text2); margin: 4px 0 24px; max-width: 60ch; }
+.pair { padding: 28px 0 32px; border-bottom: 1px solid var(--line); }
+.pair:last-child { border-bottom: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 8px; }
+.chip { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--line); }
+.chip.ctx { border-color: var(--text); }
+.q { font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; margin: 0 0 16px; }
+.variants { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.variant { display: block; text-align: left; border: 1.5px solid var(--line); background: var(--card); padding: 10px; transition: border-color .15s var(--ease), transform .12s var(--ease); }
+.variant:hover { border-color: var(--text2); }
+.variant:active { transform: scale(.99); }
+.variant[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+.variant img { display: block; width: 100%; height: auto; background: #fff; }
+.variant .vl { display: flex; justify-content: space-between; margin-top: 8px; font-size: 14px; font-weight: 600; }
+.variant[aria-pressed="true"] .vl::after { content: "обрано"; color: var(--text2); font-weight: 500; }
+.alt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.alt button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+.alt button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.after { margin-top: 16px; display: grid; gap: 10px; }
+.after[hidden] { display: none; }
+.diff { font-size: 14px; color: var(--text2); }
+.diff b { color: var(--text); font-weight: 600; }
+.why { display: flex; gap: 8px; }
+.why input { flex: 1; min-height: 44px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--ground); border: 1px solid var(--line); }
+.why input:focus { border-color: var(--text); outline: none; }
+.why button { min-height: 44px; padding: 0 16px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; }
+.saved { font-size: 13px; color: var(--text2); min-height: 1.2em; }
+footer.end { padding: 48px 0 80px; border-top: 1px solid var(--line); margin-top: 32px; }
+footer.end button { min-height: 48px; padding: 0 20px; border: 1.5px solid var(--text); font-weight: 600; }
+footer.end textarea { width: 100%; min-height: 160px; margin-top: 16px; font: 13px/1.5 ui-monospace, monospace; color: var(--text); background: var(--card); border: 1px solid var(--line); padding: 12px; }
+footer.end textarea[hidden] { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 720px) { .variants { grid-template-columns: 1fr; } .wrap { padding: 0 16px; } .hero { padding-top: 32px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="label">Designer Man · калібрування</span><span class="progress" id="progress" aria-live="polite">0 / 0</span></div></header>
+<main id="app" class="wrap"></main>
+<script>
+const SET = /*__SET__*/null;
+const PARTS = {
+  synthetic: { n: "1", title: "Одна різниця", note: "Два варіанти відрізняються лише одним параметром. Частину пар показано в кількох контекстах: так видно, де це твій сталий смак, а де рішення під проєкт." },
+  portfolio: { n: "2", title: "Твоє портфоліо", note: "Реальні елементи портфоліо у двох варіантах. Один із них — як зараз, але який саме, не підписано." },
+  reference: { n: "3", title: "Референси", note: "Два живі сайти з подібним завданням. Обирай, що ближче тобі, а не що «правильніше»." },
+};
+const ALT = { neither: "Обидва погано", same: "Без різниці" };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const answers = {};          // pairId → { choice, why }
+let db = null, dbState = "connecting";
+
+function render() {
+  const app = document.getElementById("app");
+  const parts = ["synthetic", "portfolio", "reference"].filter(p => SET.pairs.some(x => x.part === p));
+  app.innerHTML = `
+    <div class="hero">
+      <div class="label">${esc(SET.date)} · ${SET.pairs.length} пар</div>
+      <h1>Калібрування смаку</h1>
+      <p class="lead">Обери варіант, який тобі ближчий. Причину напиши одним реченням, якщо вона є, — можна пропустити. Що саме відрізнялося, покажу після вибору.</p>
+      <p class="status" id="status"></p>
+    </div>
+    ${parts.map(p => `
+    <section class="part" aria-labelledby="h-${p}">
+      <div class="part-head"><span class="n">${PARTS[p].n}</span><h2 id="h-${p}">${PARTS[p].title}</h2></div>
+      <p class="part-note">${PARTS[p].note}</p>
+      ${SET.pairs.filter(x => x.part === p).map(pairHtml).join("")}
+    </section>`).join("")}
+    <footer class="end">
+      <p class="part-note">Готово? Відповіді вже в базі артефакту — Designer Man прочитає їх сам. Якщо база недоступна, скопіюй відповіді й встав у чат.</p>
+      <button type="button" id="copy">Копіювати відповіді</button>
+      <textarea id="dump" hidden readonly aria-label="Відповіді у форматі JSON"></textarea>
+    </footer>`;
+  SET.pairs.forEach(paint);
+  status();
+}
+
+function pairHtml(x) {
+  const order = x.left === "b" ? ["b", "a"] : ["a", "b"];
+  return `<article class="pair" id="${esc(x.id)}" aria-labelledby="q-${esc(x.id)}">
+    <div class="meta"><span class="label">${esc(x.id.replace(/^p/, ""))}</span><span class="chip">${esc(x.topic)}</span>${x.context ? `<span class="chip ctx">Контекст: ${esc(x.context)}</span>` : ""}</div>
+    <p class="q" id="q-${esc(x.id)}">${esc(x.question)}</p>
+    <div class="variants">${order.map((k, i) => `
+      <button type="button" class="variant" data-pair="${esc(x.id)}" data-choice="${k}" aria-pressed="false">
+        <img src="${esc(x.img[k])}" alt="Варіант ${i ? "Б" : "А"}${x.alt?.[k] ? ": " + esc(x.alt[k]) : ""}" loading="lazy">
+        <span class="vl">Варіант ${i ? "Б" : "А"}</span>
+      </button>`).join("")}</div>
+    <div class="alt">${Object.entries(ALT).map(([k, t]) => `<button type="button" data-pair="${esc(x.id)}" data-choice="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
+    <div class="after" hidden>
+      <p class="diff">Різниця: <b>${esc(x.diff)}</b>${x.labels ? ` · А/Б: ${order.map(k => esc(x.labels[k])).join(" / ")}` : ""}</p>
+      <form class="why" data-pair="${esc(x.id)}"><label class="sr" for="w-${esc(x.id)}">Чому (необовʼязково)</label>
+        <input id="w-${esc(x.id)}" placeholder="Чому? Одне речення, можна пропустити" autocomplete="off" enterkeyhint="done">
+        <button type="submit">Зберегти</button></form>
+      <span class="saved" aria-live="polite"></span>
+    </div>
+  </article>`;
+}
+
+function paint(x) {
+  const el = document.getElementById(x.id); if (!el) return;
+  const a = answers[x.id];
+  el.querySelectorAll("[data-choice]").forEach(b => b.setAttribute("aria-pressed", String(a?.choice === b.dataset.choice)));
+  el.querySelector(".after").hidden = !a;
+  const inp = el.querySelector(".why input");
+  if (a?.why && document.activeElement !== inp) inp.value = a.why;
+}
+
+function status() {
+  const done = SET.pairs.filter(x => answers[x.id]).length;
+  document.getElementById("progress").textContent = `${done} / ${SET.pairs.length}`;
+  const s = document.getElementById("status"); if (!s) return;
+  s.textContent = dbState === "ok" ? "Відповіді зберігаються в базі артефакту." :
+    dbState === "connecting" ? "Підключаюсь до бази…" :
+    "База недоступна: відповіді лишаться на цій сторінці — в кінці скопіюй їх і встав у чат.";
+}
+
+const pending = {};
+async function save(id) {
+  const x = SET.pairs.find(p => p.id === id), a = answers[id];
+  const saved = document.querySelector(`#${CSS.escape(id)} .saved`);
+  if (!db) { if (saved) saved.textContent = "Збережено на сторінці"; return; }
+  if (pending[id]) { pending[id].again = true; return; }        // один запис за раз на документ
+  pending[id] = { again: false };
+  try {
+    do {
+      pending[id].again = false;
+      const body = { date: SET.date, pair: id, part: x.part, topic: x.topic, dimension: x.dimension || "", context: x.context || "",
+        twin: x.twin || "", diff: x.diff || "", choice: answers[id].choice, value: x.labels?.[answers[id].choice] ?? "",
+        why: answers[id].why || "", at: new Date().toISOString() };
+      await db.doc(`answers/${SET.date}_${id}`).set(body);
+    } while (pending[id].again);
+    if (saved) saved.textContent = "Збережено";
+  } catch (e) {
+    if (saved) saved.textContent = "Не зберіглося в базі — відповідь лишилась на сторінці";
+    if (e?.code === "invalid_argument" || e?.code === "revoked") { db = null; dbState = "off"; status(); }
+  } finally { delete pending[id]; }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-choice]"); if (b) {
+    const id = b.dataset.pair;
+    answers[id] = { ...(answers[id] || {}), choice: b.dataset.choice };
+    paint(SET.pairs.find(p => p.id === id)); status(); save(id);
+    return;
+  }
+  if (e.target.id === "copy") {
+    const t = document.getElementById("dump");
+    t.value = JSON.stringify({ date: SET.date, answers }, null, 1); t.hidden = false; t.select();
+    navigator.clipboard?.writeText(t.value).then(() => { e.target.textContent = "Скопійовано"; }, () => { e.target.textContent = "Виділено — скопіюй вручну"; });
+  }
+});
+document.addEventListener("submit", e => {
+  const f = e.target.closest(".why"); if (!f) return;
+  e.preventDefault();
+  const id = f.dataset.pair, v = f.querySelector("input").value.trim();
+  if (!answers[id] || answers[id].why === v) return;
+  answers[id].why = v; save(id); f.querySelector("input").blur();
+});
+document.addEventListener("focusout", e => {
+  const f = e.target.closest?.(".why"); if (!f || e.target.tagName !== "INPUT") return;
+  const id = f.dataset.pair, v = e.target.value.trim();
+  if (answers[id] && answers[id].why !== v && (answers[id].why || v)) { answers[id].why = v; save(id); }
+});
+
+render();
+
+(async () => {
+  const timer = setTimeout(() => { if (dbState === "connecting") { dbState = "off"; status(); } }, 10000);
+  try {
+    db = window.claude?.use ? await window.claude.use("db") : null;
+    if (!db) { dbState = "off"; status(); return; }
+    const snap = await db.collection("answers").where("date", "==", SET.date).get();
+    snap.docs.forEach(d => { const v = d.data(); if (v?.pair && SET.pairs.some(p => p.id === v.pair)) answers[v.pair] = { choice: v.choice, why: v.why || "" }; });
+    dbState = "ok"; SET.pairs.forEach(paint); status();
+  } catch { db = null; dbState = "off"; status(); }
+  finally { clearTimeout(timer); }
+})();
+</script>
+</body>
+</html>

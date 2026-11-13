@@ -1,0 +1,878 @@
+{
+  "scene-ecosystem-desktop": {
+    "files": [
+      "scene-ecosystem-desktop-idle1.png",
+      "scene-ecosystem-desktop-idle2.png",
+      "scene-ecosystem-desktop-hover.png",
+      "scene-ecosystem-desktop-act0.png",
+      "scene-ecosystem-desktop-act1.png",
+      "scene-ecosystem-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: a grid of small internal products in one style, one pen per team; each team’s agent roams its pen and reads the products it may use, and snaps back if pulled out.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.913726 0.909804 0.92549 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Build a tool with AI",
+          "w": 145,
+          "h": 40
+        },
+        {
+          "t": "Add a rule",
+          "w": 93,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Build a tool with AI",
+      "hint": "Drag products and agents around. An agent works inside its team’s rules: pull it out and it snaps back."
+    },
+    "act1": {
+      "label": "Add a rule",
+      "hint": "New rule: agents may not use this product."
+    }
+  },
+  "scene-ecosystem-mobile": {
+    "files": [
+      "scene-ecosystem-mobile-idle1.png",
+      "scene-ecosystem-mobile-idle2.png",
+      "scene-ecosystem-mobile-hover.png",
+      "scene-ecosystem-mobile-act0.png",
+      "scene-ecosystem-mobile-act1.png",
+      "scene-ecosystem-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: a grid of small internal products in one style, one pen per team; each team’s agent roams its pen and reads the products it may use, and snaps back if pulled out.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Build a tool with AI",
+          "w": 141,
+          "h": 44
+        },
+        {
+          "t": "Add a rule",
+          "w": 89,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Build a tool with AI",
+      "hint": "Drag products and agents around. An agent works inside its team’s rules: pull it out and it snaps back."
+    },
+    "act1": {
+      "label": "Add a rule",
+      "hint": "New rule: agents may not use this product."
+    }
+  },
+  "scene-corridor-desktop": {
+    "files": [
+      "scene-corridor-desktop-idle1.png",
+      "scene-corridor-desktop-idle2.png",
+      "scene-corridor-desktop-hover.png",
+      "scene-corridor-desktop-act0.png",
+      "scene-corridor-desktop-act1.png",
+      "scene-corridor-desktop-act2.png",
+      "scene-corridor-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: a chat between the UAE and India where money transfers are messages; sending from India opens the reverse corridor.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.741176 0.737255 0.784314 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Send to India",
+          "w": 111,
+          "h": 40
+        },
+        {
+          "t": "Send from India",
+          "w": 128,
+          "h": 40
+        },
+        {
+          "t": "Pay a bill",
+          "w": 84,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Send to India",
+      "hint": "Money moves like messages. Send some, then drag the bubbles around: the thread settles back."
+    },
+    "act1": {
+      "label": "Send from India",
+      "hint": "The reverse corridor, India → UAE: one app for two markets."
+    },
+    "act2": {
+      "label": "Pay a bill",
+      "hint": "Bills from the same chat."
+    }
+  },
+  "scene-corridor-mobile": {
+    "files": [
+      "scene-corridor-mobile-idle1.png",
+      "scene-corridor-mobile-idle2.png",
+      "scene-corridor-mobile-hover.png",
+      "scene-corridor-mobile-act0.png",
+      "scene-corridor-mobile-act1.png",
+      "scene-corridor-mobile-act2.png",
+      "scene-corridor-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: a chat between the UAE and India where money transfers are messages; sending from India opens the reverse corridor.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Send to India",
+          "w": 107,
+          "h": 44
+        },
+        {
+          "t": "Send from India",
+          "w": 124,
+          "h": 44
+        },
+        {
+          "t": "Pay a bill",
+          "w": 80,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Send to India",
+      "hint": "Money moves like messages. Send some, then drag the bubbles around: the thread settles back."
+    },
+    "act1": {
+      "label": "Send from India",
+      "hint": "The reverse corridor, India → UAE: one app for two markets."
+    },
+    "act2": {
+      "label": "Pay a bill",
+      "hint": "Bills from the same chat."
+    }
+  },
+  "scene-wallet-desktop": {
+    "files": [
+      "scene-wallet-desktop-idle1.png",
+      "scene-wallet-desktop-idle2.png",
+      "scene-wallet-desktop-hover.png",
+      "scene-wallet-desktop-act0.png",
+      "scene-wallet-desktop-act1.png",
+      "scene-wallet-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: a phone on a pivot holds cards and crypto coins; tilting it makes everything slide.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.741176 0.737255 0.784314 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Add a card",
+          "w": 97,
+          "h": 40
+        },
+        {
+          "t": "Add crypto",
+          "w": 100,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Add a card",
+      "hint": "Drop cards and coins into the app: fiat and crypto live in one place. Drag the app and everything goes with it."
+    },
+    "act1": {
+      "label": "Add crypto",
+      "hint": "Drop cards and coins into the app: fiat and crypto live in one place. Drag the app and everything goes with it."
+    }
+  },
+  "scene-wallet-mobile": {
+    "files": [
+      "scene-wallet-mobile-idle1.png",
+      "scene-wallet-mobile-idle2.png",
+      "scene-wallet-mobile-hover.png",
+      "scene-wallet-mobile-act0.png",
+      "scene-wallet-mobile-act1.png",
+      "scene-wallet-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: a phone on a pivot holds cards and crypto coins; tilting it makes everything slide.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Add a card",
+          "w": 93,
+          "h": 44
+        },
+        {
+          "t": "Add crypto",
+          "w": 96,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Add a card",
+      "hint": "Drop cards and coins into the app: fiat and crypto live in one place. Drag the app and everything goes with it."
+    },
+    "act1": {
+      "label": "Add crypto",
+      "hint": "Drop cards and coins into the app: fiat and crypto live in one place. Drag the app and everything goes with it."
+    }
+  },
+  "scene-migrate-desktop": {
+    "files": [
+      "scene-migrate-desktop-idle1.png",
+      "scene-migrate-desktop-idle2.png",
+      "scene-migrate-desktop-hover.png",
+      "scene-migrate-desktop-act0.png",
+      "scene-migrate-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: scenarios are thrown from the old app into slots of the new one; five failing ones bounce back until fixed.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.811765 0.807843 0.835294 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Migrate",
+          "w": 78,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Migrate",
+      "hint": "Throw scenarios into the new app; they snap into place. Tap a failing one (!) to fix it."
+    }
+  },
+  "scene-migrate-mobile": {
+    "files": [
+      "scene-migrate-mobile-idle1.png",
+      "scene-migrate-mobile-idle2.png",
+      "scene-migrate-mobile-hover.png",
+      "scene-migrate-mobile-act0.png",
+      "scene-migrate-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: scenarios are thrown from the old app into slots of the new one; five failing ones bounce back until fixed.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Migrate",
+          "w": 74,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Migrate",
+      "hint": "Throw scenarios into the new app; they snap into place. Tap a failing one (!) to fix it."
+    }
+  },
+  "scene-feeds-desktop": {
+    "files": [
+      "scene-feeds-desktop-idle1.png",
+      "scene-feeds-desktop-idle2.png",
+      "scene-feeds-desktop-hover.png",
+      "scene-feeds-desktop-act0.png",
+      "scene-feeds-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: news, app charts and blockchain data fly in; the research agent pulls them in, absorbs them and grows, while everything still flying shrinks.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.811765 0.807843 0.835294 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Ask",
+          "w": 54,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Ask",
+      "hint": "Drag the agent through the stream; hold it to pull harder. Tap it, or Ask, for a small study."
+    }
+  },
+  "scene-feeds-mobile": {
+    "files": [
+      "scene-feeds-mobile-idle1.png",
+      "scene-feeds-mobile-idle2.png",
+      "scene-feeds-mobile-hover.png",
+      "scene-feeds-mobile-act0.png",
+      "scene-feeds-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: news, app charts and blockchain data fly in; the research agent pulls them in, absorbs them and grows, while everything still flying shrinks.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Ask",
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Ask",
+      "hint": "Drag the agent through the stream; hold it to pull harder. Tap it, or Ask, for a small study."
+    }
+  },
+  "scene-funnel-desktop": {
+    "files": [
+      "scene-funnel-desktop-idle1.png",
+      "scene-funnel-desktop-idle2.png",
+      "scene-funnel-desktop-hover.png",
+      "scene-funnel-desktop-act0.png",
+      "scene-funnel-desktop-act1.png",
+      "scene-funnel-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: simulated sessions hop through the steps of a prototype inside the test runner; some hesitate and drop out, the columns show how many got through each step, and swapping the variant changes where they linger.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.811765 0.807843 0.835294 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Run sessions",
+          "w": 113,
+          "h": 40
+        },
+        {
+          "t": "Swap variant",
+          "w": 112,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Run sessions",
+      "hint": "Run sessions through the prototype and see where they hesitate. Then swap the variant and run again."
+    },
+    "act1": {
+      "label": "Swap variant",
+      "hint": "Variant swapped. Run again to compare."
+    }
+  },
+  "scene-funnel-mobile": {
+    "files": [
+      "scene-funnel-mobile-idle1.png",
+      "scene-funnel-mobile-idle2.png",
+      "scene-funnel-mobile-hover.png",
+      "scene-funnel-mobile-act0.png",
+      "scene-funnel-mobile-act1.png",
+      "scene-funnel-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: simulated sessions hop through the steps of a prototype inside the test runner; some hesitate and drop out, the columns show how many got through each step, and swapping the variant changes where they linger.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Run sessions",
+          "w": 109,
+          "h": 44
+        },
+        {
+          "t": "Swap variant",
+          "w": 108,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Run sessions",
+      "hint": "Run sessions through the prototype and see where they hesitate. Then swap the variant and run again."
+    },
+    "act1": {
+      "label": "Swap variant",
+      "hint": "Variant swapped. Run again to compare."
+    }
+  },
+  "scene-onboard-desktop": {
+    "files": [
+      "scene-onboard-desktop-idle1.png",
+      "scene-onboard-desktop-idle2.png",
+      "scene-onboard-desktop-hover.png",
+      "scene-onboard-desktop-act0.png",
+      "scene-onboard-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: documents, IDs and currencies are dropped into an onboarding ring; one of each merges into an account.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.870588 0.866667 0.886275 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Onboard",
+          "w": 85,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Onboard",
+      "hint": "Accounts opened: 1"
+    }
+  },
+  "scene-onboard-mobile": {
+    "files": [
+      "scene-onboard-mobile-idle1.png",
+      "scene-onboard-mobile-idle2.png",
+      "scene-onboard-mobile-hover.png",
+      "scene-onboard-mobile-act0.png",
+      "scene-onboard-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: documents, IDs and currencies are dropped into an onboarding ring; one of each merges into an account.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Onboard",
+          "w": 81,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Onboard",
+      "hint": "Accounts opened: 10"
+    }
+  },
+  "scene-release-desktop": {
+    "files": [
+      "scene-release-desktop-idle1.png",
+      "scene-release-desktop-idle2.png",
+      "scene-release-desktop-hover.png",
+      "scene-release-desktop-act0.png",
+      "scene-release-desktop-act1.png",
+      "scene-release-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: tracks float out of a release; throwing a track onto an editor locks them together; the assistant matches the rest.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.741176 0.737255 0.784314 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Assistant",
+          "w": 89,
+          "h": 40
+        },
+        {
+          "t": "New release",
+          "w": 107,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Assistant",
+      "hint": "Throw a track onto an editor and they lock together."
+    },
+    "act1": {
+      "label": "New release",
+      "hint": "Throw a track onto an editor and they lock together."
+    }
+  },
+  "scene-release-mobile": {
+    "files": [
+      "scene-release-mobile-idle1.png",
+      "scene-release-mobile-idle2.png",
+      "scene-release-mobile-hover.png",
+      "scene-release-mobile-act0.png",
+      "scene-release-mobile-act1.png",
+      "scene-release-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: tracks float out of a release; throwing a track onto an editor locks them together; the assistant matches the rest.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Assistant",
+          "w": 85,
+          "h": 44
+        },
+        {
+          "t": "New release",
+          "w": 103,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Assistant",
+      "hint": "Throw a track onto an editor and they lock together."
+    },
+    "act1": {
+      "label": "New release",
+      "hint": "Throw a track onto an editor and they lock together."
+    }
+  },
+  "scene-tower-desktop": {
+    "files": [
+      "scene-tower-desktop-idle1.png",
+      "scene-tower-desktop-idle2.png",
+      "scene-tower-desktop-hover.png",
+      "scene-tower-desktop-act0.png",
+      "scene-tower-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: the back office as a tower of modules, from onboarding to the blockchain module.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.870588 0.866667 0.886275 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Add a module",
+          "w": 116,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Add a module",
+      "hint": "Bill pay, invoicing, reimbursements."
+    }
+  },
+  "scene-tower-mobile": {
+    "files": [
+      "scene-tower-mobile-idle1.png",
+      "scene-tower-mobile-idle2.png",
+      "scene-tower-mobile-hover.png",
+      "scene-tower-mobile-act0.png",
+      "scene-tower-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: the back office as a tower of modules, from onboarding to the blockchain module.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Add a module",
+          "w": 112,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Add a module",
+      "hint": "Onboarding."
+    }
+  }
+}

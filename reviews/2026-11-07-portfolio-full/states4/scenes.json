@@ -1,0 +1,718 @@
+{
+  "scene-ecosystem-desktop": {
+    "files": [
+      "scene-ecosystem-desktop-idle1.png",
+      "scene-ecosystem-desktop-idle2.png",
+      "scene-ecosystem-desktop-hover.png",
+      "scene-ecosystem-desktop-act0.png",
+      "scene-ecosystem-desktop-act1.png",
+      "scene-ecosystem-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: three pens, one per team, each with a few small internal products in one style; each team’s agent flies to the products it may use and reads them, and snaps back if pulled out of its pen. A rule can put a product off limits.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Build a tool with AI",
+          "w": 145,
+          "h": 40
+        },
+        {
+          "t": "Add a rule",
+          "w": 93,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Build a tool with AI",
+      "hint": "New tool: Export. It joins the pen."
+    },
+    "act1": {
+      "label": "Add a rule",
+      "hint": "New rule: agents may not use Export."
+    }
+  },
+  "scene-ecosystem-mobile": {
+    "files": [
+      "scene-ecosystem-mobile-idle1.png",
+      "scene-ecosystem-mobile-idle2.png",
+      "scene-ecosystem-mobile-hover.png",
+      "scene-ecosystem-mobile-act0.png",
+      "scene-ecosystem-mobile-act1.png",
+      "scene-ecosystem-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: three pens, one per team, each with a few small internal products in one style; each team’s agent flies to the products it may use and reads them, and snaps back if pulled out of its pen. A rule can put a product off limits.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Build a tool with AI",
+          "w": 141,
+          "h": 44
+        },
+        {
+          "t": "Add a rule",
+          "w": 89,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Build a tool with AI",
+      "hint": "New tool: Export. It joins the pen."
+    },
+    "act1": {
+      "label": "Add a rule",
+      "hint": "New rule: agents may not use Export."
+    }
+  },
+  "scene-corridor-desktop": {
+    "files": [
+      "scene-corridor-desktop-idle1.png",
+      "scene-corridor-desktop-idle2.png",
+      "scene-corridor-desktop-hover.png",
+      "scene-corridor-desktop-act0.png",
+      "scene-corridor-desktop-act1.png",
+      "scene-corridor-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: two plinths, the UAE and India, joined by one app in the middle. Coins hop from the UAE through the app to India. The way back is shut by a barrier of outbound limits until it is opened; then money flows both ways through the same app.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Send to India",
+          "w": 111,
+          "h": 40
+        },
+        {
+          "t": "Open the way back",
+          "w": 151,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Send to India",
+      "hint": "Sent to India through one app."
+    },
+    "act1": {
+      "label": "Open the way back",
+      "hint": "Sent to India through one app."
+    }
+  },
+  "scene-corridor-mobile": {
+    "files": [
+      "scene-corridor-mobile-idle1.png",
+      "scene-corridor-mobile-idle2.png",
+      "scene-corridor-mobile-hover.png",
+      "scene-corridor-mobile-act0.png",
+      "scene-corridor-mobile-act1.png",
+      "scene-corridor-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: two plinths, the UAE and India, joined by one app in the middle. Coins hop from the UAE through the app to India. The way back is shut by a barrier of outbound limits until it is opened; then money flows both ways through the same app.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Send to India",
+          "w": 107,
+          "h": 44
+        },
+        {
+          "t": "Open the way back",
+          "w": 147,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Send to India",
+      "hint": "Sent to India through one app."
+    },
+    "act1": {
+      "label": "Open the way back",
+      "hint": "The reverse corridor is open: one app, two markets."
+    }
+  },
+  "scene-wallet-desktop": {
+    "files": [
+      "scene-wallet-desktop-idle1.png",
+      "scene-wallet-desktop-idle2.png",
+      "scene-wallet-desktop-hover.png",
+      "scene-wallet-desktop-act0.png",
+      "scene-wallet-desktop-act1.png",
+      "scene-wallet-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: one product travels down a lane through four gates (market, build, release, after) and takes shape on the way; after release users orbit it, and every iteration fills one more tile on its screen.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Launch",
+          "w": 77,
+          "h": 40
+        },
+        {
+          "t": "Iterate",
+          "w": 71,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Launch",
+      "hint": "Build: the signals become a product."
+    },
+    "act1": {
+      "label": "Iterate",
+      "hint": "Release: the product goes out."
+    }
+  },
+  "scene-wallet-mobile": {
+    "files": [
+      "scene-wallet-mobile-idle1.png",
+      "scene-wallet-mobile-idle2.png",
+      "scene-wallet-mobile-hover.png",
+      "scene-wallet-mobile-act0.png",
+      "scene-wallet-mobile-act1.png",
+      "scene-wallet-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: one product travels down a lane through four gates (market, build, release, after) and takes shape on the way; after release users orbit it, and every iteration fills one more tile on its screen.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Launch",
+          "w": 73,
+          "h": 44
+        },
+        {
+          "t": "Iterate",
+          "w": 67,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Launch",
+      "hint": "Build: the signals become a product."
+    },
+    "act1": {
+      "label": "Iterate",
+      "hint": "Release: the product goes out."
+    }
+  },
+  "scene-migrate-desktop": {
+    "files": [
+      "scene-migrate-desktop-idle1.png",
+      "scene-migrate-desktop-idle2.png",
+      "scene-migrate-desktop-hover.png",
+      "scene-migrate-desktop-act0.png",
+      "scene-migrate-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: many small loose cubes, the pieces of an old app, some crossed out as broken, drift and tumble; pressing Assemble puts them, bottom layer first, into one precise large cube and fixes the broken ones on the way; pressing again scatters them.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Assemble",
+          "w": 93,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Assemble",
+      "hint": "Layer by layer. Broken pieces are fixed on the way in."
+    }
+  },
+  "scene-migrate-mobile": {
+    "files": [
+      "scene-migrate-mobile-idle1.png",
+      "scene-migrate-mobile-idle2.png",
+      "scene-migrate-mobile-hover.png",
+      "scene-migrate-mobile-act0.png",
+      "scene-migrate-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: many small loose cubes, the pieces of an old app, some crossed out as broken, drift and tumble; pressing Assemble puts them, bottom layer first, into one precise large cube and fixes the broken ones on the way; pressing again scatters them.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Assemble",
+          "w": 89,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Assemble",
+      "hint": "Layer by layer. Broken pieces are fixed on the way in."
+    }
+  },
+  "scene-feeds-desktop": {
+    "files": [
+      "scene-feeds-desktop-idle1.png",
+      "scene-feeds-desktop-idle2.png",
+      "scene-feeds-desktop-hover.png",
+      "scene-feeds-desktop-act0.png",
+      "scene-feeds-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: news, app charts and blockchain data fly in; the research agent pulls them in, absorbs them and grows, while everything still flying shrinks.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Ask",
+          "w": 54,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Ask",
+      "hint": "An answer from the company’s own context, with sources."
+    }
+  },
+  "scene-feeds-mobile": {
+    "files": [
+      "scene-feeds-mobile-idle1.png",
+      "scene-feeds-mobile-idle2.png",
+      "scene-feeds-mobile-hover.png",
+      "scene-feeds-mobile-act0.png",
+      "scene-feeds-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: news, app charts and blockchain data fly in; the research agent pulls them in, absorbs them and grows, while everything still flying shrinks.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Ask",
+          "w": 50,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Ask",
+      "hint": "An answer from the company’s own context, with sources."
+    }
+  },
+  "scene-funnel-desktop": {
+    "files": [
+      "scene-funnel-desktop-idle1.png",
+      "scene-funnel-desktop-idle2.png",
+      "scene-funnel-desktop-hover.png",
+      "scene-funnel-desktop-act0.png",
+      "scene-funnel-desktop-act1.png",
+      "scene-funnel-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: simulated sessions hop through the four steps of a prototype inside the test runner; some hesitate and drop out, the columns show how many got through each step, and swapping the variant changes where they linger.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Run sessions",
+          "w": 113,
+          "h": 40
+        },
+        {
+          "t": "Swap variant",
+          "w": 112,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Run sessions",
+      "hint": "Sessions running…"
+    },
+    "act1": {
+      "label": "Swap variant",
+      "hint": "Variant swapped, same crowd running again. Compare the columns."
+    }
+  },
+  "scene-funnel-mobile": {
+    "files": [
+      "scene-funnel-mobile-idle1.png",
+      "scene-funnel-mobile-idle2.png",
+      "scene-funnel-mobile-hover.png",
+      "scene-funnel-mobile-act0.png",
+      "scene-funnel-mobile-act1.png",
+      "scene-funnel-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: simulated sessions hop through the four steps of a prototype inside the test runner; some hesitate and drop out, the columns show how many got through each step, and swapping the variant changes where they linger.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Run sessions",
+          "w": 109,
+          "h": 44
+        },
+        {
+          "t": "Swap variant",
+          "w": 108,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Run sessions",
+      "hint": "Sessions running…"
+    },
+    "act1": {
+      "label": "Swap variant",
+      "hint": "Variant swapped, same crowd running again. Compare the columns."
+    }
+  },
+  "scene-onboard-desktop": {
+    "files": [
+      "scene-onboard-desktop-idle1.png",
+      "scene-onboard-desktop-idle2.png",
+      "scene-onboard-desktop-hover.png",
+      "scene-onboard-desktop-act0.png",
+      "scene-onboard-desktop-act1.png",
+      "scene-onboard-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: a cloud of market signals is distilled by research into an orderly strategy lattice, which becomes an app blueprint; the blueprint is handed over to other people, who draw the final design.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Run the research",
+          "w": 137,
+          "h": 40
+        },
+        {
+          "t": "Hand over",
+          "w": 94,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Run the research",
+      "hint": "Market signals and offers: noise."
+    },
+    "act1": {
+      "label": "Hand over",
+      "hint": "The strategy becomes the app blueprint. That is my part."
+    }
+  },
+  "scene-onboard-mobile": {
+    "files": [
+      "scene-onboard-mobile-idle1.png",
+      "scene-onboard-mobile-idle2.png",
+      "scene-onboard-mobile-hover.png",
+      "scene-onboard-mobile-act0.png",
+      "scene-onboard-mobile-act1.png",
+      "scene-onboard-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: a cloud of market signals is distilled by research into an orderly strategy lattice, which becomes an app blueprint; the blueprint is handed over to other people, who draw the final design.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Run the research",
+          "w": 133,
+          "h": 44
+        },
+        {
+          "t": "Hand over",
+          "w": 90,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Run the research",
+      "hint": "Research turns the noise into a strategy."
+    },
+    "act1": {
+      "label": "Hand over",
+      "hint": "Handed over. The final design is drawn by other people."
+    }
+  },
+  "scene-release-desktop": {
+    "files": [
+      "scene-release-desktop-idle1.png",
+      "scene-release-desktop-idle2.png",
+      "scene-release-desktop-hover.png",
+      "scene-release-desktop-act0.png",
+      "scene-release-desktop-act1.png",
+      "scene-release-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: three tracks go one by one through the assistant and come out as press pitches, lined up for the press.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Assistant",
+          "w": 89,
+          "h": 40
+        },
+        {
+          "t": "New release",
+          "w": 107,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Assistant",
+      "hint": "Track 1 of 3: the assistant writes the pitch…"
+    },
+    "act1": {
+      "label": "New release",
+      "hint": "A new release: three tracks wait for the assistant."
+    }
+  },
+  "scene-release-mobile": {
+    "files": [
+      "scene-release-mobile-idle1.png",
+      "scene-release-mobile-idle2.png",
+      "scene-release-mobile-hover.png",
+      "scene-release-mobile-act0.png",
+      "scene-release-mobile-act1.png",
+      "scene-release-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: three tracks go one by one through the assistant and come out as press pitches, lined up for the press.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Assistant",
+          "w": 85,
+          "h": 44
+        },
+        {
+          "t": "New release",
+          "w": 103,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Assistant",
+      "hint": "Track 1 of 3: the assistant writes the pitch…"
+    },
+    "act1": {
+      "label": "New release",
+      "hint": "A new release: three tracks wait for the assistant."
+    }
+  },
+  "scene-tower-desktop": {
+    "files": [
+      "scene-tower-desktop-idle1.png",
+      "scene-tower-desktop-idle2.png",
+      "scene-tower-desktop-hover.png",
+      "scene-tower-desktop-act0.png",
+      "scene-tower-desktop-act1.png",
+      "scene-tower-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic: a payment passes the gates of the back office, onboarding and payments, lands in the ledger and leaves a trace on the floor; an auditor ring follows the trace back to the client.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Send a payment",
+          "w": 132,
+          "h": 40
+        },
+        {
+          "t": "Run an audit",
+          "w": 108,
+          "h": 40
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Send a payment",
+      "hint": "Onboarding: the client is checked."
+    },
+    "act1": {
+      "label": "Run an audit",
+      "hint": "Payments: the transfer is approved."
+    }
+  },
+  "scene-tower-mobile": {
+    "files": [
+      "scene-tower-mobile-idle1.png",
+      "scene-tower-mobile-idle2.png",
+      "scene-tower-mobile-hover.png",
+      "scene-tower-mobile-act0.png",
+      "scene-tower-mobile-act1.png",
+      "scene-tower-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic: a payment passes the gates of the back office, onboarding and payments, lands in the ledger and leaves a trace on the floor; an auditor ring follows the trace back to the client.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": null,
+      "hint": null,
+      "btns": [
+        {
+          "t": "Send a payment",
+          "w": 128,
+          "h": 44
+        },
+        {
+          "t": "Run an audit",
+          "w": 104,
+          "h": 44
+        }
+      ],
+      "live": null
+    },
+    "act0": {
+      "label": "Send a payment",
+      "hint": "Payments: the transfer is approved."
+    },
+    "act1": {
+      "label": "Run an audit",
+      "hint": "In the ledger. The trace stays."
+    }
+  }
+}

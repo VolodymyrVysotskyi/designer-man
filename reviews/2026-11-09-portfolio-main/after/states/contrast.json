@@ -1,0 +1,62 @@
+{
+  "snow-home-desktop": {
+    "total": 20,
+    "fail": [],
+    "min": 4.54
+  },
+  "snow-home-mobile": {
+    "total": 22,
+    "fail": [],
+    "min": 4.54
+  },
+  "snow-homeuk-desktop": {
+    "total": 16,
+    "fail": [],
+    "min": 7.74
+  },
+  "snow-homeuk-mobile": {
+    "total": 22,
+    "fail": [],
+    "min": 4.54
+  },
+  "snow-case-desktop": {
+    "total": 44,
+    "fail": [],
+    "min": 10.87
+  },
+  "snow-case-mobile": {
+    "total": 44,
+    "fail": [],
+    "min": 10.87
+  },
+  "harbour-home-desktop": {
+    "total": 20,
+    "fail": [],
+    "min": 6.85
+  },
+  "harbour-home-mobile": {
+    "total": 22,
+    "fail": [],
+    "min": 6.85
+  },
+  "harbour-homeuk-desktop": {
+    "total": 16,
+    "fail": [],
+    "min": 7.86
+  },
+  "harbour-homeuk-mobile": {
+    "total": 22,
+    "fail": [],
+    "min": 6.85
+  },
+  "harbour-case-desktop": {
+    "total": 44,
+    "fail": [],
+    "min": 14
+  },
+  "harbour-case-mobile": {
+    "total": 44,
+    "fail": [],
+    "min": 14
+  }
+}

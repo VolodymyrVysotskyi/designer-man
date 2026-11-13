@@ -18,5 +18,9 @@
 | ETSI (etsi.org) | стандарт | B | EN 301 549 |
 | W3C WAI — WCAG 2.2 | стандарт | B | критерії успіху, Understanding-документи |
 | AccessibleEU (accessible-eu-centre.ec.europa.eu) | центр ЄС | B | новини про стандарти й впровадження EAA |
+| Codrops (tympanus.net/codrops) | кейси, туторіали, добірка сайтів | натхнення (без рівня) | кейси й інтервʼю про веб-досвід (дизайнерська частина); туторіали з реалізацією віддаємо frontender-man. Сторінку відкрито лише у браузері (автозавантаження дає 403) |
+| Shopify Design (shopify.design) | блог дизайн-команди, відео, кейси | натхнення (без рівня) | процес і практика продуктового дизайну в масштабі, AI у дизайні. Публікації нерегулярні; RSS немає |
+| Mindsparkle Mag (mindsparklemag.com) | журнал-вітрина | натхнення (без рівня) | брендинг, типографіка, моушн, веб. Дат публікацій на головній немає; частина матеріалів платна |
+| Emil Kowalski — [emilkowalski/skills](https://github.com/emilkowalski/skills), [aiforui.dev/skills](https://aiforui.dev/skills) | скіли для агентів (MIT), чітшити | C (думка експерта: Linear, Vercel, автор Sonner і Vaul) | ремесло статики (ui-cheatsheet, break-ui) і будова скілів (одна дія, Before/After/Why, Approve/Block, learn-taste); рух і реалізацію віддаємо frontender-man. Стежити за комітами в репо й за датою «Last updated» на сайті |
 
 Додавати нові джерела з поясненням, чому їм довіряємо.

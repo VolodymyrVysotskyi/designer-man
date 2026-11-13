@@ -1,0 +1,38 @@
+{
+  "home-z200": {
+    "scrollW": 720,
+    "clientW": 720,
+    "hscroll": false,
+    "over": []
+  },
+  "home-w320": {
+    "scrollW": 320,
+    "clientW": 320,
+    "hscroll": false,
+    "over": []
+  },
+  "homeuk-z200": {
+    "scrollW": 720,
+    "clientW": 720,
+    "hscroll": false,
+    "over": []
+  },
+  "homeuk-w320": {
+    "scrollW": 320,
+    "clientW": 320,
+    "hscroll": false,
+    "over": []
+  },
+  "case-z200": {
+    "scrollW": 720,
+    "clientW": 720,
+    "hscroll": false,
+    "over": []
+  },
+  "case-w320": {
+    "scrollW": 320,
+    "clientW": 320,
+    "hscroll": false,
+    "over": []
+  }
+}

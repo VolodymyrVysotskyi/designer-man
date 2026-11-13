@@ -1,0 +1,106 @@
+{
+  "scene-onboard-desktop": {
+    "files": [
+      "scene-onboard-desktop-idle1.png",
+      "scene-onboard-desktop-idle2.png",
+      "scene-onboard-desktop-hover.png",
+      "scene-onboard-desktop-act0.png",
+      "scene-onboard-desktop-act1.png",
+      "scene-onboard-desktop-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        1358,
+        560
+      ],
+      "aria": "Schematic in 3D wireframe: a cloud of market signals is distilled by research into an orderly strategy lattice, which becomes an app blueprint; the blueprint is handed over to other people, who draw the final design.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "color(srgb 0.870588 0.866667 0.886275 / 0.88)"
+      },
+      "btns": [
+        {
+          "t": "Run the research",
+          "w": 137,
+          "h": 40
+        },
+        {
+          "t": "Hand over",
+          "w": 94,
+          "h": 40
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Run the research",
+      "hint": "Research turns the noise into a strategy."
+    },
+    "act1": {
+      "label": "Hand over",
+      "hint": "Handed over. The final design is drawn by other people."
+    }
+  },
+  "scene-onboard-mobile": {
+    "files": [
+      "scene-onboard-mobile-idle1.png",
+      "scene-onboard-mobile-idle2.png",
+      "scene-onboard-mobile-hover.png",
+      "scene-onboard-mobile-act0.png",
+      "scene-onboard-mobile-act1.png",
+      "scene-onboard-mobile-drag.png"
+    ],
+    "info": {
+      "canvas": [
+        356,
+        557
+      ],
+      "aria": "Schematic in 3D wireframe: a cloud of market signals is distilled by research into an orderly strategy lattice, which becomes an app blueprint; the blueprint is handed over to other people, who draw the final design.",
+      "canvasAria": "true",
+      "canvasTab": null,
+      "fine": {
+        "fs": "11px",
+        "op": "0.6",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "hint": {
+        "fs": "13px",
+        "op": "1",
+        "color": "rgb(28, 28, 32)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "btns": [
+        {
+          "t": "Run the research",
+          "w": 133,
+          "h": 44
+        },
+        {
+          "t": "Hand over",
+          "w": 90,
+          "h": 44
+        }
+      ],
+      "live": "polite"
+    },
+    "act0": {
+      "label": "Run the research",
+      "hint": "Research turns the noise into a strategy."
+    },
+    "act1": {
+      "label": "Hand over",
+      "hint": "Handed over. The final design is drawn by other people."
+    }
+  }
+}

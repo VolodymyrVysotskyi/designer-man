@@ -1,0 +1,26 @@
+{
+  "harbour-home-desktop": {
+    "palette": "harbour",
+    "height": 900
+  },
+  "harbour-home-mobile": {
+    "palette": "harbour",
+    "height": 844
+  },
+  "harbour-homeuk-desktop": {
+    "palette": "harbour",
+    "height": 900
+  },
+  "harbour-homeuk-mobile": {
+    "palette": "harbour",
+    "height": 844
+  },
+  "harbour-case-desktop": {
+    "palette": "harbour",
+    "height": 2541
+  },
+  "harbour-case-mobile": {
+    "palette": "harbour",
+    "height": 3684
+  }
+}

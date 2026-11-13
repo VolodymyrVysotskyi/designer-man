@@ -34,22 +34,23 @@ _Сітки, відступи, адаптивність і безпечні зо
 **Примітка звірки 2026-11-08.** [Laws of UX — Proximity](https://lawsofux.com/law-of-proximity/) підтверджує сам закон: близькі об'єкти сприймаються згрупованими. Конкретний орієнтир «зовнішній відступ вдвічі більший» у джерелі відсутній, це евристика. Рівень A завищений для цього джерела (збірка, B за sources.md): запропонувати знизити до B на курації.
 
 
-### Колонкова сітка під клас вікна
-- **id:** layout-003 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-08 · **звірено:** так
-- **джерела:** [Material Design 3 — Window size classes](https://m3.material.io/foundations/layout/applying-layout/window-size-classes), [Apple HIG — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
+### Колонкова сітка під клас вікна (брейкпоінт)
+- **id:** layout-003 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-13 · **звірено:** так
+- **джерела:** [Material 3 — Breakpoints](https://m3.material.io/foundations/layout/breakpoints/overview), [Android Developers — Window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/window-size-classes), [Material Components — Layout Grid](https://app.unpkg.com/@material/layout-grid@14.0.0/files/README.md), [Apple HIG — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
 
-**Правило.** Макет перебудовується за класом ширини вікна, а не за конкретним пристроєм. Орієнтир Material 3: compact < 600 dp (1 панель, 4 колонки), medium 600–839 (8 колонок, можлива друга панель), expanded ≥ 840 (12 колонок, дві панелі).
+**Правило.** Макет перебудовується за брейкпоінтом (раніше — клас ширини вікна), а не за конкретним пристроєм. Material 3: compact < 600 dp (одна панель, поля 16 dp), medium 600–839, expanded 840–1199, large 1200–1599, extra-large ≥ 1600 (поля й проміжок між панелями 24 dp). Кількість колонок — орієнтир Material Components: 4 (телефон) / 8 (планшет) / 12 (десктоп). Деталі — grid-003…005.
 
-**Чому.** Пристроїв тисячі, а класів ширини кілька. Розкладка за класами покриває телефони, планшети, складані екрани й вікна на десктопі.
+**Чому.** Пристроїв тисячі, а брейкпоінтів кілька. Розкладка за ними покриває телефони, планшети, складані екрани й вікна на десктопі.
 
 **Коли не застосовувати.** Повноекранні медіа й ігри, де сітка — сам контент.
 
-**Платформи.** iOS — size classes compact/regular. Android — window size classes (Jetpack WindowManager). Web — брейкпоінти під ті самі класи.
+**Платформи.** iOS — size classes compact/regular. Android і web — брейкпоінти Material 3.
 
 **Як перевірити.** Відкрити на 375, 768 і 1280 px. Чи змінюється структура (кількість колонок, панелей), а не лише масштаб?
 
-**Примітка звірки 2026-11-08.** [Android Developers — Window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) підтверджує пороги compact < 600 dp, medium 600–839, expanded 840–1199 (є ще large 1200 і extra-large 1600). Кількість колонок 4/8/12 і сторінки Material та HIG (JavaScript) не перевірено. Розширити правило класами large/extra-large.
+**Примітка звірки 2026-11-08.** [Android Developers — Window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) підтверджує пороги compact < 600 dp, medium 600–839, expanded 840–1199 (є ще large 1200 і extra-large 1600).
 
+**Примітка звірки 2026-11-13.** Сторінки Material 3 прочитано у браузері. Material 3 перейменував класи вікна на брейкпоінти (5 штук) і описує адаптивність панелями та лінійками, а не кількістю колонок: у тексті M3 чисел 4/8/12 немає. 4/8/12 підтверджено тільки в README Material Components (епоха M2, за пристроями). Поля 16 / 24 dp і проміжок 24 dp підтверджено на сторінках compact, medium, expanded, large. Старий URL window-size-classes на m3.material.io веде на 404 — замінено. Значення Apple HIG не прочитано (сторінка на JavaScript).
 
 ### Брейкпоінти ставлять там, де ламається контент
 - **id:** layout-004 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-12 · **звірено:** так
@@ -74,6 +75,8 @@ _Сітки, відступи, адаптивність і безпечні зо
 **Коли не застосовувати.** Таблиці, коди, дашборди — там ширина визначається даними.
 
 **Як перевірити.** Порахувати символи в типовому рядку абзацу на 1440 px (chk-grid-04).
+
+**Примітка 2026-11-13.** [Material 3 — Breakpoints](https://m3.material.io/foundations/layout/breakpoints/overview) радить на всіх брейкпоінтах тримати текст у межах 40–60 символів у рядку — вужче, ніж 50–75 у Baymard. [GOV.UK](https://design-system.service.gov.uk/styles/layout/) тримає основний текст у двох третинах ширини, приблизно до 75 символів. Як ширину тексту поєднати з ширшими медіа — grid-011.
 
 ### Контент не залазить під системні елементи
 - **id:** layout-006 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-12 · **звірено:** так

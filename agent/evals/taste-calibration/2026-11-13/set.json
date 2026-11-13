@@ -1,0 +1,338 @@
+{
+  "date": "2026-11-13",
+  "built": "2026-11-13T01:23:25.657Z",
+  "pairs": [
+    {
+      "id": "p01",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.display-tracking",
+      "context": "фінанси / банк",
+      "twin": "g1",
+      "question": "Який заголовок тобі ближчий?",
+      "diff": "трекінг великого заголовка",
+      "labels": {
+        "a": "0",
+        "b": "−0.035em"
+      },
+      "img": {
+        "a": "img/p01-a.jpg",
+        "b": "img/p01-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p02",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.display-tracking",
+      "context": "продукт / дашборд",
+      "twin": "g1",
+      "question": "Який заголовок тобі ближчий?",
+      "diff": "трекінг великого заголовка",
+      "labels": {
+        "a": "0",
+        "b": "−0.035em"
+      },
+      "img": {
+        "a": "img/p02-a.jpg",
+        "b": "img/p02-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p03",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.list-density",
+      "context": "e-commerce",
+      "twin": "g2",
+      "question": "Який список товарів тобі ближчий?",
+      "diff": "щільність списку (вертикальні відступи)",
+      "labels": {
+        "a": "щільно (8 px)",
+        "b": "вільно (18 px)"
+      },
+      "img": {
+        "a": "img/p03-a.jpg",
+        "b": "img/p03-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p04",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.list-density",
+      "context": "мобільний застосунок",
+      "twin": "g2",
+      "question": "Який список тобі ближчий?",
+      "diff": "щільність списку (вертикальні відступи)",
+      "labels": {
+        "a": "щільно (10 px)",
+        "b": "вільно (18 px)"
+      },
+      "img": {
+        "a": "img/p04-a.jpg",
+        "b": "img/p04-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p05",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.label-style",
+      "context": "продукт / дашборд",
+      "twin": "",
+      "question": "Які підписи до метрик тобі ближчі?",
+      "diff": "стиль дрібних підписів",
+      "labels": {
+        "a": "дрібний капс з трекінгом",
+        "b": "звичайний регістр"
+      },
+      "img": {
+        "a": "img/p05-a.jpg",
+        "b": "img/p05-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p06",
+      "part": "synthetic",
+      "topic": "Композиція",
+      "dimension": "comp.focal-scale",
+      "context": "фінанси / банк",
+      "twin": "",
+      "question": "Який екран рахунку тобі ближчий?",
+      "diff": "наскільки домінує головне число",
+      "labels": {
+        "a": "домінує (56 px)",
+        "b": "стримано (36 px)"
+      },
+      "img": {
+        "a": "img/p06-a.jpg",
+        "b": "img/p06-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p07",
+      "part": "synthetic",
+      "topic": "Ілюстрації й схеми",
+      "dimension": "illo.labels",
+      "context": "продукт / дашборд",
+      "twin": "",
+      "question": "Яка схема тобі ближча?",
+      "diff": "де стоять підписи: на схемі чи в легенді",
+      "labels": {
+        "a": "підписи на схемі",
+        "b": "номери й легенда"
+      },
+      "img": {
+        "a": "img/p07-a.jpg",
+        "b": "img/p07-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p08",
+      "part": "synthetic",
+      "topic": "Ілюстрації й схеми",
+      "dimension": "illo.depth",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Яка ілюстрація тобі ближча?",
+      "diff": "проєкція: пласко чи аксонометрія",
+      "labels": {
+        "a": "пласко",
+        "b": "аксонометрія"
+      },
+      "img": {
+        "a": "img/p08-a.jpg",
+        "b": "img/p08-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p09",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.label-style",
+      "context": "портфоліо",
+      "twin": "g3",
+      "question": "Які підписи рядків кейса тобі ближчі?",
+      "diff": "стиль дрібних підписів («Роль», «Контекст»)",
+      "labels": {
+        "a": "дрібний капс з трекінгом (як зараз)",
+        "b": "звичайний регістр"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p09-a.jpg",
+        "b": "img/p09-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p10",
+      "part": "portfolio",
+      "topic": "Простір і сітка",
+      "dimension": "space.list-density",
+      "context": "портфоліо",
+      "twin": "g2",
+      "question": "Які рядки кейса тобі ближчі?",
+      "diff": "щільність рядків «Роль / Контекст / Знахідка»",
+      "labels": {
+        "a": "20 px (як зараз)",
+        "b": "12 px"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p10-a.jpg",
+        "b": "img/p10-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p11",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.weight-contrast",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Як має виділятися рядок «Роль»?",
+      "diff": "вага тексту в рядку «Роль»",
+      "labels": {
+        "a": "600 і товща лінія (як зараз)",
+        "b": "як інші рядки"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/research/testing-platform/"
+      },
+      "img": {
+        "a": "img/p11-a.jpg",
+        "b": "img/p11-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p12",
+      "part": "portfolio",
+      "topic": "Композиція",
+      "dimension": "comp.lead-measure",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Яка ширина ліду під заголовком тобі ближча?",
+      "diff": "ширина ліду: 8 колонок чи на всю ширину",
+      "labels": {
+        "a": "8 з 12 колонок (як зараз)",
+        "b": "на всю ширину"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/code/design-lab/"
+      },
+      "img": {
+        "a": "img/p12-a.jpg",
+        "b": "img/p12-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p13",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.hero",
+      "context": "",
+      "twin": "",
+      "question": "Який перший екран тобі ближчий?",
+      "diff": "два підходи до першого екрана продукту",
+      "labels": {
+        "a": "Linear",
+        "b": "Vercel"
+      },
+      "source": {
+        "a": "https://linear.app",
+        "b": "https://vercel.com"
+      },
+      "img": {
+        "a": "img/p13-a.jpg",
+        "b": "img/p13-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p14",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.personal-site",
+      "context": "",
+      "twin": "",
+      "question": "Який особистий сайт тобі ближчий?",
+      "diff": "два підходи до особистого сайту дизайн-інженера",
+      "labels": {
+        "a": "Rauno Freiberg",
+        "b": "Emil Kowalski"
+      },
+      "source": {
+        "a": "https://rauno.me",
+        "b": "https://emilkowal.ski"
+      },
+      "img": {
+        "a": "img/p14-a.jpg",
+        "b": "img/p14-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p15",
+      "part": "reference",
+      "topic": "Простір і сітка",
+      "dimension": "space.pricing",
+      "context": "",
+      "twin": "",
+      "question": "Яка сторінка цін тобі ближча?",
+      "diff": "два підходи до сітки тарифів",
+      "labels": {
+        "a": "Linear · ціни",
+        "b": "Notion · ціни"
+      },
+      "source": {
+        "a": "https://linear.app/pricing",
+        "b": "https://www.notion.com/pricing"
+      },
+      "img": {
+        "a": "img/p15-a.jpg",
+        "b": "img/p15-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p16",
+      "part": "reference",
+      "topic": "Типографіка",
+      "dimension": "type.docs",
+      "context": "",
+      "twin": "",
+      "question": "Яка документація тобі ближча на перший погляд?",
+      "diff": "два підходи до типографіки документації",
+      "labels": {
+        "a": "Stripe Docs",
+        "b": "Vercel Docs"
+      },
+      "source": {
+        "a": "https://docs.stripe.com",
+        "b": "https://vercel.com/docs"
+      },
+      "img": {
+        "a": "img/p16-a.jpg",
+        "b": "img/p16-b.jpg"
+      },
+      "left": "a"
+    }
+  ]
+}

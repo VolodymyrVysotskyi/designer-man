@@ -9,8 +9,6 @@
 
 ## Скіли
 
-| Скіл | Що робить | Статус |
-|---|---|---|
-| [design-review](skills/design-review/SKILL.md) | Ревʼю флоу (URL або локальний HTML): скриншоти desktop і mobile, виміри DOM, 44 перевірки з `knowledge/checks/review-core.md`, бали за формулою, HTML-звіт «що так / що не так» у вʼювері; код і «до/після» — за запитом | v0.1 |
+Усі скіли й рутини з описом, що робить кожен, — у [skills/README.md](skills/README.md) (у вʼювері розділ «Скіли»).
 
 `.claude/skills` — посилання на `agent/skills`, тому в цьому репозиторії скіли доступні Claude Code напряму.

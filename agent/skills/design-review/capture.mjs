@@ -11,7 +11,7 @@
 //   node capture.mjs boxes reviews/<id>/review.json
 //       Дописує box {x,y,w,h} (CSS px від верху сторінки) у кожен where з selector — для кропів і маркерів звіту
 import { spawn } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -215,10 +215,16 @@ async function boxes(opts) {
   } finally { await b.close(); }
 }
 
-const { cmd, opts } = parseArgs(process.argv.slice(2));
-const run = { shots, fix, boxes }[cmd];
-if (!run || !opts.targets.length) {
-  console.error("Використання:\n  node capture.mjs shots --out <dir> <url|file> […]\n  node capture.mjs fix --out <dir> --name F1 --css fix.css [--selector .btn] [--mobile] <url|file>\n  node capture.mjs boxes reviews/<id>/review.json");
-  process.exit(1);
+// Спільне з іншими скілами (calibrate-taste): браузер і відкриття сторінки
+export { launch, openPage, VIEWPORTS, toUrl, sleep };
+
+// CLI — лише коли файл запущено напряму, а не імпортовано
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(resolve(process.argv[1]))) {
+  const { cmd, opts } = parseArgs(process.argv.slice(2));
+  const run = { shots, fix, boxes }[cmd];
+  if (!run || !opts.targets.length) {
+    console.error("Використання:\n  node capture.mjs shots --out <dir> <url|file> […]\n  node capture.mjs fix --out <dir> --name F1 --css fix.css [--selector .btn] [--mobile] <url|file>\n  node capture.mjs boxes reviews/<id>/review.json");
+    process.exit(1);
+  }
+  run(opts).catch(e => { console.error("✗", e.message); process.exit(1); });
 }
-run(opts).catch(e => { console.error("✗", e.message); process.exit(1); });

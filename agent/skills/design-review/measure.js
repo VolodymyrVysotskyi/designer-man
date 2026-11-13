@@ -6,7 +6,22 @@
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0;
   };
-  const rgb = c => (c.match(/[\d.]+/g) || []).map(Number);
+  // computed style може віддати color(srgb 0.87 …), oklch(), lab(), color-mix() — числа там не 0–255.
+  // Тому нормалізуємо будь-який колір до sRGB через canvas 1×1; якщо canvas не доступний — старий розбір rgb().
+  const cx = (() => { try { const c = document.createElement("canvas"); c.width = c.height = 1; return c.getContext("2d", { willReadFrequently: true }); } catch { return null; } })();
+  const colorCache = new Map();
+  const rgb = c => {
+    if (colorCache.has(c)) return colorCache.get(c);
+    let out = null;
+    if (cx) {
+      try {
+        cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+        const d = cx.getImageData(0, 0, 1, 1).data; out = [d[0], d[1], d[2], +(d[3] / 255).toFixed(3)];
+      } catch {}
+    }
+    if (!out) out = (c.match(/[\d.]+/g) || []).map(Number);
+    colorCache.set(c, out); return out;
+  };
   const lum = ([r, g, b]) => {
     const f = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);

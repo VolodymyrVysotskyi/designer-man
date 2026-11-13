@@ -2,3 +2,6 @@
 *.log
 .env
 dist/
+# Калібрування смаку: картинки й зібрана сторінка відтворюються з spec.json
+agent/evals/taste-calibration/*/img/
+agent/evals/taste-calibration/*/index.html

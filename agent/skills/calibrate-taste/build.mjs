@@ -18,7 +18,7 @@ const BASE_CSS = `*{box-sizing:border-box}html,body{margin:0}body{font-family:"I
 
 const args = process.argv.slice(2), oi = args.indexOf("--only");
 const only = oi >= 0 ? new Set(String(args[oi + 1] || "").split(",").filter(Boolean)) : null;
-const specArg = args.find((a, i) => !a.startsWith("--") && i !== oi + 1);
+const specArg = args.find((a, i) => !a.startsWith("--") && (oi < 0 || i !== oi + 1));
 if (!specArg) { console.error("Використання: node build.mjs <…/spec.json> [--only p01,p02]"); process.exit(1); }
 const specPath = resolve(specArg);
 const spec = JSON.parse(readFileSync(specPath, "utf8"));

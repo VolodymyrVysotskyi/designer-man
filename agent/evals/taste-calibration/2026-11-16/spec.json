@@ -1,0 +1,345 @@
+{
+ "date": "2026-11-16",
+ "pairs": [
+  {
+   "id": "p01",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.measure",
+   "context": "фінанси / банк",
+   "twin": "g1",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "довжина рядка абзацу",
+   "viewport": {
+    "width": 900,
+    "height": 330
+   },
+   "css": ".f{padding:36px 48px;font-family:Georgia,serif}.f h2{font-size:26px;margin:0 0 14px}.f p{font-size:18px;line-height:1.55;margin:0;color:#26262B}",
+   "html": "<div class='f'><h2>Умови бізнес-рахунку</h2><p>Відкрийте рахунок онлайн без візиту у відділення. Ліміти на перекази, комісії та строки зарахування наведено в тарифах; для підприємців діє окремий пакет із безкоштовними платежами в межах країни. Договір підписується електронним підписом, а картка приходить кур'єром протягом двох робочих днів після перевірки документів.</p></div>",
+   "a": {
+    "css": ".f p{max-width:34em}",
+    "label": "~34 em (≈60 знаків)"
+   },
+   "b": {
+    "css": ".f p{max-width:52em}",
+    "label": "~52 em (≈90 знаків)"
+   }
+  },
+  {
+   "id": "p02",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.measure",
+   "context": "e-commerce",
+   "twin": "g1",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "довжина рядка абзацу",
+   "viewport": {
+    "width": 900,
+    "height": 330
+   },
+   "css": ".f{padding:36px 48px;font-family:'Inter Tight',sans-serif}.f h2{font-size:26px;margin:0 0 14px;font-weight:600}.f p{font-size:17px;line-height:1.55;margin:0;color:#26262B}",
+   "html": "<div class='f'><h2>Кавомолка ручна</h2><p>Кавомолка з кованими жорнами із загартованої сталі подрібнює зерно рівномірно, тому смак у чашці виходить чистим. Корпус із бука, регульований помол від еспресо до френч-преса, місткість контейнера тридцять грамів. Підходить для щоденного використання вдома, у дорозі та на природі, не потребує живлення.</p></div>",
+   "a": {
+    "css": ".f p{max-width:34em}",
+    "label": "~34 em (≈60 знаків)"
+   },
+   "b": {
+    "css": ".f p{max-width:52em}",
+    "label": "~52 em (≈90 знаків)"
+   }
+  },
+  {
+   "id": "p03",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.line-height-body",
+   "context": "фінанси / банк (спокійна антиква)",
+   "twin": "g2",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "міжрядковий інтервал основного тексту",
+   "viewport": {
+    "width": 640,
+    "height": 330
+   },
+   "css": ".f{padding:36px 44px;font-family:Georgia,serif}.f h2{font-size:24px;margin:0 0 12px}.f p{font-size:17px;margin:0;color:#26262B;max-width:34em}",
+   "html": "<div class='f'><h2>Про тарифи</h2><p>Відкрийте рахунок онлайн без візиту у відділення. Ліміти на перекази, комісії та строки зарахування наведено в тарифах; для підприємців діє окремий пакет із безкоштовними платежами в межах країни. Договір підписується електронним підписом, а картка приходить кур'єром протягом двох робочих днів після</p></div>",
+   "a": {
+    "css": ".f p{line-height:1.4}",
+    "label": "1.4"
+   },
+   "b": {
+    "css": ".f p{line-height:1.7}",
+    "label": "1.7"
+   }
+  },
+  {
+   "id": "p04",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.line-height-body",
+   "context": "портфоліо (щільний гротеск)",
+   "twin": "g2",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "міжрядковий інтервал основного тексту",
+   "viewport": {
+    "width": 640,
+    "height": 330
+   },
+   "css": ".f{padding:36px 44px;font-family:'Inter Tight',sans-serif}.f h2{font-size:24px;margin:0 0 12px;font-weight:600;letter-spacing:-.02em}.f p{font-size:17px;margin:0;color:#26262B;max-width:34em}",
+   "html": "<div class='f'><h2>Роль</h2><p>Спроєктував систему бізнес-банкінгу та бек-офіс від нуля до першого релізу: онбординг, рахунки й баланси, платежі, ролі та доступи, журнал аудиту. Працював разом з аудиторами й регуляторами.</p></div>",
+   "a": {
+    "css": ".f p{line-height:1.4}",
+    "label": "1.4"
+   },
+   "b": {
+    "css": ".f p{line-height:1.7}",
+    "label": "1.7"
+   }
+  },
+  {
+   "id": "p05",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.display-case",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "регістр великого заголовка",
+   "viewport": {
+    "width": 720,
+    "height": 260
+   },
+   "css": ".f{padding:48px;font-family:'Inter Tight',sans-serif}.f h1{font-size:56px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}.f p{color:#5B5B63;font-size:18px;margin:16px 0 0}",
+   "html": "<div class='f'><h1>Дизайн для регульованих фінансів</h1><p>Продукти, системи, дослідження</p></div>",
+   "a": {
+    "css": ".f h1{text-transform:uppercase;font-size:44px;letter-spacing:-.01em}",
+    "label": "капс"
+   },
+   "b": {
+    "css": ".f h1{text-transform:none}",
+    "label": "звичайний регістр"
+   }
+  },
+  {
+   "id": "p06",
+   "part": "synthetic",
+   "topic": "Простір і сітка",
+   "dimension": "grid.gutter",
+   "context": "e-commerce",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "проміжок між картками",
+   "viewport": {
+    "width": 760,
+    "height": 360
+   },
+   "css": ".g{padding:28px 32px;display:grid;grid-template-columns:repeat(3,1fr);font-family:'Instrument Sans',sans-serif}.c .ph{aspect-ratio:4/5;background:#E8E6E0}.c b{display:block;margin-top:10px;font-size:15px}.c span{font-size:14px;color:#5B5B63}",
+   "html": "<div class='g'><div class='c'><div class='ph'></div><b>Кавомолка</b><span>1 450 ₴</span></div><div class='c'><div class='ph'></div><b>Френч-прес</b><span>890 ₴</span></div><div class='c'><div class='ph'></div><b>Чайник</b><span>1 120 ₴</span></div></div>",
+   "a": {
+    "css": ".g{gap:16px}",
+    "label": "16 px"
+   },
+   "b": {
+    "css": ".g{gap:36px}",
+    "label": "36 px"
+   }
+  },
+  {
+   "id": "p07",
+   "part": "synthetic",
+   "topic": "Композиція",
+   "dimension": "comp.alignment",
+   "context": "продукт (цілий екран)",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "вирівнювання першого екрана: ліворуч чи по центру",
+   "viewport": {
+    "width": 900,
+    "height": 520
+   },
+   "css": ".s{font-family:'Inter Tight',sans-serif;height:520px;display:flex;flex-direction:column}.n{display:flex;justify-content:space-between;padding:20px 40px;font-size:14px;border-bottom:1px solid #E2E1DC}.h{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 40px}.h h1{font-size:54px;line-height:1.05;margin:0 0 16px;font-weight:700;letter-spacing:-.025em;max-width:14em}.h p{font-size:18px;color:#5B5B63;margin:0 0 24px;max-width:28em}.h .b{display:inline-block;background:#1B1B1F;color:#fff;padding:12px 20px;border-radius:8px;font-size:15px;align-self:flex-start}.f{display:flex;gap:32px;padding:18px 40px;border-top:1px solid #E2E1DC;font-size:14px;color:#5B5B63}",
+   "html": "<div class='s'><div class='n'><b>Ledger</b><span>Продукт · Ціни · Документація · Увійти</span></div><div class='h'><h1>Вся бухгалтерія команди в одному місці</h1><p>Рахунки, платежі та звіти без таблиць і ручного звіряння.</p><span class='b'>Спробувати безкоштовно</span></div><div class='f'><span>1 200 команд</span><span>99,98% аптайм</span><span>SOC 2</span></div></div>",
+   "a": {
+    "css": "",
+    "label": "ліворуч"
+   },
+   "b": {
+    "css": ".h{align-items:center;text-align:center}.h .b{align-self:center}.h h1,.h p{margin-left:auto;margin-right:auto}",
+    "label": "по центру"
+   }
+  },
+  {
+   "id": "p08",
+   "part": "synthetic",
+   "topic": "Ілюстрації й схеми",
+   "dimension": "illo.stroke-weight",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "товщина лінії в каркасній аксонометрії",
+   "viewport": {
+    "width": 520,
+    "height": 300
+   },
+   "css": ".w{display:flex;justify-content:center;align-items:center;height:300px}.w svg{display:none}",
+   "html": "<div class='w'><span class='t1'><svg width='360' height='240' viewBox='0 0 360 240' fill='none' stroke='#1B1B1F' stroke-linejoin='round'><g stroke-width='1'><polygon points='40,120 130,75.0 190,105.0 100,150.0'/><polygon points='40,120 100,150.0 100,200.0 40,170'/><polygon points='100,150.0 190,105.0 190,155.0 100,200.0'/></g><g stroke-width='1'><polygon points='190,70 280,25.0 340,55.0 250,100.0'/><polygon points='190,70 250,100.0 250,170.0 190,140'/><polygon points='250,100.0 340,55.0 340,125.0 250,170.0'/></g><g stroke-width='1'><polygon points='150,160 240,115.0 280,135.0 190,180.0'/><polygon points='150,160 190,180.0 190,210.0 150,190'/><polygon points='190,180.0 280,135.0 280,165.0 190,210.0'/></g></svg></span><span class='t2'><svg width='360' height='240' viewBox='0 0 360 240' fill='none' stroke='#1B1B1F' stroke-linejoin='round'><g stroke-width='2.5'><polygon points='40,120 130,75.0 190,105.0 100,150.0'/><polygon points='40,120 100,150.0 100,200.0 40,170'/><polygon points='100,150.0 190,105.0 190,155.0 100,200.0'/></g><g stroke-width='2.5'><polygon points='190,70 280,25.0 340,55.0 250,100.0'/><polygon points='190,70 250,100.0 250,170.0 190,140'/><polygon points='250,100.0 340,55.0 340,125.0 250,170.0'/></g><g stroke-width='2.5'><polygon points='150,160 240,115.0 280,135.0 190,180.0'/><polygon points='150,160 190,180.0 190,210.0 150,190'/><polygon points='190,180.0 280,135.0 280,165.0 190,210.0'/></g></svg></span></div>",
+   "a": {
+    "css": ".w .t2{display:none}.w svg{display:block}",
+    "label": "1 px"
+   },
+   "b": {
+    "css": ".w .t1{display:none}.w svg{display:block}",
+    "label": "2.5 px"
+   }
+  },
+  {
+   "id": "p09",
+   "part": "portfolio",
+   "topic": "Типографіка",
+   "dimension": "type.title-weight",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "вага заголовка кейса",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "main.body > h1.title",
+   "maxHeight": 320,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "main.body .title{font-weight:500 !important}",
+    "label": "легший (500)"
+   }
+  },
+  {
+   "id": "p10",
+   "part": "portfolio",
+   "topic": "Простір і сітка",
+   "dimension": "space.title-lead-gap",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "відступ між заголовком і лідом",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "main.body",
+   "maxHeight": 520,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "main.body .line{margin-top:28px !important}",
+    "label": "ліберальніше (+28 px)"
+   }
+  },
+  {
+   "id": "p11",
+   "part": "portfolio",
+   "topic": "Композиція",
+   "dimension": "comp.rows-measure",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "ширина блоку «Роль / Обсяг / Компанія»",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "dl.rows",
+   "maxHeight": 620,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "div.grid{max-width:640px !important}dl.rows{max-width:640px !important}",
+    "label": "вужче (640 px)"
+   }
+  },
+  {
+   "id": "p12",
+   "part": "portfolio",
+   "topic": "Типографіка",
+   "dimension": "type.lead-size",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "розмір ліду під заголовком",
+   "url": "https://volodya-portfolio.netlify.app/code/design-lab/",
+   "selector": "main.body",
+   "maxHeight": 640,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "main.body .line{font-size:1.2em !important}",
+    "label": "крупніший (+20%)"
+   }
+  },
+  {
+   "id": "p13",
+   "part": "reference",
+   "topic": "Композиція",
+   "dimension": "comp.hero-split",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до першого екрана з візуалом",
+   "a": {
+    "url": "https://resend.com",
+    "title": "Resend"
+   },
+   "b": {
+    "url": "https://stripe.com",
+    "title": "Stripe"
+   }
+  },
+  {
+   "id": "p14",
+   "part": "reference",
+   "topic": "Простір і сітка",
+   "dimension": "space.pricing",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до тарифів",
+   "a": {
+    "url": "https://linear.app/pricing",
+    "title": "Linear · ціни"
+   },
+   "b": {
+    "url": "https://resend.com/pricing",
+    "title": "Resend · ціни"
+   }
+  },
+  {
+   "id": "p15",
+   "part": "reference",
+   "topic": "Типографіка",
+   "dimension": "type.article",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до типографіки довгого читання",
+   "a": {
+    "url": "https://resend.com/blog",
+    "title": "Resend · блог"
+   },
+   "b": {
+    "url": "https://stripe.com/blog",
+    "title": "Stripe · блог"
+   }
+  },
+  {
+   "id": "p16",
+   "part": "reference",
+   "topic": "Композиція",
+   "dimension": "comp.personal-site",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до особистого сайту дизайнера",
+   "a": {
+    "url": "https://brianlovin.com",
+    "title": "Brian Lovin"
+   },
+   "b": {
+    "url": "https://paco.me",
+    "title": "Paco Coursey"
+   }
+  }
+ ]
+}

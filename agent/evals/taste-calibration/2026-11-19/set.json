@@ -1,0 +1,334 @@
+{
+  "date": "2026-11-19",
+  "built": "2026-11-18T23:54:47.236Z",
+  "pairs": [
+    {
+      "id": "p01",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.section-gap",
+      "context": "портфоліо",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "відстань між секціями",
+      "labels": {
+        "a": "64 px",
+        "b": "128 px"
+      },
+      "img": {
+        "a": "img/p01-a.jpg",
+        "b": "img/p01-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p02",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.section-gap",
+      "context": "фінанси / банк",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "відстань між секціями",
+      "labels": {
+        "a": "64 px",
+        "b": "128 px"
+      },
+      "img": {
+        "a": "img/p02-a.jpg",
+        "b": "img/p02-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p03",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.numerals",
+      "context": "продукт / дашборд",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "цифри в таблиці",
+      "labels": {
+        "a": "табличні",
+        "b": "пропорційні"
+      },
+      "img": {
+        "a": "img/p03-a.jpg",
+        "b": "img/p03-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p04",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.numerals",
+      "context": "фінанси / банк",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "цифри в таблиці",
+      "labels": {
+        "a": "табличні",
+        "b": "пропорційні"
+      },
+      "img": {
+        "a": "img/p04-a.jpg",
+        "b": "img/p04-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p05",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "grid.caption-position",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "підпис до зображення",
+      "labels": {
+        "a": "збоку, у полі",
+        "b": "під зображенням"
+      },
+      "img": {
+        "a": "img/p05-a.jpg",
+        "b": "img/p05-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p06",
+      "part": "synthetic",
+      "topic": "Композиція",
+      "dimension": "comp.whitespace-ratio",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "повітря навколо головного блоку",
+      "labels": {
+        "a": "помірно",
+        "b": "багато повітря"
+      },
+      "img": {
+        "a": "img/p06-a.jpg",
+        "b": "img/p06-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p07",
+      "part": "synthetic",
+      "topic": "Ілюстрації й схеми",
+      "dimension": "illo.detail-level",
+      "context": "продукт / дашборд",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "підкладка схеми",
+      "labels": {
+        "a": "з тонкою сіткою",
+        "b": "чисте тло"
+      },
+      "img": {
+        "a": "img/p07-a.jpg",
+        "b": "img/p07-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p08",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.heading-wrap",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "перенесення рядків великого заголовка",
+      "labels": {
+        "a": "збалансовані рядки",
+        "b": "звичайні"
+      },
+      "img": {
+        "a": "img/p08-a.jpg",
+        "b": "img/p08-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p09",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.title-weight",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вага заголовка кейса",
+      "labels": {
+        "a": "як зараз",
+        "b": "легший (500)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p09-a.jpg",
+        "b": "img/p09-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p10",
+      "part": "portfolio",
+      "topic": "Простір і сітка",
+      "dimension": "space.title-lead-gap",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "відступ між заголовком і лідом",
+      "labels": {
+        "a": "як зараз",
+        "b": "ліберальніше (+28 px)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p10-a.jpg",
+        "b": "img/p10-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p11",
+      "part": "portfolio",
+      "topic": "Композиція",
+      "dimension": "comp.rows-measure",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "ширина блоку «Роль / Обсяг / Компанія»",
+      "labels": {
+        "a": "як зараз",
+        "b": "вужче (640 px)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p11-a.jpg",
+        "b": "img/p11-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p12",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.lead-size",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "розмір ліду під заголовком",
+      "labels": {
+        "a": "як зараз",
+        "b": "крупніший (+20%)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/code/design-lab/"
+      },
+      "img": {
+        "a": "img/p12-a.jpg",
+        "b": "img/p12-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p13",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.hero-split",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до першого екрана з візуалом",
+      "labels": {
+        "a": "Resend",
+        "b": "Stripe"
+      },
+      "source": {
+        "a": "https://resend.com",
+        "b": "https://stripe.com"
+      },
+      "img": {
+        "a": "img/p13-a.jpg",
+        "b": "img/p13-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p14",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.card-padding",
+      "context": "e-commerce",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "внутрішні відступи картки",
+      "labels": {
+        "a": "16 px",
+        "b": "28 px"
+      },
+      "img": {
+        "a": "img/p14-a.jpg",
+        "b": "img/p14-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p15",
+      "part": "reference",
+      "topic": "Типографіка",
+      "dimension": "type.article",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до типографіки довгого читання",
+      "labels": {
+        "a": "Resend · блог",
+        "b": "Stripe · блог"
+      },
+      "source": {
+        "a": "https://resend.com/blog",
+        "b": "https://stripe.com/blog"
+      },
+      "img": {
+        "a": "img/p15-a.jpg",
+        "b": "img/p15-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p16",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.personal-site",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до особистого сайту дизайнера",
+      "labels": {
+        "a": "Brian Lovin",
+        "b": "Paco Coursey"
+      },
+      "source": {
+        "a": "https://brianlovin.com",
+        "b": "https://paco.me"
+      },
+      "img": {
+        "a": "img/p16-a.jpg",
+        "b": "img/p16-b.jpg"
+      },
+      "left": "a"
+    }
+  ]
+}

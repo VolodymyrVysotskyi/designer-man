@@ -50,6 +50,11 @@
       "kind": "references",
       "label": "Референси",
       "dir": "references"
+    },
+    {
+      "kind": "references",
+      "label": "Бібліотеки",
+      "dir": "libraries"
     }
   ],
   "inbox": {

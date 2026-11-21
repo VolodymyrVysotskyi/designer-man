@@ -1,0 +1,338 @@
+{
+  "date": "2026-11-21",
+  "built": "2026-11-21T08:22:33.096Z",
+  "pairs": [
+    {
+      "id": "p01",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "grid.margin",
+      "context": "портфоліо",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "бічні поля на вузькому екрані",
+      "labels": {
+        "a": "16 px",
+        "b": "28 px"
+      },
+      "img": {
+        "a": "img/p01-a.jpg",
+        "b": "img/p01-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p02",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "grid.margin",
+      "context": "e-commerce",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "бічні поля на вузькому екрані",
+      "labels": {
+        "a": "16 px",
+        "b": "28 px"
+      },
+      "img": {
+        "a": "img/p02-a.jpg",
+        "b": "img/p02-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p03",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.weight-contrast",
+      "context": "фінанси / банк",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вага заголовка проти тексту",
+      "labels": {
+        "a": "500",
+        "b": "700"
+      },
+      "img": {
+        "a": "img/p03-a.jpg",
+        "b": "img/p03-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p04",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.weight-contrast",
+      "context": "продукт / дашборд",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вага заголовка проти тексту",
+      "labels": {
+        "a": "500",
+        "b": "700"
+      },
+      "img": {
+        "a": "img/p04-a.jpg",
+        "b": "img/p04-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p05",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.line-height-display",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "міжрядковий інтервал багаторядкового заголовка",
+      "labels": {
+        "a": "1.0",
+        "b": "1.15"
+      },
+      "img": {
+        "a": "img/p05-a.jpg",
+        "b": "img/p05-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p06",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "grid.max-width",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "максимальна ширина контенту на широкому екрані",
+      "labels": {
+        "a": "1200 px по центру",
+        "b": "на всю ширину"
+      },
+      "img": {
+        "a": "img/p06-a.jpg",
+        "b": "img/p06-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p07",
+      "part": "synthetic",
+      "topic": "Ілюстрації й схеми",
+      "dimension": "illo.corner-radius",
+      "context": "продукт / дашборд",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "кутове заокруглення вузлів схеми",
+      "labels": {
+        "a": "гострі кути",
+        "b": "заокруглені"
+      },
+      "img": {
+        "a": "img/p07-a.jpg",
+        "b": "img/p07-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p08",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.paragraph-separation",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "як відокремлені абзаци тексту",
+      "labels": {
+        "a": "відступ між абзацами",
+        "b": "абзацний відступ"
+      },
+      "img": {
+        "a": "img/p08-a.jpg",
+        "b": "img/p08-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p09",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.title-tracking",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "трекінг заголовка кейса",
+      "labels": {
+        "a": "як зараз",
+        "b": "щільніший (−0.03em)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p09-a.jpg",
+        "b": "img/p09-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p10",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.rows-value-size",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "розмір значень у рядках «Роль / Обсяг / Компанія»",
+      "labels": {
+        "a": "як зараз",
+        "b": "крупніше (+10%)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p10-a.jpg",
+        "b": "img/p10-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p11",
+      "part": "portfolio",
+      "topic": "Простір і сітка",
+      "dimension": "space.rows-top",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "відступ над блоком рядків",
+      "labels": {
+        "a": "як зараз",
+        "b": "більший відступ (+48 px)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p11-a.jpg",
+        "b": "img/p11-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p12",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.lead-line-height",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "міжрядковий інтервал ліду",
+      "labels": {
+        "a": "як зараз",
+        "b": "вільніше (1.6)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/code/design-lab/"
+      },
+      "img": {
+        "a": "img/p12-a.jpg",
+        "b": "img/p12-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p13",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.article-page",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до сторінки статті",
+      "labels": {
+        "a": "Laws of UX · закон",
+        "b": "NN/g · евристики"
+      },
+      "source": {
+        "a": "https://lawsofux.com/jakobs-law/",
+        "b": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      },
+      "img": {
+        "a": "img/p13-a.jpg",
+        "b": "img/p13-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p14",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.craft-index",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до добірки робіт особистого сайту",
+      "labels": {
+        "a": "Emil Kowalski",
+        "b": "Rauno"
+      },
+      "source": {
+        "a": "https://emilkowal.ski",
+        "b": "https://rauno.me"
+      },
+      "img": {
+        "a": "img/p14-a.jpg",
+        "b": "img/p14-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p15",
+      "part": "reference",
+      "topic": "Типографіка",
+      "dimension": "type.listing",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до типографіки списку статей",
+      "labels": {
+        "a": "A11Y Project · статті",
+        "b": "Smashing · статті"
+      },
+      "source": {
+        "a": "https://www.a11yproject.com/posts/",
+        "b": "https://www.smashingmagazine.com/articles/"
+      },
+      "img": {
+        "a": "img/p15-a.jpg",
+        "b": "img/p15-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p16",
+      "part": "reference",
+      "topic": "Простір і сітка",
+      "dimension": "space.guidelines",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до сторінки гайдлайнів",
+      "labels": {
+        "a": "Material 3 · основи",
+        "b": "Apple HIG"
+      },
+      "source": {
+        "a": "https://m3.material.io/foundations",
+        "b": "https://developer.apple.com/design/human-interface-guidelines/"
+      },
+      "img": {
+        "a": "img/p16-a.jpg",
+        "b": "img/p16-b.jpg"
+      },
+      "left": "a"
+    }
+  ]
+}

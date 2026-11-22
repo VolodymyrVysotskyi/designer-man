@@ -1,0 +1,341 @@
+{
+ "date": "2026-11-22",
+ "pairs": [
+  {
+   "id": "p01",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.measure",
+   "context": "портфоліо",
+   "twin": "g1",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "довжина рядка основного тексту",
+   "viewport": {
+    "width": 880,
+    "height": 420
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:40px 40px;font-family:'Instrument Sans',sans-serif;font-size:17px;line-height:1.55;color:#17171A}h2{font-family:'Inter Tight',sans-serif;font-size:30px;margin:0 0 14px;letter-spacing:-.02em}p{margin:0;max-width:var(--m)}",
+   "html": "<div class='f'><h2>Як ми скоротили оплату на два кроки</h2><p>Ми розклали форму на кроки й прибрали поля, які банк уже знає про клієнта. Потім перевірили сценарій із п’ятьма людьми: четверо дійшли до кінця без підказок. Останній крок переробили так, щоб підсумок було видно до підтвердження, а не після нього.</p></div>",
+   "a": {
+    "css": ".f{--m:38ch}",
+    "label": "≈ 38 символів"
+   },
+   "b": {
+    "css": ".f{--m:72ch}",
+    "label": "≈ 72 символи"
+   }
+  },
+  {
+   "id": "p02",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.measure",
+   "context": "e-commerce",
+   "twin": "g1",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "довжина рядка основного тексту",
+   "viewport": {
+    "width": 880,
+    "height": 420
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:40px 40px;font-family:'Instrument Sans',sans-serif;font-size:17px;line-height:1.55;color:#17171A}h2{font-family:'Inter Tight',sans-serif;font-size:30px;margin:0 0 14px;letter-spacing:-.02em}p{margin:0;max-width:var(--m)}",
+   "html": "<div class='f'><h2>Догляд за лляною тканиною</h2><p>Тканина з лляного волокна добре тримає форму й не електризується. Вона трохи мʼнеться, і це її природна риса. Перед першим прання краще застосувати холодну воду та делікатний режим, а потім сушити в розправленому вигляді.</p></div>",
+   "a": {
+    "css": ".f{--m:38ch}",
+    "label": "≈ 38 символів"
+   },
+   "b": {
+    "css": ".f{--m:72ch}",
+    "label": "≈ 72 символи"
+   }
+  },
+  {
+   "id": "p03",
+   "part": "synthetic",
+   "topic": "Ілюстрації й схеми",
+   "dimension": "illo.stroke-weight",
+   "context": "продукт / дашборд",
+   "twin": "g2",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "товщина лінії схеми",
+   "viewport": {
+    "width": 560,
+    "height": 240
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:20px;background:#fff}svg text{font-family:'Instrument Sans',sans-serif}",
+   "html": "<div class='f'><svg viewBox='0 0 520 200' width='520' height='200' fill='none' stroke='#17171A' stroke-width='1'><rect x='20' y='70' width='120' height='60' rx='4'/><rect x='200' y='20' width='120' height='60' rx='4'/><rect x='200' y='120' width='120' height='60' rx='4'/><rect x='380' y='70' width='120' height='60' rx='4'/><path d='M140 100H170V50H200M140 100H170V150H200M320 50H350V100H380M320 150H350V100H380'/><g fill='#17171A' stroke='none' font-family='Instrument Sans' font-size='13' text-anchor='middle'><text x='80' y='104'>Вхід</text><text x='260' y='54'>Перевірка</text><text x='260' y='154'>Відхилення</text><text x='440' y='104'>Запис</text></g></svg></div>",
+   "a": {
+    "css": "svg{stroke-width:1}",
+    "label": "1 px"
+   },
+   "b": {
+    "css": "svg{stroke-width:2.25}",
+    "label": "2.25 px"
+   }
+  },
+  {
+   "id": "p04",
+   "part": "synthetic",
+   "topic": "Ілюстрації й схеми",
+   "dimension": "illo.stroke-weight",
+   "context": "портфоліо",
+   "twin": "g2",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "товщина лінії схеми",
+   "viewport": {
+    "width": 560,
+    "height": 240
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:20px;background:#fff}svg text{font-family:'Instrument Sans',sans-serif}",
+   "html": "<div class='f'><svg viewBox='0 0 520 200' width='520' height='200' fill='none' stroke='#17171A' stroke-width='1'><rect x='20' y='70' width='120' height='60' rx='4'/><rect x='200' y='20' width='120' height='60' rx='4'/><rect x='200' y='120' width='120' height='60' rx='4'/><rect x='380' y='70' width='120' height='60' rx='4'/><path d='M140 100H170V50H200M140 100H170V150H200M320 50H350V100H380M320 150H350V100H380'/><g fill='#17171A' stroke='none' font-family='Instrument Sans' font-size='13' text-anchor='middle'><text x='80' y='104'>Ідея</text><text x='260' y='54'>Прототип</text><text x='260' y='154'>Тест</text><text x='440' y='104'>Реліз</text></g></svg></div>",
+   "a": {
+    "css": "svg{stroke-width:1}",
+    "label": "1 px"
+   },
+   "b": {
+    "css": "svg{stroke-width:2.25}",
+    "label": "2.25 px"
+   }
+  },
+  {
+   "id": "p05",
+   "part": "synthetic",
+   "topic": "Простір і сітка",
+   "dimension": "space.section-gap",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "відступ між секціями на сторінці кейса",
+   "viewport": {
+    "width": 720,
+    "height": 640
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:40px 48px;font-family:'Instrument Sans',sans-serif;color:#17171A}section{margin-top:var(--g)}section:first-child{margin-top:0}h3{font-family:'Inter Tight',sans-serif;font-size:24px;margin:0 0 8px}p{margin:0;font-size:16px;line-height:1.5;color:#4A4A52;max-width:480px}.i{height:90px;background:#E4E4DF;border-radius:6px;margin-top:14px}",
+   "html": "<div class='f'><section><h3>Задача</h3><p>Скоротити шлях до оплати для малого бізнесу.</p><div class='i'></div></section><section><h3>Рішення</h3><p>Два кроки замість чотирьох, підсумок до підтвердження.</p><div class='i'></div></section><section><h3>Результат</h3><p>Чотири з пʼяти учасників дійшли до кінця без підказок.</p><div class='i'></div></section></div>",
+   "a": {
+    "css": ".f{--g:48px}",
+    "label": "48 px"
+   },
+   "b": {
+    "css": ".f{--g:96px}",
+    "label": "96 px"
+   }
+  },
+  {
+   "id": "p06",
+   "part": "synthetic",
+   "topic": "Типографіка",
+   "dimension": "type.display-case",
+   "context": "портфоліо",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "регістр великого заголовка",
+   "viewport": {
+    "width": 760,
+    "height": 340
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:56px 48px;font-family:'Inter Tight',sans-serif;color:#17171A}h1{margin:0;font-size:54px;line-height:1.05;font-weight:600;max-width:640px}.s{font-family:'Instrument Sans',sans-serif;font-size:17px;color:#4A4A52;margin-top:18px}",
+   "html": "<div class='f'><h1>Інтерфейси для фінансових продуктів</h1><div class='s'>Дизайн-інженер · Київ</div></div>",
+   "a": {
+    "css": "h1{text-transform:none;letter-spacing:-.025em}",
+    "label": "звичайний регістр"
+   },
+   "b": {
+    "css": "h1{text-transform:uppercase;letter-spacing:-.005em;font-size:46px}",
+    "label": "капс"
+   }
+  },
+  {
+   "id": "p07",
+   "part": "synthetic",
+   "topic": "Простір і сітка",
+   "dimension": "grid.alignment",
+   "context": "e-commerce",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "вирівнювання блока колекції",
+   "viewport": {
+    "width": 760,
+    "height": 380
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:56px 48px;font-family:'Instrument Sans',sans-serif;color:#17171A;background:#F4F4F1}h1{font-family:'Inter Tight',sans-serif;font-size:42px;line-height:1.1;margin:0 0 12px;max-width:520px}p{font-size:17px;line-height:1.5;color:#4A4A52;margin:0 0 22px;max-width:460px}.b{display:inline-block;background:#17171A;color:#fff;padding:12px 22px;border-radius:6px;font-size:15px}",
+   "html": "<div class='f'><h1>Нова колекція: вовна й льон</h1><p>Двадцять чотири позиції, доставка за два дні, безкоштовне повернення.</p><span class='b'>Дивитись колекцію</span></div>",
+   "a": {
+    "css": ".f{text-align:left}",
+    "label": "ліворуч"
+   },
+   "b": {
+    "css": ".f{text-align:center}h1,p{margin-left:auto;margin-right:auto}",
+    "label": "по центру"
+   }
+  },
+  {
+   "id": "p08",
+   "part": "synthetic",
+   "topic": "Простір і сітка",
+   "dimension": "space.card-padding",
+   "context": "продукт / дашборд",
+   "twin": "",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "внутрішній відступ картки метрики",
+   "viewport": {
+    "width": 720,
+    "height": 300
+   },
+   "css": "*{box-sizing:border-box}body{margin:0}.f{padding:36px;background:#EFEFEA;font-family:'Instrument Sans',sans-serif;color:#17171A;display:flex;gap:20px}.c{background:#fff;border-radius:8px;border:1px solid #DADAD4;padding:var(--p);width:200px}.k{font-size:13px;color:#6A6A72}.v{font-family:'Inter Tight',sans-serif;font-size:34px;margin-top:6px;font-weight:600}.d{font-size:13px;color:#4A4A52;margin-top:4px}",
+   "html": "<div class='f'><div class='c'><div class='k'>Активні користувачі</div><div class='v'>12 480</div><div class='d'>+4% до минулого місяця</div></div><div class='c'><div class='k'>Конверсія</div><div class='v'>3,8%</div><div class='d'>−0,2 п. п.</div></div></div>",
+   "a": {
+    "css": ".f{--p:14px}",
+    "label": "14 px"
+   },
+   "b": {
+    "css": ".f{--p:28px}",
+    "label": "28 px"
+   }
+  },
+  {
+   "id": "p09",
+   "part": "portfolio",
+   "topic": "Типографіка",
+   "dimension": "type.title-weight",
+   "context": "портфоліо",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "вага заголовка кейса",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "main.body > h1.title",
+   "maxHeight": 320,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "main.body .title{font-weight:500 !important}",
+    "label": "легший (500)"
+   }
+  },
+  {
+   "id": "p10",
+   "part": "portfolio",
+   "topic": "Типографіка",
+   "dimension": "type.lead-size",
+   "context": "портфоліо",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "розмір ліду",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "main.body",
+   "maxHeight": 640,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "main.body .line{font-size:1.1em !important}",
+    "label": "крупніший (+10%)"
+   }
+  },
+  {
+   "id": "p11",
+   "part": "portfolio",
+   "topic": "Типографіка",
+   "dimension": "type.rows-label-color",
+   "context": "портфоліо",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "колір підписів у рядках «Роль / Обсяг / Компанія»",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "dl.rows",
+   "maxHeight": 620,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "dl.rows dt{color:#17171A !important;opacity:1 !important}",
+    "label": "темніші підписи"
+   }
+  },
+  {
+   "id": "p12",
+   "part": "portfolio",
+   "topic": "Простір і сітка",
+   "dimension": "space.rows-line-height",
+   "context": "портфоліо",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "інтервал значень у рядках",
+   "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/",
+   "selector": "dl.rows",
+   "maxHeight": 620,
+   "a": {
+    "css": "",
+    "label": "як зараз"
+   },
+   "b": {
+    "css": "dl.rows dd{line-height:1.6 !important}",
+    "label": "вільніше (1.6)"
+   }
+  },
+  {
+   "id": "p13",
+   "part": "reference",
+   "topic": "Композиція",
+   "dimension": "comp.landing",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до першого екрана технічного продукту",
+   "a": {
+    "url": "https://linear.app/",
+    "title": "Linear"
+   },
+   "b": {
+    "url": "https://stripe.com/",
+    "title": "Stripe"
+   }
+  },
+  {
+   "id": "p14",
+   "part": "reference",
+   "topic": "Типографіка",
+   "dimension": "type.longread",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до типографіки довгого читання",
+   "a": {
+    "url": "https://web.dev/learn/design/typography",
+    "title": "web.dev · типографіка"
+   },
+   "b": {
+    "url": "https://www.smashingmagazine.com/2026/08/rethinking-data-visualisation-ux-approach-dashboards/",
+    "title": "Smashing · стаття"
+   }
+  },
+  {
+   "id": "p15",
+   "part": "reference",
+   "topic": "Простір і сітка",
+   "dimension": "space.docs-index",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до індексу дизайн-системи",
+   "a": {
+    "url": "https://primer.style/",
+    "title": "Primer"
+   },
+   "b": {
+    "url": "https://carbondesignsystem.com/",
+    "title": "Carbon"
+   }
+  },
+  {
+   "id": "p16",
+   "part": "reference",
+   "topic": "Композиція",
+   "dimension": "comp.article-index",
+   "question": "Який варіант тобі ближчий?",
+   "diff": "два підходи до індексу статей",
+   "a": {
+    "url": "https://www.nngroup.com/articles/",
+    "title": "NN/g · статті"
+   },
+   "b": {
+    "url": "https://www.a11yproject.com/posts/",
+    "title": "A11y Project · статті"
+   }
+  }
+ ]
+}

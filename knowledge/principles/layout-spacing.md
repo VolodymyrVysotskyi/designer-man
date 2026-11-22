@@ -65,8 +65,8 @@ _Сітки, відступи, адаптивність і безпечні зо
 **Як перевірити.** Плавно змінити ширину вікна від 320 до 1600 px. На яких ширинах щось ламається між брейкпоінтами?
 
 ### Ширина текстового блоку обмежена
-- **id:** layout-005 · **рівень:** A · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-12 · **звірено:** так
-- **джерела:** [Baymard — Line Length Readability](https://baymard.com/blog/line-length-readability)
+- **id:** layout-005 · **рівень:** A · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-22 · **звірено:** так
+- **джерела:** [Baymard — Line Length Readability](https://baymard.com/blog/line-length-readability), [web.dev Learn Design — Typography](https://web.dev/learn/design/typography) (цитує Брінгхерста: 45–75 символів для одноколонкового набору, 40–50 для багатоколонкового), [WCAG 2.2 — 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA: ширина до 80 символів)
 
 **Правило.** Основний текст займає 50–75 символів у рядку (приблизно 60–70ch), навіть на широкому екрані. Решту ширини заповнюють поля, бічні колонки або медіа.
 

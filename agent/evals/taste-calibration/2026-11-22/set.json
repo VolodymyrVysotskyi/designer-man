@@ -1,0 +1,338 @@
+{
+  "date": "2026-11-22",
+  "built": "2026-11-22T10:12:59.962Z",
+  "pairs": [
+    {
+      "id": "p01",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.measure",
+      "context": "портфоліо",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "довжина рядка основного тексту",
+      "labels": {
+        "a": "≈ 38 символів",
+        "b": "≈ 72 символи"
+      },
+      "img": {
+        "a": "img/p01-a.jpg",
+        "b": "img/p01-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p02",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.measure",
+      "context": "e-commerce",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "довжина рядка основного тексту",
+      "labels": {
+        "a": "≈ 38 символів",
+        "b": "≈ 72 символи"
+      },
+      "img": {
+        "a": "img/p02-a.jpg",
+        "b": "img/p02-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p03",
+      "part": "synthetic",
+      "topic": "Ілюстрації й схеми",
+      "dimension": "illo.stroke-weight",
+      "context": "продукт / дашборд",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "товщина лінії схеми",
+      "labels": {
+        "a": "1 px",
+        "b": "2.25 px"
+      },
+      "img": {
+        "a": "img/p03-a.jpg",
+        "b": "img/p03-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p04",
+      "part": "synthetic",
+      "topic": "Ілюстрації й схеми",
+      "dimension": "illo.stroke-weight",
+      "context": "портфоліо",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "товщина лінії схеми",
+      "labels": {
+        "a": "1 px",
+        "b": "2.25 px"
+      },
+      "img": {
+        "a": "img/p04-a.jpg",
+        "b": "img/p04-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p05",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.section-gap",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "відступ між секціями на сторінці кейса",
+      "labels": {
+        "a": "48 px",
+        "b": "96 px"
+      },
+      "img": {
+        "a": "img/p05-a.jpg",
+        "b": "img/p05-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p06",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.display-case",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "регістр великого заголовка",
+      "labels": {
+        "a": "звичайний регістр",
+        "b": "капс"
+      },
+      "img": {
+        "a": "img/p06-a.jpg",
+        "b": "img/p06-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p07",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "grid.alignment",
+      "context": "e-commerce",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вирівнювання блока колекції",
+      "labels": {
+        "a": "ліворуч",
+        "b": "по центру"
+      },
+      "img": {
+        "a": "img/p07-a.jpg",
+        "b": "img/p07-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p08",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.card-padding",
+      "context": "продукт / дашборд",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "внутрішній відступ картки метрики",
+      "labels": {
+        "a": "14 px",
+        "b": "28 px"
+      },
+      "img": {
+        "a": "img/p08-a.jpg",
+        "b": "img/p08-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p09",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.title-weight",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вага заголовка кейса",
+      "labels": {
+        "a": "як зараз",
+        "b": "легший (500)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p09-a.jpg",
+        "b": "img/p09-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p10",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.lead-size",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "розмір ліду",
+      "labels": {
+        "a": "як зараз",
+        "b": "крупніший (+10%)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p10-a.jpg",
+        "b": "img/p10-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p11",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.rows-label-color",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "колір підписів у рядках «Роль / Обсяг / Компанія»",
+      "labels": {
+        "a": "як зараз",
+        "b": "темніші підписи"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p11-a.jpg",
+        "b": "img/p11-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p12",
+      "part": "portfolio",
+      "topic": "Простір і сітка",
+      "dimension": "space.rows-line-height",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "інтервал значень у рядках",
+      "labels": {
+        "a": "як зараз",
+        "b": "вільніше (1.6)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p12-a.jpg",
+        "b": "img/p12-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p13",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.landing",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до першого екрана технічного продукту",
+      "labels": {
+        "a": "Linear",
+        "b": "Stripe"
+      },
+      "source": {
+        "a": "https://linear.app/",
+        "b": "https://stripe.com/"
+      },
+      "img": {
+        "a": "img/p13-a.jpg",
+        "b": "img/p13-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p14",
+      "part": "reference",
+      "topic": "Типографіка",
+      "dimension": "type.longread",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до типографіки довгого читання",
+      "labels": {
+        "a": "web.dev · типографіка",
+        "b": "Smashing · стаття"
+      },
+      "source": {
+        "a": "https://web.dev/learn/design/typography",
+        "b": "https://www.smashingmagazine.com/2026/08/rethinking-data-visualisation-ux-approach-dashboards/"
+      },
+      "img": {
+        "a": "img/p14-a.jpg",
+        "b": "img/p14-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p15",
+      "part": "reference",
+      "topic": "Простір і сітка",
+      "dimension": "space.docs-index",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до індексу дизайн-системи",
+      "labels": {
+        "a": "Primer",
+        "b": "Carbon"
+      },
+      "source": {
+        "a": "https://primer.style/",
+        "b": "https://carbondesignsystem.com/"
+      },
+      "img": {
+        "a": "img/p15-a.jpg",
+        "b": "img/p15-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p16",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.article-index",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до індексу статей",
+      "labels": {
+        "a": "NN/g · статті",
+        "b": "A11y Project · статті"
+      },
+      "source": {
+        "a": "https://www.nngroup.com/articles/",
+        "b": "https://www.a11yproject.com/posts/"
+      },
+      "img": {
+        "a": "img/p16-a.jpg",
+        "b": "img/p16-b.jpg"
+      },
+      "left": "b"
+    }
+  ]
+}

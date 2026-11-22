@@ -1,0 +1,26 @@
+{
+  "captured": "2026-11-17T20:54:11.086Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "http://localhost:4323/market/muscreators/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 3432
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 5878
+        }
+      },
+      "title": "Muscreators · Market — Volodya"
+    }
+  ]
+}

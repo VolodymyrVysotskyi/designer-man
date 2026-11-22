@@ -1,0 +1,73 @@
+{
+  "url": "http://localhost:4322/market/in1/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 8,
+      "14px": 5,
+      "129.6px": 1,
+      "24px": 2,
+      "16px": 1,
+      "17.92px": 11
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16",
+      "16/17.92"
+    ],
+    "weights": {
+      "400": 8,
+      "600": 19,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 28
+  },
+  "targets": {
+    "interactive": 10,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «Launch»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 6,
+      "8": 12,
+      "12": 8,
+      "14": 2,
+      "16": 12,
+      "20": 16,
+      "24": 12,
+      "40": 4,
+      "48": 2,
+      "56": 1,
+      "64": 1,
+      "72": 3,
+      "88": 1,
+      "40.5156": 4,
+      "19.3438": 4,
+      "22.9375": 4,
+      "36.9219": 4
+    },
+    "offFourPointScale": [
+      "14px×2",
+      "40.5156px×4",
+      "19.3438px×4",
+      "22.9375px×4",
+      "36.9219px×4"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 IN1"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "url": "http://localhost:4322/code/app-prototypes/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 24,
+      "16px": 2,
+      "129.6px": 1,
+      "24px": 1,
+      "14px": 7,
+      "17.92px": 7
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16",
+      "16/17.92"
+    ],
+    "weights": {
+      "400": 4,
+      "600": 37,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 42
+  },
+  "targets": {
+    "interactive": 12,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «Sign-up»",
+    "button.btn «Run test ▶»"
+  ],
+  "spacing": {
+    "values": {
+      "3": 14,
+      "4": 4,
+      "5": 14,
+      "6": 6,
+      "8": 31,
+      "10": 2,
+      "12": 4,
+      "14": 12,
+      "16": 16,
+      "20": 12,
+      "24": 7,
+      "40": 4,
+      "48": 2,
+      "56": 2,
+      "64": 1,
+      "72": 1
+    },
+    "offFourPointScale": [
+      "3px×14",
+      "5px×14",
+      "6px×6",
+      "10px×2",
+      "14px×12"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 APP PROTOTYPES"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "url": "http://localhost:4330/market/muscreators/",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "12px": 15,
+      "14px": 7,
+      "40px": 1,
+      "19px": 2,
+      "16px": 8,
+      "30px": 3
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16"
+    ],
+    "weights": {
+      "400": 12,
+      "600": 23,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 36
+  },
+  "targets": {
+    "interactive": 12,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «Assistant»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 21,
+      "8": 13,
+      "12": 18,
+      "14": 2,
+      "16": 13,
+      "20": 19,
+      "24": 23,
+      "32": 1,
+      "48": 5,
+      "56": 1,
+      "64": 1,
+      "72": 1
+    },
+    "offFourPointScale": [
+      "14px×2"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 MUSCREATORS",
+    "H2 PROBLEM",
+    "H2 ASSISTANT",
+    "H2 CAMPAIGNS",
+    "H2 MEDIA SIDE",
+    "H2 COVERAGE"
+  ]
+}

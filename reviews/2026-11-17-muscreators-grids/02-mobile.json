@@ -1,0 +1,60 @@
+{
+  "url": "file:///Users/vladimirus/Documents/Claude/Projects/portfolio/shots/grid-variants/v2-uniform-modules.html",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "12px": 7,
+      "14px": 2,
+      "40px": 1,
+      "19px": 1,
+      "16px": 5
+    },
+    "distinctSizes": 5,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16"
+    ],
+    "weights": {
+      "400": 5,
+      "600": 10,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 16
+  },
+  "targets": {
+    "interactive": 7,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [],
+  "spacing": {
+    "values": {
+      "8": 4,
+      "12": 12,
+      "16": 8,
+      "20": 4,
+      "24": 12,
+      "32": 8,
+      "48": 4,
+      "56": 1,
+      "64": 1
+    },
+    "offFourPointScale": []
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 MUSCREATORS",
+    "H2 PROBLEM",
+    "H2 ASSISTANT",
+    "H2 CAMPAIGNS",
+    "H2 MEDIA SIDE",
+    "H2 COVERAGE"
+  ]
+}

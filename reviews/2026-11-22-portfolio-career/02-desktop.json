@@ -1,0 +1,74 @@
+{
+  "url": "http://localhost:4323/design/swiss-business-banking/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 15,
+      "14px": 4,
+      "129.6px": 1,
+      "24px": 15,
+      "17.92px": 12,
+      "32px": 60,
+      "80px": 10,
+      "40px": 13,
+      "28px": 63,
+      "64px": 6,
+      "56px": 1
+    },
+    "distinctSizes": 11,
+    "nearDuplicateSizes": [
+      "12/14"
+    ],
+    "weights": {
+      "400": 61,
+      "500": 60,
+      "600": 73,
+      "700": 6
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 200
+  },
+  "targets": {
+    "interactive": 14,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «New application»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 13,
+      "8": 12,
+      "12": 16,
+      "16": 8,
+      "20": 23,
+      "24": 23,
+      "32": 1,
+      "40": 4,
+      "48": 2,
+      "56": 2,
+      "64": 1,
+      "72": 1,
+      "96": 1
+    },
+    "offFourPointScale": []
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 SWISS BUSINESS BANKING",
+    "H2 ONBOARDING AND BACK OFFICE",
+    "H2 MOBILE BUSINESS BANKING",
+    "H2 TRANSFERS",
+    "H2 PROBLEM",
+    "H2 ROLE AND RESEARCH",
+    "H2 DECISION",
+    "H2 RESULT"
+  ]
+}

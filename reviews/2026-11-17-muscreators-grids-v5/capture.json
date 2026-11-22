@@ -1,0 +1,26 @@
+{
+  "captured": "2026-11-17T20:15:29.055Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "file:///Users/vladimirus/Documents/Claude/Projects/portfolio/shots/grid-variants/v5-zigzag.html",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 2740
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 3801
+        }
+      },
+      "title": "v5 Zigzag: Muscreators"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "captured": "2026-11-13T15:25:18.247Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "http://localhost:4322/market/in1/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 900
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 844
+        }
+      },
+      "title": "localhost"
+    },
+    {
+      "n": "02",
+      "url": "http://localhost:4322/uk/market/in1/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "02-desktop.png",
+          "full": "02-desktop-full.png",
+          "measure": "02-desktop.json",
+          "pageHeight": 2941
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "02-mobile.png",
+          "full": "02-mobile-full.png",
+          "measure": "02-mobile.json",
+          "pageHeight": 3807
+        }
+      },
+      "title": "IN1 · Ринок — Volodya"
+    },
+    {
+      "n": "03",
+      "url": "http://localhost:4322/research/bank-relaunch/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "03-desktop.png",
+          "full": "03-desktop-full.png",
+          "measure": "03-desktop.json",
+          "pageHeight": 2441
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "03-mobile.png",
+          "full": "03-mobile-full.png",
+          "measure": "03-mobile.json",
+          "pageHeight": 4021
+        }
+      },
+      "title": "Bank app relaunch · Research — Volodya"
+    }
+  ]
+}

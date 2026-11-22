@@ -1,0 +1,58 @@
+{
+  "url": "chrome-error://chromewebdata/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "24px": 1,
+      "15px": 5,
+      "12px": 1,
+      "13.125px": 2
+    },
+    "distinctSizes": 4,
+    "nearDuplicateSizes": [
+      "12/13.125",
+      "13.125/15"
+    ],
+    "weights": {
+      "400": 7,
+      "500": 1,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 9
+  },
+  "targets": {
+    "interactive": 3,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.blue-button «Reload»"
+  ],
+  "spacing": {
+    "values": {
+      "8": 4,
+      "12": 1,
+      "15": 4,
+      "16": 6,
+      "40": 2,
+      "51": 1,
+      "126": 1
+    },
+    "offFourPointScale": [
+      "15px×4",
+      "51px×1",
+      "126px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 This site can’t be reached"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "url": "http://localhost:4322/research/testing-platform/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 18,
+      "16px": 3,
+      "129.6px": 1,
+      "24px": 1,
+      "14px": 2,
+      "17.92px": 15
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16",
+      "16/17.92"
+    ],
+    "weights": {
+      "400": 11,
+      "600": 28,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 40
+  },
+  "targets": {
+    "interactive": 9,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «Run sessions»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 11,
+      "6": 2,
+      "8": 18,
+      "12": 4,
+      "14": 2,
+      "16": 22,
+      "20": 26,
+      "24": 14,
+      "40": 4,
+      "48": 2,
+      "56": 2,
+      "64": 1,
+      "72": 1
+    },
+    "offFourPointScale": [
+      "6px×2",
+      "14px×2"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 TESTING PLATFORM"
+  ]
+}

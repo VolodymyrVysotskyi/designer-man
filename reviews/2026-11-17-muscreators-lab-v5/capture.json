@@ -1,0 +1,26 @@
+{
+  "captured": "2026-11-17T20:44:30.349Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "http://localhost:4323/lab/muscreators/5/",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 4235
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 5933
+        }
+      },
+      "title": "Muscreators · Market (grid 5) — Volodya"
+    }
+  ]
+}

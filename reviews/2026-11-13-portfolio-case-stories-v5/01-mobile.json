@@ -1,0 +1,61 @@
+{
+  "url": "http://localhost:4322/market/wizzpay/",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "12px": 7,
+      "14px": 5,
+      "40px": 1,
+      "19px": 1,
+      "16px": 12
+    },
+    "distinctSizes": 5,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16"
+    ],
+    "weights": {
+      "400": 8,
+      "600": 17,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 26
+  },
+  "targets": {
+    "interactive": 11,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «Send to India»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 10,
+      "8": 13,
+      "12": 15,
+      "14": 2,
+      "16": 14,
+      "20": 14,
+      "24": 11,
+      "48": 5,
+      "56": 1,
+      "64": 1,
+      "72": 1
+    },
+    "offFourPointScale": [
+      "14px×2"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 WIZZPAY"
+  ]
+}

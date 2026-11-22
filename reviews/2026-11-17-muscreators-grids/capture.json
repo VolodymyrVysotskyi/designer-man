@@ -1,0 +1,110 @@
+{
+  "captured": "2026-11-17T20:15:09.036Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "file:///Users/vladimirus/Documents/Claude/Projects/portfolio/shots/grid-variants/v1-text-rail.html",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 2714
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 3682
+        }
+      },
+      "title": "v1 Text rail: Muscreators"
+    },
+    {
+      "n": "02",
+      "url": "file:///Users/vladimirus/Documents/Claude/Projects/portfolio/shots/grid-variants/v2-uniform-modules.html",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "02-desktop.png",
+          "full": "02-desktop-full.png",
+          "measure": "02-desktop.json",
+          "pageHeight": 3062
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "02-mobile.png",
+          "full": "02-mobile-full.png",
+          "measure": "02-mobile.json",
+          "pageHeight": 3798
+        }
+      },
+      "title": "v2 Uniform modules: Muscreators"
+    },
+    {
+      "n": "03",
+      "url": "file:///Users/vladimirus/Documents/Claude/Projects/portfolio/shots/grid-variants/v3-hierarchical.html",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "03-desktop.png",
+          "full": "03-desktop-full.png",
+          "measure": "03-desktop.json",
+          "pageHeight": 2215
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "03-mobile.png",
+          "full": "03-mobile-full.png",
+          "measure": "03-mobile.json",
+          "pageHeight": 3699
+        }
+      },
+      "title": "v3 Hierarchical: Muscreators"
+    },
+    {
+      "n": "04",
+      "url": "file:///Users/vladimirus/Documents/Claude/Projects/portfolio/shots/grid-variants/v4-aligned-rows.html",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "04-desktop.png",
+          "full": "04-desktop-full.png",
+          "measure": "04-desktop.json",
+          "pageHeight": 2487
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "04-mobile.png",
+          "full": "04-mobile-full.png",
+          "measure": "04-mobile.json",
+          "pageHeight": 3582
+        }
+      },
+      "title": "v4 Aligned rows: Muscreators"
+    },
+    {
+      "n": "05",
+      "url": "file:///Users/vladimirus/Documents/Claude/Projects/portfolio/shots/grid-variants/v5-zigzag.html",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "05-desktop.png",
+          "full": "05-desktop-full.png",
+          "measure": "05-desktop.json",
+          "pageHeight": 2740
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "05-mobile.png",
+          "full": "05-mobile-full.png",
+          "measure": "05-mobile.json",
+          "pageHeight": 3801
+        }
+      },
+      "title": "v5 Zigzag: Muscreators"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "date": "2026-11-28",
+  "built": "2026-11-27T22:40:58.034Z",
+  "pairs": [
+    {
+      "id": "p01",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.measure",
+      "context": "портфоліо",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "довжина рядка основного тексту",
+      "labels": {
+        "a": "46 символів",
+        "b": "72 символи"
+      },
+      "img": {
+        "a": "img/p01-a.jpg",
+        "b": "img/p01-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p02",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.measure",
+      "context": "e-commerce",
+      "twin": "g1",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "довжина рядка основного тексту",
+      "labels": {
+        "a": "46 символів",
+        "b": "72 символи"
+      },
+      "img": {
+        "a": "img/p02-a.jpg",
+        "b": "img/p02-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p03",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.card-padding",
+      "context": "e-commerce",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "внутрішній відступ картки",
+      "labels": {
+        "a": "12 px",
+        "b": "24 px"
+      },
+      "img": {
+        "a": "img/p03-a.jpg",
+        "b": "img/p03-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p04",
+      "part": "synthetic",
+      "topic": "Простір і сітка",
+      "dimension": "space.card-padding",
+      "context": "продукт / дашборд",
+      "twin": "g2",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "внутрішній відступ картки",
+      "labels": {
+        "a": "12 px",
+        "b": "24 px"
+      },
+      "img": {
+        "a": "img/p04-a.jpg",
+        "b": "img/p04-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p05",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "grid.alignment",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вирівнювання hero: ліво чи центр",
+      "labels": {
+        "a": "ліворуч",
+        "b": "по центру"
+      },
+      "img": {
+        "a": "img/p05-a.jpg",
+        "b": "img/p05-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p06",
+      "part": "synthetic",
+      "topic": "Композиція",
+      "dimension": "space.section-gap",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "відстань між секціями",
+      "labels": {
+        "a": "40 px",
+        "b": "96 px"
+      },
+      "img": {
+        "a": "img/p06-a.jpg",
+        "b": "img/p06-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p07",
+      "part": "synthetic",
+      "topic": "Ілюстрації й схеми",
+      "dimension": "illo.stroke-weight",
+      "context": "продукт / дашборд",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "товщина ліній схеми",
+      "labels": {
+        "a": "1 px",
+        "b": "2.5 px"
+      },
+      "img": {
+        "a": "img/p07-a.jpg",
+        "b": "img/p07-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p08",
+      "part": "synthetic",
+      "topic": "Типографіка",
+      "dimension": "type.number-style",
+      "context": "продукт / дашборд",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "цифри метрики: пропорційні чи табличні (моноширинні)",
+      "labels": {
+        "a": "пропорційні",
+        "b": "табличні"
+      },
+      "img": {
+        "a": "img/p08-a.jpg",
+        "b": "img/p08-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p09",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.title-measure",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "ширина заголовка кейса",
+      "labels": {
+        "a": "як зараз",
+        "b": "вужчий (16 символів)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p09-a.jpg",
+        "b": "img/p09-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p10",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.title-weight",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вага заголовка кейса",
+      "labels": {
+        "a": "як зараз",
+        "b": "легший (500)"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p10-a.jpg",
+        "b": "img/p10-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p11",
+      "part": "portfolio",
+      "topic": "Типографіка",
+      "dimension": "type.label-size",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "розмір дрібних підписів у рядках",
+      "labels": {
+        "a": "як зараз",
+        "b": "дрібніші підписи"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p11-a.jpg",
+        "b": "img/p11-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p12",
+      "part": "portfolio",
+      "topic": "Простір і сітка",
+      "dimension": "type.rows-value-weight",
+      "context": "портфоліо",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "вага значень у рядках",
+      "labels": {
+        "a": "як зараз",
+        "b": "важчі значення"
+      },
+      "source": {
+        "url": "https://volodya-portfolio.netlify.app/design/swiss-business-banking/"
+      },
+      "img": {
+        "a": "img/p12-a.jpg",
+        "b": "img/p12-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p13",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.docs-landing",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до входу в документацію",
+      "labels": {
+        "a": "Stripe Docs",
+        "b": "GitHub Docs"
+      },
+      "source": {
+        "a": "https://stripe.com/docs",
+        "b": "https://docs.github.com/"
+      },
+      "img": {
+        "a": "img/p13-a.jpg",
+        "b": "img/p13-b.jpg"
+      },
+      "left": "a"
+    },
+    {
+      "id": "p14",
+      "part": "reference",
+      "topic": "Типографіка",
+      "dimension": "type.article-index",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до списку статей",
+      "labels": {
+        "a": "NN/g",
+        "b": "Baymard"
+      },
+      "source": {
+        "a": "https://www.nngroup.com/articles/",
+        "b": "https://baymard.com/blog"
+      },
+      "img": {
+        "a": "img/p14-a.jpg",
+        "b": "img/p14-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p15",
+      "part": "reference",
+      "topic": "Простір і сітка",
+      "dimension": "space.landing",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до лендінгу інструмента",
+      "labels": {
+        "a": "Resend",
+        "b": "PostHog"
+      },
+      "source": {
+        "a": "https://resend.com/",
+        "b": "https://posthog.com/"
+      },
+      "img": {
+        "a": "img/p15-a.jpg",
+        "b": "img/p15-b.jpg"
+      },
+      "left": "b"
+    },
+    {
+      "id": "p16",
+      "part": "reference",
+      "topic": "Композиція",
+      "dimension": "comp.studio-site",
+      "context": "",
+      "twin": "",
+      "question": "Який варіант тобі ближчий?",
+      "diff": "два підходи до сайту студії",
+      "labels": {
+        "a": "Basic",
+        "b": "Pentagram"
+      },
+      "source": {
+        "a": "https://www.basicagency.com/",
+        "b": "https://www.pentagram.com/"
+      },
+      "img": {
+        "a": "img/p16-a.jpg",
+        "b": "img/p16-b.jpg"
+      },
+      "left": "b"
+    }
+  ]
+}

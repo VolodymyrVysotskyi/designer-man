@@ -1,0 +1,371 @@
+<title>Шаховий годинник — після правок за ревʼю</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Layout: аркуш дизайн-крити — смуги як у портфоліо; карта маркерів → «не так» з кропами → «так» → бали → усі перевірки */
+:root {
+  --ground: #FBFBF9; --surface: #F1F0EC; --line: #E4E2DB;
+  --text: #1B1B1F; --text2: #5B5B63; --ink: #1B1B1F; --on-ink: #FBFBF9;
+  --s1: #FBFBF9; --s2: #FBFBF9; --s3: #FBFBF9; --s4: #FBFBF9;
+  --mark: #C8232A; --on-mark: #FFFFFF;
+  --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: max(16px, 3vw);
+  --ease: cubic-bezier(.7, 0, .2, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #121214; --surface: #1B1B1F; --line: #2B2B31;
+    --text: #ECE9E4; --text2: #A3A0A8; --ink: #ECE9E4; --on-ink: #121214;
+    --s1: #121214; --s2: #121214; --s3: #121214; --s4: #121214;
+    --mark: #FF5A60; --on-mark: #121214;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #121214; --surface: #1B1B1F; --line: #2B2B31;
+  --text: #ECE9E4; --text2: #A3A0A8; --ink: #ECE9E4; --on-ink: #121214;
+  --s1: #121214; --s2: #121214; --s3: #121214; --s4: #121214;
+  --mark: #FF5A60; --on-mark: #121214;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wrap { padding-inline: var(--gutter); }
+.inner { max-width: 1200px; margin: 0 auto; }
+.label { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+.muted { color: var(--text2); }
+.stripe { padding-block: 64px; }
+.stripe + .stripe { border-top: 1px solid var(--line); }
+.display { margin: 0; font-weight: 700; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Hero */
+.hero { padding-block: 28px 56px; }
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: end; margin-top: 48px; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 56px); }
+.hero .lead { margin: 20px 0 0; font-size: 20px; font-weight: 450; letter-spacing: -.01em; line-height: 1.45; max-width: 52ch; text-wrap: pretty; color: var(--text); }
+.total { text-align: right; }
+.total b { display: block; font-size: clamp(80px, 11vw, 136px); font-weight: 700; letter-spacing: -.05em; line-height: .85; }
+.total span { display: block; margin-top: 10px; font-size: 13px; color: var(--text2); }
+.total .verdict { display: inline-block; margin-top: 14px; padding: 4px 12px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
+.total .verdict.block { color: var(--mark); }
+.btable th { text-align: left; font-size: 12px; color: var(--text2); font-weight: 600; padding: 8px 10px; }
+.btable td { vertical-align: top; }
+.total .th-line { margin-top: 12px; color: var(--text); font-size: 14px; } .total .th-line b { display: inline; font-size: inherit; letter-spacing: 0; line-height: inherit; }
+h3.sub { margin: 28px 0 8px; font-size: 18px; } h3.sub:first-of-type { margin-top: 0; }
+.st-intent { color: var(--text); }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 28px; font-size: 14px; font-weight: 600; }
+.tally i { font-style: normal; color: var(--text2); font-weight: 400; }
+
+/* Map */
+.map-sec { }
+.map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.map-head h2 { font-size: clamp(26px, 3vw, 36px); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--text2); }
+.seg button { min-height: 36px; padding: 0 14px; font-size: 13px; font-weight: 700; border-right: 1px solid var(--text2); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.boards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px; align-items: start; }
+.board { min-width: 0; }
+.board-cap { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--text2); }
+.frame { position: relative; overflow: hidden; max-height: 760px; background: var(--surface); border: 1px solid var(--line); }
+.frame.open { max-height: none; }
+.frame img { display: block; width: 100%; height: auto; }
+.frame:not(.open)::after { content: ""; position: absolute; inset: auto 0 0 0; height: 96px; background: linear-gradient(transparent, var(--ground)); pointer-events: none; }
+.pin { position: absolute; border: 2px solid var(--mark); border-radius: 2px; pointer-events: none; }
+.dot {
+  position: absolute; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px;
+  display: grid; place-items: center; background: var(--mark); color: var(--on-mark);
+  font-size: 12px; font-weight: 800; text-decoration: none; box-shadow: 0 0 0 2px var(--ground);
+}
+.dot:hover, .dot:focus-visible { transform: translate(-50%, -50%) scale(1.15); }
+.more-btn { margin-top: 10px; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+.offmap { margin-top: 12px; font-size: 13px; color: var(--text2); }
+
+/* Sections */
+.sec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+.sec-title h2 { font-size: clamp(26px, 3vw, 36px); }
+.sec-title .count { font-size: 15px; font-weight: 600; color: var(--text2); }
+
+.card { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px 48px; padding-block: 40px; border-top: 1px solid var(--line); align-items: start; scroll-margin-top: 16px; }
+.card:first-of-type { border-top: 0; }
+.crop { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); max-width: 100%; }
+.crop img { position: absolute; max-width: none; }
+.crop .pin { border-width: 2.5px; }
+.crop.ok .pin { border-color: var(--ink); border-style: dashed; }
+.crop-cap { margin-top: 8px; font-size: 12px; color: var(--text2); }
+.noimg { display: grid; place-items: center; min-height: 160px; background: var(--surface); color: var(--text2); font-size: 13px; padding: 16px; text-align: center; }
+.c-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.fnum { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; background: var(--mark); color: var(--on-mark); font-size: 13px; font-weight: 700; }
+.okmark { width: 32px; height: 32px; display: grid; place-items: center; border: 2px dashed var(--ink); font-weight: 800; }
+.sev { font-size: 12px; font-weight: 650; color: var(--text2); white-space: nowrap; }
+.sev-critical { color: var(--mark); }
+.sev-major { color: var(--text); }
+.sev-minor { color: var(--text2); }
+.sev-polish { color: var(--text2); }
+.cid { font-size: 13px; color: var(--text2); }
+.card h3 { margin: 14px 0 12px; font-size: clamp(20px, 2vw, 24px); font-weight: 650; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+.plain { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--text); max-width: 52ch; }
+.fixline { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--text2); max-width: 52ch; }
+.fixline b { color: var(--text); font-weight: 650; }
+.tech > summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--text2); min-height: 32px; display: inline-flex; align-items: center; }
+.tech[open] > summary { margin-bottom: 8px; }
+.tech .facts { font-size: 13px; padding-top: 4px; border-top: 1px solid var(--line); }
+.tech .facts dt { padding-top: 10px; }
+.tech .facts dd { padding-top: 8px; color: var(--text2); }
+.legend { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.legend li { border-top: 1px solid var(--line); }
+.legend a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.legend a:hover span:nth-child(2) { text-decoration: underline; }
+.legend .n { font-weight: 700; color: var(--mark); font-variant-numeric: tabular-nums; }
+.legend .s { font-size: 12px; color: var(--text2); white-space: nowrap; }
+.compact { margin-top: 8px; }
+.compact .card { padding-block: 28px; }
+.facts { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px 16px; font-size: 15px; line-height: 1.55; margin: 0; }
+.facts dt { font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); padding-top: 3px; }
+.facts dd { margin: 0; min-width: 0; }
+.facts code { font: 500 .88em var(--mono); background: var(--surface); padding: 1px 5px; overflow-wrap: anywhere; }
+.fix dd { font-weight: 600; }
+.rest > summary { cursor: pointer; padding: 20px 0; font-weight: 650; font-size: 16px; border-top: 1px solid var(--line); min-height: 44px; }
+.ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; margin-top: 28px; font-size: 14px; }
+.ctx div { min-width: 0; }
+.ctx b { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text2); margin-bottom: 4px; }
+
+/* Scores */
+.bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 64px; margin-top: 20px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px 12px; align-items: center; }
+.bar .name { font-size: 15px; font-weight: 600; }
+.bar .name small { font-size: 11px; font-weight: 650; letter-spacing: .08em; color: var(--text2); margin-left: 6px; }
+.bar .v { grid-row: span 2; text-align: right; font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+.track { height: 6px; background: var(--line); }
+.track span { display: block; height: 100%; background: var(--ink); }
+.bar.low .track span { background: var(--mark); }
+.bar.na { color: var(--text2); }
+.formula { margin-top: 28px; font-size: 13px; color: var(--text2); max-width: 80ch; }
+.checks { margin-top: 32px; }
+.checks > summary { cursor: pointer; font-weight: 650; padding: 12px 0; min-height: 44px; }
+.ctable-wrap { overflow-x: auto; }
+.ctable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ctable td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ctable td:first-child { width: 96px; white-space: nowrap; font-weight: 700; }
+.ctable .grp td { padding-top: 22px; color: var(--text2); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border-bottom: 0; }
+.st-fail { color: var(--mark); } .st-partial { color: var(--text); } .st-pass, .st-na { color: var(--text2); font-weight: 500; }
+.foot { padding-block: 32px 48px; font-size: 13px; color: var(--text2); }
+
+@media (max-width: 900px) {
+  .hero-main { grid-template-columns: minmax(0, 1fr); }
+  .total { text-align: left; order: -1; }
+  .boards { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .legend { grid-template-columns: minmax(0, 1fr); }
+  .bars { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 10px; }
+  .stripe { padding-block: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main id="app"></main>
+
+<script>
+const R = {"id": "2026-12-08-chess-clock-v2", "title": "Шаховий годинник — після правок за ревʼю", "date": "2026-12-08", "lang": "uk", "flow": [{"n": "01", "name": "Годинник", "url": "file:///tmp/claude-0/s/426885568108/scratchpad/chess-clock/index.html", "shots": {"desktop": "01-desktop.png", "desktop_full": "01-desktop-full.png", "mobile": "01-mobile.png", "mobile_full": "01-mobile-full.png"}}], "context": {"goal": "Два гравці за дошкою з одного погляду бачать, чий годинник іде і скільки лишилось; хід передають одним дотиком до свого боку", "audience": "Шахісти, бліц і рапід, гра за одним пристроєм", "platform": "desktop + mobile (телефон лежить між гравцями)", "design_system": null, "assumptions": ["Знімки зроблено в стані «готовий»; стан посеред партії знято окремо (01-desktop-running.png, 1440 px) і використано як доказ для chk-focus-01", "Свідоме рішення власника: скевоморфізм «під реальний світ» і барабанні лічильники замість стрілок (названо в запиті)", "Власник дозволив челенджити загальний вигляд, а не лише полірувати"]}, "summary": "Повторна перевірка після правок F1–F10. Активний бік тепер видно з відстані: працюючий барабан світлий, той, що чекає, — за затемненим склом. Плунжер натискається. Деталей на бік три замість п'яти. Пауза — окрема кругла кнопка 48–60 px. Прапорець піднімається в останні 10 с і падає в нуль, після нього з'являється «New game». Відкритим лишилось ремесло: відступи на контейнерних одиницях.", "strengths": [{"text": "Чий хід, видно через стіл: світле вікно проти затемненого.", "check": "chk-focus-01", "where": [{"screen": "01", "viewport": "desktop", "selector": "#t1", "box": {"x": 801, "y": 354, "w": 439, "h": 268}}]}, {"text": "Увесь бік разом із плунжером — одна ціль.", "check": "chk-group-02", "where": [{"screen": "01", "viewport": "desktop", "selector": "#f0", "box": {"x": 120, "y": 230, "w": 600, "h": 585}}]}, {"text": "Телефон: бік чорних повернутий до суперника, пауза в центрі.", "check": "chk-mob-03", "where": [{"screen": "01", "viewport": "mobile", "selector": "#f1", "box": {"x": 12, "y": 145, "w": 366, "h": 305}}]}], "findings": [{"id": "F1", "check": "chk-grid-02", "severity": "polish", "title": "Відступи на контейнерних одиницях поза шкалою", "where": [{"screen": "01", "viewport": "desktop", "selector": "#f0", "box": {"x": 120, "y": 230, "w": 600, "h": 585}}], "evidence": "measure: offFourPointScale — 6, 10, 14 px і дробові cq-значення (9.9, 16.76…); частина виправдана масштабом корпусу", "why": "Composition-008: шкала відступів; тут масштаб корпусу виправдовує частину значень.", "laws": ["composition-008"], "change": {"before": "6, 10, 14 px і дробові cq", "after": "кроки 4/8 px у шапці; cq лише всередині корпусу"}, "fix": {"text": "Шапку перевести на 8/12/16 px."}}], "outside_checklist": [], "checks": {"chk-focus-01": {"status": "pass", "evidence": "01-desktop-running.png: неактивне вікно затемнене на ~55 %, активне — повна яскравість; різниця видна з розмиттям"}, "chk-focus-02": {"status": "pass", "evidence": "Усі клавіші шапки одного світлого стилю; контроль часу з іконкою секундоміра"}, "chk-focus-03": {"status": "pass", "evidence": "Заголовок + два барабани + підказка «Black presses first…» — зрозуміло з першого екрана"}, "chk-focus-04": {"status": "pass", "evidence": "Барабани ~150 px → таблички 20 px → шапка 16–22 px; три явні рівні"}, "chk-focus-05": {"status": "pass", "evidence": "2 гарнітури: Barlow і Barlow Condensed"}, "chk-group-01": {"status": "pass", "evidence": "Табличка під своїм барабаном (gap ~6cqh), між боками — роздільник і половина корпусу"}, "chk-group-02": {"status": "pass", "evidence": "Плунжер — дочірній елемент кнопки боку; клік по ковпачку передає хід (перевірено: «move 2, running»)"}, "chk-group-03": {"status": "pass", "evidence": "На боці 3 деталі: барабан, табличка з ходом, прапорець; лампи прибрано"}, "chk-grid-01": {"status": "pass", "evidence": "Барабани й таблички по осі свого боку; шапка — по лівому полю 16 px"}, "chk-grid-02": {"status": "partial", "evidence": "measure: offFourPointScale — 6, 10, 14 px і дробові cq-значення (9.9, 16.76…); частина виправдана масштабом корпусу"}, "chk-grid-03": {"status": "pass", "evidence": "Корпус рахується від висоти під шапкою; порожнеча над плунжерами ~80 px, під корпусом ~85 px"}, "chk-grid-04": {"status": "pass", "evidence": "measure: over85cpl порожньо"}, "chk-cons-01": {"status": "intent", "evidence": "Плунжери, барабани й дерев'яний корпус замість звичних кнопок", "intent_reason": "Ефект: годинник впізнають як фізичний предмет, механіку плунжера розуміють без пояснень. Компенсація: увесь бік — одна велика ціль, підказка про клавіші й старт видима."}, "chk-cons-02": {"status": "pass", "evidence": "Чотири клавіші шапки однакові"}, "chk-cons-03": {"status": "na", "evidence": "Один екран без розділів"}, "chk-cog-01": {"status": "pass", "evidence": "14 пресетів згруповані за 4 категоріями (Bullet/Blitz/Rapid/Classical)"}, "chk-cog-02": {"status": "pass", "evidence": "За замовчуванням 5+3 — найпоширеніший онлайн-бліц; останній вибір запам'ятовується"}, "chk-cog-03": {"status": "pass", "evidence": "Час, хід, режим видно на екрані весь час"}, "chk-cog-04": {"status": "na", "evidence": "Навігації немає"}, "chk-cog-05": {"status": "pass", "evidence": "«Flag fell» з'являється на боці гравця, де він дивиться"}, "chk-int-01": {"status": "pass", "evidence": "Пауза — кругла хромована кнопка 60×60 у центрі корпусу"}, "chk-int-02": {"status": "pass", "evidence": "measure: smallerThan24 порожньо; найменша ціль #pp 30×55 (mobile)"}, "chk-int-03": {"status": "pass", "evidence": "Натискання: плунжер опускається, клацання, барабан прокручується < 300 мс"}, "chk-int-04": {"status": "pass", "evidence": "Поля діалогу приймають дробові хвилини й обрізають до меж 0.25–600 без помилок"}, "chk-int-05": {"status": "na", "evidence": "Немає багатокрокового процесу"}, "chk-copy-01": {"status": "pass", "evidence": "«Set clock», «Undo», «Reset», «Cancel» — дієслова"}, "chk-copy-02": {"status": "pass", "evidence": "Одна підказка в рядок"}, "chk-copy-03": {"status": "pass", "evidence": "Поля діалогу мають видимі <label>"}, "chk-a11y-01": {"status": "pass", "evidence": "measure: contrast.failingCount 0 з 9 (desktop), 0 з 7 (mobile)"}, "chk-a11y-02": {"status": "pass", "evidence": "Мало часу: червоні цифри + піднятий прапорець + десяті частки секунди"}, "chk-a11y-03": {"status": "pass", "evidence": "button:focus-visible — 3px outline #ffb347; Tab: шапка → пауза → White → Black"}, "chk-a11y-04": {"status": "pass", "evidence": "measure: overflowX false на 390; корпус масштабується через container units"}, "chk-mob-01": {"status": "pass", "evidence": "#pp 48×48 на 390; найменша ціль 44×44"}, "chk-mob-02": {"status": "pass", "evidence": "Hover-only функцій немає"}, "chk-mob-03": {"status": "pass", "evidence": "Портретна розкладка: два боки вертикально, бік чорних повернутий; overflowX false"}, "chk-mob-04": {"status": "pass", "evidence": "input type=number, inputmode decimal/numeric, 16 px"}, "chk-flow-01": {"status": "na", "evidence": "Один екран"}, "chk-flow-02": {"status": "na", "evidence": "Один екран"}, "chk-flow-03": {"status": "na", "evidence": "Один екран"}, "chk-flow-04": {"status": "na", "evidence": "Один екран"}, "chk-ds-01": {"status": "na", "evidence": "Дизайн-системи немає"}, "chk-ds-02": {"status": "na", "evidence": "Дизайн-системи немає"}, "chk-exp-01": {"status": "pass", "evidence": "Після прапорця на корпусі «New game» і «Black wins on time»; озвучується через aria-live"}, "chk-exp-02": {"status": "pass", "evidence": "Онбордингу немає; підказка в одному рядку"}}, "scores": {"overall": 100, "blocks": {"focus": 100, "group": 100, "grid": 100, "cons": 100, "cog": 100, "int": 100, "copy": 100, "a11y": null, "mob": 100, "flow": null, "ds": null, "exp": 100}, "thresholds": {"passed": 7, "total": 7, "failed": []}, "craft": 83, "counts": {"pass": 33, "intent": 1, "partial": 1, "fail": 0, "na": 9}, "verdict": {"decision": "approve", "reasons": []}, "intents": [{"check": "chk-cons-01", "reason": "Ефект: годинник впізнають як фізичний предмет, механіку плунжера розуміють без пояснень. Компенсація: увесь бік — одна велика ціль, підказка про клавіші й старт видима."}]}, "checklist": {"chk-focus-01": {"title": "Головну дію видно за 2 секунди", "block": "focus", "severity": "critical", "type": "евристика"}, "chk-focus-02": {"title": "Не більше однієї primary-дії на контекст", "block": "focus", "severity": "major", "type": "евристика"}, "chk-focus-03": {"title": "Призначення екрана зрозуміле з першого екрана", "block": "focus", "severity": "major", "type": "евристика"}, "chk-focus-04": {"title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»", "block": "focus", "severity": "major", "type": "евристика"}, "chk-focus-05": {"title": "Типографіка зібрана: мало гарнітур, читабельний текст", "block": "focus", "severity": "polish", "type": "ремесло"}, "chk-group-01": {"title": "Пов'язане стоїть разом, непов'язане — розділене", "block": "group", "severity": "major", "type": "евристика"}, "chk-group-02": {"title": "Схожість не обманює", "block": "group", "severity": "major", "type": "евристика"}, "chk-group-03": {"title": "Межі груп не надлишкові й не вкладені без потреби", "block": "group", "severity": "minor", "type": "евристика"}, "chk-grid-01": {"title": "Елементи вирівняні за спільними лініями", "block": "grid", "severity": "polish", "type": "ремесло"}, "chk-grid-02": {"title": "Відступи з обмеженої шкали", "block": "grid", "severity": "polish", "type": "ремесло"}, "chk-grid-03": {"title": "Простір працює, макет не перевантажений", "block": "grid", "severity": "minor", "type": "евристика"}, "chk-grid-04": {"title": "Довжина рядка придатна для читання", "block": "grid", "severity": "minor", "type": "евристика"}, "chk-cons-01": {"title": "Стандартні патерни там, де їх чекають", "block": "cons", "severity": "major", "type": "евристика"}, "chk-cons-02": {"title": "Однакові ролі — однаковий вигляд", "block": "cons", "severity": "minor", "type": "евристика"}, "chk-cons-03": {"title": "Користувач знає, де він", "block": "cons", "severity": "major", "type": "евристика"}, "chk-cog-01": {"title": "Кількість одночасних рівноцінних варіантів обмежена", "block": "cog", "severity": "major", "type": "евристика"}, "chk-cog-02": {"title": "Розумні значення за замовчуванням", "block": "cog", "severity": "minor", "type": "евристика"}, "chk-cog-03": {"title": "Не треба пам'ятати між кроками", "block": "cog", "severity": "major", "type": "евристика"}, "chk-cog-04": {"title": "Структура навігації відповідає моделі користувача", "block": "cog", "severity": "major", "type": "евристика"}, "chk-cog-05": {"title": "Важливе повідомлення там, куди дивляться", "block": "cog", "severity": "major", "type": "евристика"}, "chk-int-01": {"title": "Інтерактивне виглядає інтерактивним", "block": "int", "severity": "major", "type": "евристика"}, "chk-int-02": {"title": "Цілі достатнього розміру й на зручній відстані", "block": "int", "severity": "major", "type": "поріг"}, "chk-int-03": {"title": "Кожна дія дає миттєвий відгук", "block": "int", "severity": "major", "type": "евристика"}, "chk-int-04": {"title": "Введення прощає формат, помилки пояснюють, як виправити", "block": "int", "severity": "major", "type": "евристика"}, "chk-int-05": {"title": "Прогрес у багатокрокових процесах видно", "block": "int", "severity": "minor", "type": "евристика"}, "chk-copy-01": {"title": "Заголовки й кнопки кажуть, що буде", "block": "copy", "severity": "major", "type": "евристика"}, "chk-copy-02": {"title": "Текст сканується", "block": "copy", "severity": "minor", "type": "евристика"}, "chk-copy-03": {"title": "Підписи й інструкції там, де потрібні", "block": "copy", "severity": "major", "type": "евристика"}, "chk-a11y-01": {"title": "Контраст тексту і UI достатній", "block": "a11y", "severity": "critical", "type": "поріг"}, "chk-a11y-02": {"title": "Колір не єдиний носій сенсу", "block": "a11y", "severity": "major", "type": "поріг"}, "chk-a11y-03": {"title": "Фокус видно, порядок логічний", "block": "a11y", "severity": "major", "type": "поріг"}, "chk-a11y-04": {"title": "Макет витримує вузький екран і збільшення тексту", "block": "a11y", "severity": "major", "type": "поріг"}, "chk-mob-01": {"title": "Цілі для дотику зручного розміру", "block": "mob", "severity": "major", "type": "поріг"}, "chk-mob-02": {"title": "Ключові дії досяжні й не залежать від hover", "block": "mob", "severity": "major", "type": "поріг"}, "chk-mob-03": {"title": "Мобільний макет — не стиснутий десктоп", "block": "mob", "severity": "major", "type": "евристика"}, "chk-mob-04": {"title": "Поля введення зручні на телефоні", "block": "mob", "severity": "minor", "type": "евристика"}, "chk-flow-01": {"title": "Екрани флоу говорять однією мовою", "block": "flow", "severity": "major", "type": "евристика"}, "chk-flow-02": {"title": "Зрозуміло, де ти у флоу, і можна повернутись", "block": "flow", "severity": "major", "type": "евристика"}, "chk-flow-03": {"title": "Контекст переноситься між екранами", "block": "flow", "severity": "major", "type": "евристика"}, "chk-flow-04": {"title": "Немає зайвих кроків", "block": "flow", "severity": "minor", "type": "евристика"}, "chk-ds-01": {"title": "Значення беруться з дизайн-системи", "block": "ds", "severity": "minor", "type": "евристика"}, "chk-ds-02": {"title": "Компоненти використані за призначенням", "block": "ds", "severity": "minor", "type": "евристика"}, "chk-exp-01": {"title": "Фінал і моменти болю спроєктовані", "block": "exp", "severity": "minor", "type": "евристика"}, "chk-exp-02": {"title": "Онбординг не стоїть між користувачем і цінністю", "block": "exp", "severity": "minor", "type": "евристика"}}, "dims": {"01": {"desktop": {"w": 1440, "h": 900, "img": "01-desktop-full.png"}, "mobile": {"w": 390, "h": 844, "img": "01-mobile-full.png"}}}};
+const T = {
+  uk: { review: "Ревʼю", screen: "екран", screens: ["екран", "екрани", "екранів"], map: "Де проблеми", wrong: "Що не так", details: "Деталі", change: "Що змінити", overview: "Усі проблеми", context: "Контекст і припущення", right: "Що так",
+    scores: "Бали", checks: "Усі перевірки", where: "Де", evidence: "Доказ", why: "Чому", fix: "Як виправити", more: n => `Показати ще ${n} дрібніших`,
+    showAll: "Показати всю сторінку", collapse: "Згорнути", desktop: "Desktop 1440", mobile: "Mobile 390", total: "загальний бал зі 100",
+    nomap: "без місця на екрані", goal: "Мета", audience: "Аудиторія", platform: "Платформа", ds: "Дизайн-система", none: "немає", assumptions: "Припущення",
+    status: { pass: "✓ так", intent: "◇ свідомо", partial: "◐ частково", fail: "✕ ні", na: "— н/з" }, sev: { critical: "критично", major: "суттєво", minor: "дрібно", polish: "шліфування" },
+    blocks: { focus: "Фокус та ієрархія", group: "Групування", grid: "Сітка й простір", cons: "Консистентність", cog: "Когнітивне навантаження", int: "Взаємодія", copy: "Контент", a11y: "Доступність", mob: "Мобільний", flow: "Флоу", ds: "Дизайн-система", exp: "Емоція й фінал" },
+    formula: "Бали рахуються формулою, а не на око: вага перевірки — критично 10, суттєво 5, дрібно 2, шліфування 1; «ні» — повний штраф, «частково» — половина. Блок = 100 × (1 − штрафи / ваги). Блоки, позначені ×1.5, важать більше в загальному балі. Провалене критичне обмежує блок до 49, загальний — до 59. Пороги в бал не входять: їх рахують окремо «X з N», і будь-який непройдений дає Block. Ремесло має окремий бал. Свідоме порушення евристики («свідомо») — без штрафу.",
+    verdict: { approve: "Approve", block: "Block" }, verdictWhy: { approve: "немає провалених critical і major", block: "блокують:" },
+    table: "Було → стало", before: "Було", after: "Стало",
+    thresholds: "Пороги", thOf: (a, b) => `${a} з ${b}`, thNote: "без них частина людей не зможе користуватися; свідомо порушити не можна",
+    totalH: "бал евристик зі 100", craft: "Якість виконання", intents: "Свідомі порушення", intentNote: "евристики, порушені навмисно з прийнятою причиною — без штрафу",
+    types: { "поріг": "поріг", "евристика": "евристика", "ремесло": "ремесло" },
+    method: (n) => `Designer Man · design-review · ${n} перевірок · кожна знахідка спирається на перевірку й закон із бази знань` },
+  en: { review: "Review", screen: "screen", screens: ["screen", "screens", "screens"], map: "Where the problems are", wrong: "What's wrong", details: "Details", change: "What to change", overview: "All problems", context: "Context and assumptions", right: "What works",
+    scores: "Scores", checks: "All checks", where: "Where", evidence: "Evidence", why: "Why", fix: "How to fix", more: n => `Show ${n} smaller ones`,
+    showAll: "Show full page", collapse: "Collapse", desktop: "Desktop 1440", mobile: "Mobile 390", total: "overall score out of 100",
+    nomap: "not tied to a spot", goal: "Goal", audience: "Audience", platform: "Platform", ds: "Design system", none: "none", assumptions: "Assumptions",
+    status: { pass: "✓ pass", intent: "◇ deliberate", partial: "◐ partial", fail: "✕ fail", na: "— n/a" }, sev: { critical: "critical", major: "major", minor: "minor", polish: "polish" },
+    blocks: { focus: "Focus & hierarchy", group: "Grouping", grid: "Grid & space", cons: "Consistency", cog: "Cognitive load", int: "Interaction", copy: "Content", a11y: "Accessibility", mob: "Mobile", flow: "Flow", ds: "Design system", exp: "Emotion & finish" },
+    formula: "Scores come from a formula: check weight — critical 10, major 5, minor 2, polish 1; fail = full penalty, partial = half. Block = 100 × (1 − penalties / weights). Blocks marked ×1.5 weigh more overall. A failed critical caps the block at 49 and the total at 59. Thresholds are not in the score: they are counted separately as X of N, and any miss means Block. Craft has its own score. A deliberate departure from a heuristic carries no penalty.",
+    verdict: { approve: "Approve", block: "Block" }, verdictWhy: { approve: "no failed critical or major checks", block: "blocked by:" },
+    table: "Before → after", before: "Before", after: "After",
+    thresholds: "Thresholds", thOf: (a, b) => `${a} of ${b}`, thNote: "without them some people cannot use the interface; cannot be broken on purpose",
+    totalH: "heuristics score out of 100", craft: "Craft", intents: "Deliberate departures", intentNote: "heuristics broken on purpose with an accepted reason — no penalty",
+    types: { "поріг": "threshold", "евристика": "heuristic", "ремесло": "craft" },
+    method: (n) => `Designer Man · design-review · ${n} checks · every finding rests on a check and a law from the knowledge base` },
+}[R.lang === "en" ? "en" : "uk"];
+const PRIO = new Set(["focus", "group", "grid", "cons", "a11y"]);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const plural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; return `${n} ${a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many}`; };
+const dims = (screen, vp) => R.dims?.[screen]?.[vp];   // { w, h, img }
+
+/* Кроп з повного скриншота: картинка масштабується у відсотках, тож DPR не має значення */
+function crop(where, kind) {
+  const d = where && dims(where.screen, where.viewport), b = where?.box;
+  if (!d || !b) return `<div class="noimg">${T.nomap}</div>`;
+  const pad = where.viewport === "mobile" ? 20 : 48, minW = where.viewport === "mobile" ? 300 : 560, minH = 180;
+  const mobile = where.viewport === "mobile";
+  const cw = Math.min(Math.max(b.w + pad * 2, minW), d.w);
+  const ch = Math.min(Math.max(b.h + pad * 2, minH, cw * 0.32), d.h, cw * (mobile ? 1.25 : 0.62));
+  const cx = Math.min(Math.max(0, b.x + b.w / 2 - cw / 2), d.w - cw);
+  // Великий елемент не влазить — показуємо його верх, а не середину
+  const cy = Math.min(Math.max(0, b.h + pad * 2 > ch ? b.y - pad : b.y + b.h / 2 - ch / 2), Math.max(0, d.h - ch));
+  const pct = (v, of) => (v / of * 100).toFixed(3) + "%";
+  return `<div class="crop ${kind === "ok" ? "ok" : ""}" style="aspect-ratio:${cw.toFixed(0)}/${ch.toFixed(0)}">
+      <img src="${esc(d.img)}" alt="" loading="lazy" style="width:${pct(d.w, cw)};left:${pct(-cx, cw)};top:${pct(-cy, ch)}">
+      <span class="pin" style="left:${pct(b.x - cx, cw)};top:${pct(b.y - cy, ch)};width:${pct(b.w, cw)};height:${pct(b.h, ch)}"></span>
+    </div>
+    <div class="crop-cap">${T.screen} ${esc(where.screen)} · ${esc(where.viewport)}${where.selector ? ` · <code>${esc(where.selector)}</code>` : ""}</div>`;
+}
+
+function board(screen, vp) {
+  const d = dims(screen, vp);
+  if (!d) return "";
+  // Один пін на проблему в кожному вʼюпорті — перший елемент; решта видно в картці
+  const pins = (R.findings || []).flatMap((f, i) => { const w = (f.where || []).find(x => x.screen === screen && x.viewport === vp && x.box);
+    return w ? [{ n: f.id || "F" + (i + 1), b: w.box }] : []; });
+  const pct = (v, of) => (v / of * 100).toFixed(3) + "%";
+  return `<div class="board">
+    <div class="board-cap label"><span>${vp === "desktop" ? T.desktop : T.mobile}</span><span class="num">${pins.length}</span></div>
+    <div class="frame" id="fr-${screen}-${vp}">
+      <img src="${esc(d.img)}" alt="${T.screen} ${esc(screen)}, ${vp}" loading="lazy">
+      ${pins.map(p => `<span class="pin" style="left:${pct(p.b.x, d.w)};top:${pct(p.b.y, d.h)};width:${pct(p.b.w, d.w)};height:${pct(p.b.h, d.h)}"></span>
+        <a class="dot" href="#${esc(p.n)}" style="left:clamp(14px, ${pct(p.b.x, d.w)}, calc(100% - 14px));top:clamp(14px, ${pct(p.b.y, d.h)}, calc(100% - 14px))" aria-label="${esc(p.n)}">${esc(p.n.replace(/^F/, ""))}</a>`).join("")}
+    </div>
+    <button class="more-btn" data-frame="fr-${screen}-${vp}" aria-expanded="false">${T.showAll}</button>
+  </div>`;
+}
+
+function finding(f, i) {
+  const w = (f.where || [])[0];
+  const id = f.id || "F" + (i + 1);
+  return `<article class="card" id="${esc(id)}">
+    <div>${crop(w, "bad")}</div>
+    <div>
+      <div class="c-head"><span class="fnum">${esc(id.replace(/^F/, ""))}</span><span class="sev sev-${esc(f.severity)}">${T.sev[f.severity] || esc(f.severity)}</span></div>
+      <h3>${esc(f.title)}</h3>
+      ${(f.plain || f.why) ? `<p class="plain">${inl(f.plain || f.why)}</p>` : ""}
+      ${f.fix?.text ? `<p class="fixline"><b>${T.change}.</b> ${inl(f.fix.text)}</p>` : ""}
+      <details class="tech"><summary>${T.details}</summary>
+        <dl class="facts">
+          <dt>${T.where}</dt><dd>${(f.where || []).map(x => `${T.screen} ${esc(x.screen)} · ${esc(x.viewport)}${x.note ? " — " + esc(x.note) : ""}`).join("<br>") || T.nomap}</dd>
+          ${f.evidence ? `<dt>${T.evidence}</dt><dd>${inl(f.evidence)}</dd>` : ""}
+          ${f.plain && f.why ? `<dt>${T.why}</dt><dd>${inl(f.why)}${f.laws?.length ? ` <span class="muted">(${f.laws.map(esc).join(", ")})</span>` : ""}</dd>` : ""}
+          <dt>check</dt><dd>${esc(f.check)}${R.checklist?.[f.check] ? " · " + esc(R.checklist[f.check].title) : ""}</dd>
+        </dl>
+      </details>
+    </div>
+  </article>`;
+}
+
+function strength(s) {
+  return `<article class="card">
+    <div>${crop((s.where || [])[0], "ok")}</div>
+    <div>
+      <div class="c-head"><span class="okmark" aria-hidden="true">✓</span></div>
+      <h3>${esc(s.text)}</h3>
+      <details class="tech"><summary>${T.details}</summary><dl class="facts"><dt>check</dt><dd>${esc(s.check)}${R.checklist?.[s.check] ? " · " + esc(R.checklist[s.check].title) : ""}</dd>${s.evidence ? `<dt>${T.evidence}</dt><dd>${inl(s.evidence)}</dd>` : ""}</dl></details>
+    </div>
+  </article>`;
+}
+
+let curScreen = (R.flow || [])[0]?.n;
+function render() {
+  const sc = R.scores || {}, c = R.context || {}, flow = R.flow || [], fs = R.findings || [];
+  const isTop = f => f.severity === "critical" || f.severity === "major";
+  const top = fs.filter(isTop), rest = fs.filter(f => !isTop(f));
+  const nChecks = Object.keys(R.checklist || {}).length;
+  const unmapped = fs.filter(f => !(f.where || []).some(w => w.box)).length;
+  let last;
+  document.getElementById("app").innerHTML = `
+  <header class="hero wrap"><div class="inner">
+    <div class="hero-top label"><span>Designer Man · ${T.review}</span><span class="num">${esc(R.date)} · ${plural(flow.length, T.screens)}</span></div>
+    <div class="hero-main">
+      <div><h1 class="display">${esc(R.title)}</h1>${R.summary ? `<p class="lead">${esc(R.summary)}</p>` : ""}</div>
+      <div class="total num"><b>${sc.overall ?? "—"}</b><span>${sc.thresholds ? T.totalH : T.total}</span>${sc.thresholds ? `<span class="th-line"><b>${T.thresholds} ${T.thOf(sc.thresholds.passed, sc.thresholds.total)}</b>${sc.craft != null ? ` · ${T.craft} ${sc.craft}` : ""}</span>` : ""}${sc.verdict ? `<span class="verdict ${sc.verdict.decision}">${T.verdict[sc.verdict.decision]}</span><span>${T.verdictWhy[sc.verdict.decision]} ${sc.verdict.reasons.map(r => esc(r.check)).join(", ")}</span>` : ""}</div>
+    </div>
+    ${false ? `<div class="tally num"><span>${sc.counts.fail} <i>${T.status.fail.slice(2)}</i></span><span>${sc.counts.partial} <i>${T.status.partial.slice(2)}</i></span><span>${sc.counts.pass} <i>${T.status.pass.slice(2)}</i></span><span>${sc.counts.na} <i>${T.status.na.slice(2)}</i></span></div>` : ""}
+  </div></header>
+
+  <section class="map-sec stripe wrap" aria-label="${T.map}"><div class="inner">
+    <div class="map-head">
+      <h2 class="display">${T.map}</h2>
+      ${flow.length > 1 ? `<div class="seg" role="group" aria-label="${T.screen}">${flow.map(s => `<button data-screen="${esc(s.n)}" aria-pressed="${s.n === curScreen}">${esc(s.n)} · ${esc(s.name || "")}</button>`).join("")}</div>` : `<span class="muted">${esc(flow[0]?.name || "")}</span>`}
+    </div>
+    <div class="boards">${board(curScreen, "desktop")}${board(curScreen, "mobile")}</div>
+    ${unmapped ? `<p class="offmap">+ ${unmapped} ${T.nomap}</p>` : ""}
+    <ol class="legend">${fs.map((f, i) => { const id = f.id || "F" + (i + 1); return `<li><a href="#${esc(id)}"><span class="n">${esc(id.replace(/^F/, ""))}</span><span>${esc(f.title)}</span><span class="s">${T.sev[f.severity] || ""}</span></a></li>`; }).join("")}</ol>
+  </div></section>
+
+  <section class="stripe wrap" aria-label="${T.wrong}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.wrong}</h2><span class="count num">${fs.length}</span></div>
+    ${top.map(finding).join("")}
+    ${rest.length ? `<details class="rest"><summary>${T.more(rest.length)}</summary><div class="compact">${rest.map(f => finding(f, fs.indexOf(f))).join("")}</div></details>` : ""}
+  </div></section>
+
+  ${fs.some(f => f.change) ? `<section class="stripe wrap" aria-label="${T.table}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.table}</h2></div>
+    <div class="ctable-wrap"><table class="ctable btable"><thead><tr><th>#</th><th>${T.before}</th><th>${T.after}</th><th>${T.why}</th></tr></thead><tbody>
+      ${fs.map((f, i) => f.change ? `<tr><td class="num"><a href="#${esc(f.id || "F" + (i + 1))}">${esc(f.id || "F" + (i + 1))}</a></td><td>${inl(f.change.before)}</td><td>${inl(f.change.after)}</td><td class="muted">${inl(f.change.why || f.why || "")}</td></tr>` : "").join("")}
+    </tbody></table></div>
+  </div></section>` : ""}
+
+  ${(sc.intents || []).length ? `<section class="stripe wrap" aria-label="${T.intents}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.intents}</h2><span class="count num">${sc.intents.length}</span></div>
+    <p class="muted">${T.intentNote}</p>
+    <div class="ctable-wrap"><table class="ctable"><tbody>${sc.intents.map(x => `<tr><td class="st-intent">${T.status.intent}</td><td>${esc(R.checklist?.[x.check]?.title || x.check)}<br><span class="cid">${esc(x.check)}</span></td><td class="muted">${inl(x.reason)}</td></tr>`).join("")}</tbody></table></div>
+  </div></section>` : ""}
+
+  ${(R.strengths || []).length ? `<section class="stripe wrap" aria-label="${T.right}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.right}</h2></div>
+    ${R.strengths.map(strength).join("")}
+  </div></section>` : ""}
+
+  <section class="stripe wrap" aria-label="${T.scores}"><div class="inner">
+    <div class="sec-title"><h2 class="display">${T.scores}</h2></div>
+    ${sc.thresholds ? `<h3 class="sub">${T.thresholds} · ${T.thOf(sc.thresholds.passed, sc.thresholds.total)}</h3><p class="muted">${T.thNote}</p>
+    <div class="ctable-wrap"><table class="ctable"><tbody>${Object.entries(R.checklist || {}).filter(([, m]) => m.type === "поріг").map(([cid, m]) => { const r0 = R.checks?.[cid] || { status: "na" }, r = r0.status === "intent" ? { ...r0, status: "fail" } : r0;
+      return `<tr><td class="st-${r.status}">${T.status[r.status] || esc(r.status)}</td><td>${esc(m.title)}<br><span class="cid">${esc(cid)}</span></td><td class="muted">${inl(r.evidence || "")}</td></tr>`; }).join("")}</tbody></table></div>
+    <h3 class="sub">${T.totalH}</h3>` : ""}
+    <div class="bars">${Object.entries(T.blocks).filter(([b]) => !sc.thresholds || sc.blocks?.[b] != null).map(([b, name]) => { const v = sc.blocks?.[b];
+      return `<div class="bar ${v == null ? "na" : v < 50 ? "low" : ""}"><span class="name">${name}${PRIO.has(b) ? "<small>×1.5</small>" : ""}</span><span class="v num">${v ?? "—"}</span>
+        <span class="track" role="img" aria-label="${name}: ${v ?? "n/a"}"><span style="width:${v ?? 0}%"></span></span></div>`; }).join("")}</div>
+    ${sc.craft != null ? `<h3 class="sub">${T.craft}</h3><div class="bars"><div class="bar ${sc.craft < 50 ? "low" : ""}"><span class="name">${T.craft}</span><span class="v num">${sc.craft}</span><span class="track" role="img" aria-label="${T.craft}: ${sc.craft}"><span style="width:${sc.craft}%"></span></span></div></div>` : ""}
+    <details class="checks"><summary>${T.checks} · ${nChecks}</summary><p class="formula">${T.formula}</p><div class="ctable-wrap"><table class="ctable"><tbody>
+      ${Object.entries(R.checklist || {}).map(([cid, m]) => { const r = R.checks?.[cid] || { status: "na" };
+        const g = m.block !== last ? `<tr class="grp"><td colspan="3">${T.blocks[m.block] || m.block}</td></tr>` : ""; last = m.block;
+        return g + `<tr><td class="st-${r.status}">${T.status[r.status] || esc(r.status)}</td><td>${esc(m.title)}<br><span class="cid">${esc(cid)} · ${T.sev[r.severity || m.severity]}${m.type ? " · " + (T.types[m.type] || esc(m.type)) : ""}</span></td><td class="muted">${inl(r.evidence || "")}</td></tr>`; }).join("")}
+    </tbody></table></div></details>
+  </div></section>
+
+  <footer class="foot wrap"><div class="inner">
+    <details class="checks"><summary>${T.context}</summary><div class="ctx">
+      ${c.goal ? `<div><b>${T.goal}</b>${esc(c.goal)}</div>` : ""}${c.audience ? `<div><b>${T.audience}</b>${esc(c.audience)}</div>` : ""}
+      ${c.platform ? `<div><b>${T.platform}</b>${esc(c.platform)}</div>` : ""}<div><b>${T.ds}</b>${esc(c.design_system || T.none)}</div>
+      ${c.assumptions?.length ? `<div><b>${T.assumptions}</b>${c.assumptions.map(esc).join("<br>")}</div>` : ""}
+    </div></details>
+    <p>${T.method(nChecks)}</p></div></footer>`;
+}
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-screen]");
+  if (s) { curScreen = s.dataset.screen; render(); return; }
+  const m = e.target.closest("[data-frame]");
+  if (m) { const f = document.getElementById(m.dataset.frame), open = f.classList.toggle("open"); m.textContent = open ? T.collapse : T.showAll; m.setAttribute("aria-expanded", open); }
+});
+render();
+</script>

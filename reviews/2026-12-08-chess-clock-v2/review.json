@@ -1,0 +1,604 @@
+{
+  "id": "2026-12-08-chess-clock-v2",
+  "title": "Шаховий годинник — після правок за ревʼю",
+  "date": "2026-12-08",
+  "lang": "uk",
+  "flow": [
+    {
+      "n": "01",
+      "name": "Годинник",
+      "url": "file:///tmp/claude-0/s/426885568108/scratchpad/chess-clock/index.html",
+      "shots": {
+        "desktop": "01-desktop.png",
+        "desktop_full": "01-desktop-full.png",
+        "mobile": "01-mobile.png",
+        "mobile_full": "01-mobile-full.png"
+      }
+    }
+  ],
+  "context": {
+    "goal": "Два гравці за дошкою з одного погляду бачать, чий годинник іде і скільки лишилось; хід передають одним дотиком до свого боку",
+    "audience": "Шахісти, бліц і рапід, гра за одним пристроєм",
+    "platform": "desktop + mobile (телефон лежить між гравцями)",
+    "design_system": null,
+    "assumptions": [
+      "Знімки зроблено в стані «готовий»; стан посеред партії знято окремо (01-desktop-running.png, 1440 px) і використано як доказ для chk-focus-01",
+      "Свідоме рішення власника: скевоморфізм «під реальний світ» і барабанні лічильники замість стрілок (названо в запиті)",
+      "Власник дозволив челенджити загальний вигляд, а не лише полірувати"
+    ]
+  },
+  "summary": "Повторна перевірка після правок F1–F10. Активний бік тепер видно з відстані: працюючий барабан світлий, той, що чекає, — за затемненим склом. Плунжер натискається. Деталей на бік три замість п'яти. Пауза — окрема кругла кнопка 48–60 px. Прапорець піднімається в останні 10 с і падає в нуль, після нього з'являється «New game». Відкритим лишилось ремесло: відступи на контейнерних одиницях.",
+  "strengths": [
+    {
+      "text": "Чий хід, видно через стіл: світле вікно проти затемненого.",
+      "check": "chk-focus-01",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "#t1",
+          "box": {
+            "x": 801,
+            "y": 354,
+            "w": 439,
+            "h": 268
+          }
+        }
+      ]
+    },
+    {
+      "text": "Увесь бік разом із плунжером — одна ціль.",
+      "check": "chk-group-02",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "#f0",
+          "box": {
+            "x": 120,
+            "y": 230,
+            "w": 600,
+            "h": 585
+          }
+        }
+      ]
+    },
+    {
+      "text": "Телефон: бік чорних повернутий до суперника, пауза в центрі.",
+      "check": "chk-mob-03",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "mobile",
+          "selector": "#f1",
+          "box": {
+            "x": 12,
+            "y": 145,
+            "w": 366,
+            "h": 305
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "check": "chk-grid-02",
+      "severity": "polish",
+      "title": "Відступи на контейнерних одиницях поза шкалою",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "#f0",
+          "box": {
+            "x": 120,
+            "y": 230,
+            "w": 600,
+            "h": 585
+          }
+        }
+      ],
+      "evidence": "measure: offFourPointScale — 6, 10, 14 px і дробові cq-значення (9.9, 16.76…); частина виправдана масштабом корпусу",
+      "why": "Composition-008: шкала відступів; тут масштаб корпусу виправдовує частину значень.",
+      "laws": [
+        "composition-008"
+      ],
+      "change": {
+        "before": "6, 10, 14 px і дробові cq",
+        "after": "кроки 4/8 px у шапці; cq лише всередині корпусу"
+      },
+      "fix": {
+        "text": "Шапку перевести на 8/12/16 px."
+      }
+    }
+  ],
+  "outside_checklist": [],
+  "checks": {
+    "chk-focus-01": {
+      "status": "pass",
+      "evidence": "01-desktop-running.png: неактивне вікно затемнене на ~55 %, активне — повна яскравість; різниця видна з розмиттям"
+    },
+    "chk-focus-02": {
+      "status": "pass",
+      "evidence": "Усі клавіші шапки одного світлого стилю; контроль часу з іконкою секундоміра"
+    },
+    "chk-focus-03": {
+      "status": "pass",
+      "evidence": "Заголовок + два барабани + підказка «Black presses first…» — зрозуміло з першого екрана"
+    },
+    "chk-focus-04": {
+      "status": "pass",
+      "evidence": "Барабани ~150 px → таблички 20 px → шапка 16–22 px; три явні рівні"
+    },
+    "chk-focus-05": {
+      "status": "pass",
+      "evidence": "2 гарнітури: Barlow і Barlow Condensed"
+    },
+    "chk-group-01": {
+      "status": "pass",
+      "evidence": "Табличка під своїм барабаном (gap ~6cqh), між боками — роздільник і половина корпусу"
+    },
+    "chk-group-02": {
+      "status": "pass",
+      "evidence": "Плунжер — дочірній елемент кнопки боку; клік по ковпачку передає хід (перевірено: «move 2, running»)"
+    },
+    "chk-group-03": {
+      "status": "pass",
+      "evidence": "На боці 3 деталі: барабан, табличка з ходом, прапорець; лампи прибрано"
+    },
+    "chk-grid-01": {
+      "status": "pass",
+      "evidence": "Барабани й таблички по осі свого боку; шапка — по лівому полю 16 px"
+    },
+    "chk-grid-02": {
+      "status": "partial",
+      "evidence": "measure: offFourPointScale — 6, 10, 14 px і дробові cq-значення (9.9, 16.76…); частина виправдана масштабом корпусу"
+    },
+    "chk-grid-03": {
+      "status": "pass",
+      "evidence": "Корпус рахується від висоти під шапкою; порожнеча над плунжерами ~80 px, під корпусом ~85 px"
+    },
+    "chk-grid-04": {
+      "status": "pass",
+      "evidence": "measure: over85cpl порожньо"
+    },
+    "chk-cons-01": {
+      "status": "intent",
+      "evidence": "Плунжери, барабани й дерев'яний корпус замість звичних кнопок",
+      "intent_reason": "Ефект: годинник впізнають як фізичний предмет, механіку плунжера розуміють без пояснень. Компенсація: увесь бік — одна велика ціль, підказка про клавіші й старт видима."
+    },
+    "chk-cons-02": {
+      "status": "pass",
+      "evidence": "Чотири клавіші шапки однакові"
+    },
+    "chk-cons-03": {
+      "status": "na",
+      "evidence": "Один екран без розділів"
+    },
+    "chk-cog-01": {
+      "status": "pass",
+      "evidence": "14 пресетів згруповані за 4 категоріями (Bullet/Blitz/Rapid/Classical)"
+    },
+    "chk-cog-02": {
+      "status": "pass",
+      "evidence": "За замовчуванням 5+3 — найпоширеніший онлайн-бліц; останній вибір запам'ятовується"
+    },
+    "chk-cog-03": {
+      "status": "pass",
+      "evidence": "Час, хід, режим видно на екрані весь час"
+    },
+    "chk-cog-04": {
+      "status": "na",
+      "evidence": "Навігації немає"
+    },
+    "chk-cog-05": {
+      "status": "pass",
+      "evidence": "«Flag fell» з'являється на боці гравця, де він дивиться"
+    },
+    "chk-int-01": {
+      "status": "pass",
+      "evidence": "Пауза — кругла хромована кнопка 60×60 у центрі корпусу"
+    },
+    "chk-int-02": {
+      "status": "pass",
+      "evidence": "measure: smallerThan24 порожньо; найменша ціль #pp 30×55 (mobile)"
+    },
+    "chk-int-03": {
+      "status": "pass",
+      "evidence": "Натискання: плунжер опускається, клацання, барабан прокручується < 300 мс"
+    },
+    "chk-int-04": {
+      "status": "pass",
+      "evidence": "Поля діалогу приймають дробові хвилини й обрізають до меж 0.25–600 без помилок"
+    },
+    "chk-int-05": {
+      "status": "na",
+      "evidence": "Немає багатокрокового процесу"
+    },
+    "chk-copy-01": {
+      "status": "pass",
+      "evidence": "«Set clock», «Undo», «Reset», «Cancel» — дієслова"
+    },
+    "chk-copy-02": {
+      "status": "pass",
+      "evidence": "Одна підказка в рядок"
+    },
+    "chk-copy-03": {
+      "status": "pass",
+      "evidence": "Поля діалогу мають видимі <label>"
+    },
+    "chk-a11y-01": {
+      "status": "pass",
+      "evidence": "measure: contrast.failingCount 0 з 9 (desktop), 0 з 7 (mobile)"
+    },
+    "chk-a11y-02": {
+      "status": "pass",
+      "evidence": "Мало часу: червоні цифри + піднятий прапорець + десяті частки секунди"
+    },
+    "chk-a11y-03": {
+      "status": "pass",
+      "evidence": "button:focus-visible — 3px outline #ffb347; Tab: шапка → пауза → White → Black"
+    },
+    "chk-a11y-04": {
+      "status": "pass",
+      "evidence": "measure: overflowX false на 390; корпус масштабується через container units"
+    },
+    "chk-mob-01": {
+      "status": "pass",
+      "evidence": "#pp 48×48 на 390; найменша ціль 44×44"
+    },
+    "chk-mob-02": {
+      "status": "pass",
+      "evidence": "Hover-only функцій немає"
+    },
+    "chk-mob-03": {
+      "status": "pass",
+      "evidence": "Портретна розкладка: два боки вертикально, бік чорних повернутий; overflowX false"
+    },
+    "chk-mob-04": {
+      "status": "pass",
+      "evidence": "input type=number, inputmode decimal/numeric, 16 px"
+    },
+    "chk-flow-01": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-02": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-03": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-flow-04": {
+      "status": "na",
+      "evidence": "Один екран"
+    },
+    "chk-ds-01": {
+      "status": "na",
+      "evidence": "Дизайн-системи немає"
+    },
+    "chk-ds-02": {
+      "status": "na",
+      "evidence": "Дизайн-системи немає"
+    },
+    "chk-exp-01": {
+      "status": "pass",
+      "evidence": "Після прапорця на корпусі «New game» і «Black wins on time»; озвучується через aria-live"
+    },
+    "chk-exp-02": {
+      "status": "pass",
+      "evidence": "Онбордингу немає; підказка в одному рядку"
+    }
+  },
+  "scores": {
+    "overall": 100,
+    "blocks": {
+      "focus": 100,
+      "group": 100,
+      "grid": 100,
+      "cons": 100,
+      "cog": 100,
+      "int": 100,
+      "copy": 100,
+      "a11y": null,
+      "mob": 100,
+      "flow": null,
+      "ds": null,
+      "exp": 100
+    },
+    "thresholds": {
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    "craft": 83,
+    "counts": {
+      "pass": 33,
+      "intent": 1,
+      "partial": 1,
+      "fail": 0,
+      "na": 9
+    },
+    "verdict": {
+      "decision": "approve",
+      "reasons": []
+    },
+    "intents": [
+      {
+        "check": "chk-cons-01",
+        "reason": "Ефект: годинник впізнають як фізичний предмет, механіку плунжера розуміють без пояснень. Компенсація: увесь бік — одна велика ціль, підказка про клавіші й старт видима."
+      }
+    ]
+  },
+  "checklist": {
+    "chk-focus-01": {
+      "title": "Головну дію видно за 2 секунди",
+      "block": "focus",
+      "severity": "critical",
+      "type": "евристика"
+    },
+    "chk-focus-02": {
+      "title": "Не більше однієї primary-дії на контекст",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-03": {
+      "title": "Призначення екрана зрозуміле з першого екрана",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-04": {
+      "title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-05": {
+      "title": "Типографіка зібрана: мало гарнітур, читабельний текст",
+      "block": "focus",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-group-01": {
+      "title": "Пов'язане стоїть разом, непов'язане — розділене",
+      "block": "group",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-group-02": {
+      "title": "Схожість не обманює",
+      "block": "group",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-group-03": {
+      "title": "Межі груп не надлишкові й не вкладені без потреби",
+      "block": "group",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-grid-01": {
+      "title": "Елементи вирівняні за спільними лініями",
+      "block": "grid",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-grid-02": {
+      "title": "Відступи з обмеженої шкали",
+      "block": "grid",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-grid-03": {
+      "title": "Простір працює, макет не перевантажений",
+      "block": "grid",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-grid-04": {
+      "title": "Довжина рядка придатна для читання",
+      "block": "grid",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cons-01": {
+      "title": "Стандартні патерни там, де їх чекають",
+      "block": "cons",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cons-02": {
+      "title": "Однакові ролі — однаковий вигляд",
+      "block": "cons",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cons-03": {
+      "title": "Користувач знає, де він",
+      "block": "cons",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-01": {
+      "title": "Кількість одночасних рівноцінних варіантів обмежена",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-02": {
+      "title": "Розумні значення за замовчуванням",
+      "block": "cog",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cog-03": {
+      "title": "Не треба пам'ятати між кроками",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-04": {
+      "title": "Структура навігації відповідає моделі користувача",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-05": {
+      "title": "Важливе повідомлення там, куди дивляться",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-01": {
+      "title": "Інтерактивне виглядає інтерактивним",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-02": {
+      "title": "Цілі достатнього розміру й на зручній відстані",
+      "block": "int",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-int-03": {
+      "title": "Кожна дія дає миттєвий відгук",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-04": {
+      "title": "Введення прощає формат, помилки пояснюють, як виправити",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-05": {
+      "title": "Прогрес у багатокрокових процесах видно",
+      "block": "int",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-copy-01": {
+      "title": "Заголовки й кнопки кажуть, що буде",
+      "block": "copy",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-copy-02": {
+      "title": "Текст сканується",
+      "block": "copy",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-copy-03": {
+      "title": "Підписи й інструкції там, де потрібні",
+      "block": "copy",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-a11y-01": {
+      "title": "Контраст тексту і UI достатній",
+      "block": "a11y",
+      "severity": "critical",
+      "type": "поріг"
+    },
+    "chk-a11y-02": {
+      "title": "Колір не єдиний носій сенсу",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-a11y-03": {
+      "title": "Фокус видно, порядок логічний",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-a11y-04": {
+      "title": "Макет витримує вузький екран і збільшення тексту",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-01": {
+      "title": "Цілі для дотику зручного розміру",
+      "block": "mob",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-02": {
+      "title": "Ключові дії досяжні й не залежать від hover",
+      "block": "mob",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-03": {
+      "title": "Мобільний макет — не стиснутий десктоп",
+      "block": "mob",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-mob-04": {
+      "title": "Поля введення зручні на телефоні",
+      "block": "mob",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-flow-01": {
+      "title": "Екрани флоу говорять однією мовою",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-02": {
+      "title": "Зрозуміло, де ти у флоу, і можна повернутись",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-03": {
+      "title": "Контекст переноситься між екранами",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-04": {
+      "title": "Немає зайвих кроків",
+      "block": "flow",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-ds-01": {
+      "title": "Значення беруться з дизайн-системи",
+      "block": "ds",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-ds-02": {
+      "title": "Компоненти використані за призначенням",
+      "block": "ds",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-exp-01": {
+      "title": "Фінал і моменти болю спроєктовані",
+      "block": "exp",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-exp-02": {
+      "title": "Онбординг не стоїть між користувачем і цінністю",
+      "block": "exp",
+      "severity": "minor",
+      "type": "евристика"
+    }
+  },
+  "published_url": "https://claude.ai/artifact/5MoFD1CtLGweAXQK2Z2c7G"
+}

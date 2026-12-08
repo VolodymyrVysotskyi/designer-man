@@ -1,0 +1,90 @@
+{
+  "url": "http://127.0.0.1:4324/design/swiss-business-banking/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 73,
+      "14px": 20,
+      "129.6px": 1,
+      "24px": 14,
+      "17.92px": 14,
+      "32px": 60,
+      "80px": 10,
+      "40px": 13,
+      "28px": 63,
+      "64px": 6,
+      "56px": 1
+    },
+    "distinctSizes": 11,
+    "nearDuplicateSizes": [
+      "12/14"
+    ],
+    "weights": {
+      "400": 103,
+      "500": 60,
+      "600": 98,
+      "700": 14
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 275
+  },
+  "targets": {
+    "interactive": 40,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «New application»",
+    "button «Company»",
+    "button «1 Details»",
+    "button «Company»",
+    "button.act «Submit application»",
+    "button «Applications»",
+    "button «Reviewer»"
+  ],
+  "spacing": {
+    "values": {
+      "2": 10,
+      "4": 37,
+      "5": 8,
+      "6": 31,
+      "8": 57,
+      "10": 32,
+      "12": 80,
+      "16": 40,
+      "20": 25,
+      "24": 22,
+      "32": 8,
+      "40": 4,
+      "48": 2,
+      "56": 1,
+      "64": 1,
+      "72": 3,
+      "96": 2,
+      "216": 2
+    },
+    "offFourPointScale": [
+      "2px×10",
+      "5px×8",
+      "6px×31",
+      "10px×32"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 SWISS BUSINESS BANKING",
+    "H2 FRONT OFFICE · APPLICATION",
+    "H2 FRONT OFFICE · PROBLEM",
+    "H2 FRONT OFFICE · DECISION",
+    "H2 BACK OFFICE",
+    "H2 FRONT OFFICE ON MOBILE",
+    "H2 TRANSFERS",
+    "H2 ONE DESIGNER, BOTH SIDES"
+  ]
+}

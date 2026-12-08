@@ -1,0 +1,66 @@
+{
+  "url": "http://127.0.0.1:4324/research/testing-platform/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 16,
+      "14px": 3,
+      "129.6px": 1,
+      "24px": 2,
+      "17.92px": 13
+    },
+    "distinctSizes": 5,
+    "nearDuplicateSizes": [
+      "12/14"
+    ],
+    "weights": {
+      "400": 9,
+      "600": 25,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 35
+  },
+  "targets": {
+    "interactive": 11,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «Run sessions»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 10,
+      "8": 18,
+      "12": 20,
+      "16": 18,
+      "20": 20,
+      "24": 21,
+      "32": 1,
+      "40": 4,
+      "48": 2,
+      "56": 3,
+      "64": 1,
+      "72": 1,
+      "96": 1
+    },
+    "offFourPointScale": []
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 TESTING PLATFORM",
+    "H2 WHY",
+    "H2 HOW",
+    "H2 WHAT IT SHOWS",
+    "H2 ANALYSIS",
+    "H2 RESPONDENTS",
+    "H2 CHANGED"
+  ]
+}

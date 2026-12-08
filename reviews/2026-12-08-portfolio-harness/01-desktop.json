@@ -1,0 +1,63 @@
+{
+  "url": "http://127.0.0.1:4324/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "14px": 3,
+      "35.2494px": 1,
+      "126.9px": 2,
+      "155.504px": 1,
+      "24px": 1,
+      "17.92px": 11
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [],
+    "weights": {
+      "400": 6,
+      "600": 8,
+      "700": 5
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 19
+  },
+  "targets": {
+    "interactive": 13,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.ct «Contact →»"
+  ],
+  "spacing": {
+    "values": {
+      "7": 2,
+      "8": 7,
+      "16": 2,
+      "24": 3,
+      "40": 8,
+      "16.8": 2,
+      "23.6171": 2,
+      "20.547": 3,
+      "17.92": 5,
+      "28.8": 1
+    },
+    "offFourPointScale": [
+      "7px×2",
+      "16.8px×2",
+      "23.6171px×2",
+      "20.547px×3",
+      "17.92px×5",
+      "28.8px×1"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 Volodya: Builds products end to end: market, resea"
+  ]
+}

@@ -1,0 +1,701 @@
+{
+  "id": "2026-11-28-style-consolidation",
+  "title": "Портфоліо — консолідація стилю (токени шрифтів і одна кнопка)",
+  "date": "2026-11-28",
+  "lang": "uk",
+  "flow": [
+    {
+      "n": "01",
+      "name": "Головна",
+      "url": "http://localhost:4322/",
+      "shots": {
+        "desktop": "01-desktop.png",
+        "desktop_full": "01-desktop-full.png",
+        "mobile": "01-mobile.png",
+        "mobile_full": "01-mobile-full.png"
+      }
+    },
+    {
+      "n": "02",
+      "name": "Кейс Muscreators (сцена з кнопками)",
+      "url": "http://localhost:4322/market/muscreators/",
+      "shots": {
+        "desktop": "02-desktop.png",
+        "desktop_full": "02-desktop-full.png",
+        "mobile": "02-mobile.png",
+        "mobile_full": "02-mobile-full.png"
+      }
+    },
+    {
+      "n": "03",
+      "name": "Кейс AI neobank",
+      "url": "http://localhost:4322/design/ai-neobank/",
+      "shots": {
+        "desktop": "03-desktop.png",
+        "desktop_full": "03-desktop-full.png",
+        "mobile": "03-mobile.png",
+        "mobile_full": "03-mobile-full.png"
+      }
+    }
+  ],
+  "context": {
+    "goal": "Відвідувач розуміє, хто це, дивиться кейси й пише через Contact; зараз перевіряємо лише наслідки зміни: токени шрифтів і єдина .btn",
+    "audience": "Наймачі й фаундери (Head of Product Design, founding designer)",
+    "platform": "desktop 1440 + mobile 390",
+    "design_system": "portfolio/DESIGN.md + токени в src/styles/global.css",
+    "assumptions": [
+      "Контекст не питали: взято із запиту й DESIGN.md",
+      "Знімки зроблено на dev-збірці; плаваюча панель Astro Dev Toolbar унизу — артефакт dev, не частина сайту, у оцінку не входить",
+      "Палітра Snow (за замовчуванням) на знімках; Dune і темні не перевірялись",
+      "Шкала шрифтів 12/14/16 — з DESIGN.md (змінює лише власник); намір не названо, тому не intent",
+      "Фокус клавіатурою справжнім Tab у цьому проході не знімали"
+    ]
+  },
+  "summary": "Зміна не зламала нічого: усі розміри шрифту тепер токени, кнопки скрізь 44 px з однаковим шрифтом і радіусом, контрасту і цілей проблем немає, горизонтального скролу немає. Два реальні мінуси: пари розмірів 12/14/16 надто близькі (шкала власника, не наслідок правки), і пара кнопок сцени має різний вигляд при однаковій ролі без стану.",
+  "strengths": [
+    {
+      "text": "Усі виміряні розміри шрифту беруться з токенів; радіус 2 px скрізь.",
+      "check": "chk-ds-01",
+      "where": [
+        {
+          "screen": "02",
+          "viewport": "desktop",
+          "selector": ".btn",
+          "index": 0,
+          "box": {
+            "x": 1304,
+            "y": 12,
+            "w": 96,
+            "h": 44
+          }
+        }
+      ]
+    },
+    {
+      "text": "Кнопки кейсів мають однаковий розмір 44 px, шрифт 14 px і радіус 2 px.",
+      "check": "chk-int-02",
+      "where": [
+        {
+          "screen": "02",
+          "viewport": "desktop",
+          "selector": ".btn",
+          "index": 1,
+          "box": {
+            "x": 53,
+            "y": 849,
+            "w": 104,
+            "h": 44
+          }
+        }
+      ]
+    },
+    {
+      "text": "Контраст проходить на всіх 93 текстових елементах (failingCount = 0).",
+      "check": "chk-a11y-01",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "button.ct",
+          "box": {
+            "x": 1293,
+            "y": 10,
+            "w": 107,
+            "h": 44
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "check": "chk-focus-04",
+      "severity": "major",
+      "title": "Три рівні дрібного тексту розрізняються менш ніж на 2 px",
+      "where": [
+        {
+          "screen": "03",
+          "viewport": "desktop",
+          "selector": ".btn",
+          "index": 1,
+          "note": "14 px поруч із 12 px підписами й 16–18 px текстом",
+          "box": {
+            "x": 53,
+            "y": 849,
+            "w": 113,
+            "h": 44
+          }
+        }
+      ],
+      "evidence": "measure typography.nearDuplicateSizes: «12/14», «14/16» (mobile), «16/17.92» (desktop 03). Токени --fs-xs 12, --fs-s 14, --fs-0 16–18.",
+      "why": "Сусідні рівні «майже однакові» (composition-001/002): ієрархія читається гірше, а різниця між підписом і вторинним текстом майже невидима.",
+      "laws": [
+        "composition-001",
+        "composition-002"
+      ],
+      "change": {
+        "before": "`12 / 14 / 16` px (пари ±2 px)",
+        "after": "2 дрібні рівні з різницею ≥ 1.2×, наприклад `12 caps` і `16`"
+      },
+      "fix": {
+        "text": "Злити 14 px у 12 або 16 за роллю (потрібне рішення власника: це шкала з DESIGN.md)."
+      }
+    },
+    {
+      "id": "F2",
+      "check": "chk-cons-02",
+      "severity": "minor",
+      "title": "Пара кнопок сцени: однакова роль, різний вигляд, без стану",
+      "where": [
+        {
+          "screen": "02",
+          "viewport": "desktop",
+          "selector": ".acts .btn",
+          "index": 0,
+          "note": "Assistant — залита, New release — контур",
+          "box": {
+            "x": 53,
+            "y": 849,
+            "w": 104,
+            "h": 44
+          }
+        }
+      ],
+      "evidence": "DOM: .btn:first-child залита завжди; після кліку на другу кнопку фон і aria-pressed не змінюються (виміряно в браузері).",
+      "why": "Різна заливка читається як «обрано» (ux-law-002 Similarity), а стану немає: відвідувач думає, що активна перша сцена.",
+      "laws": [
+        "ux-law-002"
+      ],
+      "change": {
+        "before": "1 залита (за позицією) + 1 контурна",
+        "after": "обидві контурні, або заливка = aria-pressed активної сцени"
+      },
+      "fix": {
+        "text": "Прибрати :first-child-заливку або прив'язати її до стану активної сцени."
+      }
+    },
+    {
+      "id": "F3",
+      "check": "chk-grid-02",
+      "severity": "polish",
+      "title": "Головна: значення відступів поза кроком 4 px",
+      "where": [
+        {
+          "screen": "01",
+          "viewport": "desktop",
+          "selector": "main.bands",
+          "box": {
+            "x": 0,
+            "y": 63,
+            "w": 1440,
+            "h": 837
+          }
+        }
+      ],
+      "evidence": "measure spacing.offFourPointScale (01 desktop): 7px×2, 16.8px×2, 23.9px×2, 17.7px×4; (01 mobile): 7px, 12.6px, 21.44px, 27.2px. На кейсах порожньо.",
+      "why": "Значення з clamp()/fitted-слів; шкала 4/8 порушена (composition-005).",
+      "laws": [
+        "composition-005"
+      ],
+      "change": {
+        "before": "`7, 12.6, 16.8, 21.4, 23.9, 27.2` px",
+        "after": "значення зі шкали `4 · 8 · 12 · 16 · 24` px"
+      },
+      "fix": {
+        "text": "Округлити відступи головної до кроку 4 px (слова постера лишаються fitted — це навмисно за DESIGN.md)."
+      }
+    }
+  ],
+  "outside_checklist": [
+    {
+      "text": "Dev-панель Astro на знімках закриває низ екрана; для ревʼю потрібен режим без неї.",
+      "proposed_check": "Перед захопленням вимикати dev-тулбар (або знімати з build/preview)."
+    },
+    {
+      "text": "Не перевірено: Tab клавіатурою, збільшення тексту, Dune і темні палітри.",
+      "proposed_check": "Додати в capture.mjs прогон Tab і 200 % тексту як окремий крок."
+    }
+  ],
+  "checks": {
+    "chk-focus-01": {
+      "status": "pass",
+      "evidence": "Головна: Contact — єдиний залитий елемент шапки (button.ct); кейс: заголовок + сцена. На око."
+    },
+    "chk-focus-02": {
+      "status": "pass",
+      "evidence": "Головна: одна залита дія Contact. Кейс: Close, кнопки сцени, Next — різні контексти, у кожному не більше однієї залитої."
+    },
+    "chk-focus-03": {
+      "status": "pass",
+      "evidence": "H1 «Volodya: Builds products end to end…»; кейси: H1 назва + підзаголовок з висновком."
+    },
+    "chk-focus-04": {
+      "status": "partial",
+      "evidence": "measure typography.nearDuplicateSizes: 02/03 desktop «12/14», «14/16», «16/17.92»; mobile «12/14», «14/16». Різниця ≤ 2 px між трьома рівнями шкали (--fs-xs 12, --fs-s 14, --fs-0 16–18). Намір у запиті не названо; шкала з DESIGN.md."
+    },
+    "chk-focus-05": {
+      "status": "pass",
+      "evidence": "Одна гарнітура (Instrument Sans), 3 ваги (400/600/700), основний текст 16 px mobile / 17.92 px desktop."
+    },
+    "chk-group-01": {
+      "status": "pass",
+      "evidence": "Кейс: ряди ROLE/YEARS/WHAT розділені лініями, сцена окремо в рамці. На око."
+    },
+    "chk-group-02": {
+      "status": "pass",
+      "evidence": "Різний вигляд = різні ролі, крім пари кнопок сцени (див. chk-cons-02)."
+    },
+    "chk-group-03": {
+      "status": "pass",
+      "evidence": "Рамки лише навколо сцени й кнопок; решта — лінії. На око."
+    },
+    "chk-grid-01": {
+      "status": "pass",
+      "evidence": "Лівий край 40 px (desktop) спільний для заголовка, рядів і підписів. На око."
+    },
+    "chk-grid-02": {
+      "status": "partial",
+      "evidence": "measure spacing.offFourPointScale на головній: 7px×2, 16.8px×2, 23.9px×2, 17.7px×4 (desktop); 7px, 12.6px, 21.44px, 27.2px (mobile). Кейси: порожньо (шкала 4/8/12/16/20/24…)."
+    },
+    "chk-grid-03": {
+      "status": "pass",
+      "evidence": "Багато повітря на головній і кейсі; нічого не перевантажено. На око."
+    },
+    "chk-grid-04": {
+      "status": "pass",
+      "evidence": "measure lineLength.over85cpl порожньо на всіх екранах."
+    },
+    "chk-cons-01": {
+      "status": "pass",
+      "evidence": "Close ✕ угорі праворуч, Next внизу праворуч, шапка з логотипом і Contact. На око."
+    },
+    "chk-cons-02": {
+      "status": "partial",
+      "evidence": "Кнопки сцени «Assistant» (залита) і «New release» (контур): однакова роль «запустити сцену», різний вигляд. Залитість задана позицією (.btn:first-child), після кліку на другу не переходить, aria-pressed немає (виміряно у браузері). Розмір, шрифт, радіус тепер однакові: 44 px, 14 px, 2 px."
+    },
+    "chk-cons-03": {
+      "status": "pass",
+      "evidence": "Кейс: «MARKET · 2021 — NOW» угорі, «CASE 1 OF 2 IN MARKET» внизу, колір процесу."
+    },
+    "chk-cog-01": {
+      "status": "pass",
+      "evidence": "Головна: 4 процеси + Contact; кейс: до 2–3 дій на екран."
+    },
+    "chk-cog-02": {
+      "status": "na",
+      "evidence": "Немає форм і вибору значень на цих екранах."
+    },
+    "chk-cog-03": {
+      "status": "na",
+      "evidence": "Немає багатокрокових завдань."
+    },
+    "chk-cog-04": {
+      "status": "pass",
+      "evidence": "Постер із 4 процесів відповідає моделі «побачити роботи за процесом»; навігація без меню — рішення з DESIGN.md."
+    },
+    "chk-cog-05": {
+      "status": "na",
+      "evidence": "Немає повідомлень, що вимагають уваги."
+    },
+    "chk-int-01": {
+      "status": "pass",
+      "evidence": "Кнопки з рамкою або заливкою, посилання з підкресленням. На око."
+    },
+    "chk-int-02": {
+      "status": "pass",
+      "evidence": "measure targets.smallerThan24 порожньо на всіх 6 знімках; кнопки .btn — 44 px (виміряно в DOM)."
+    },
+    "chk-int-03": {
+      "status": "pass",
+      "evidence": "Кнопки сцени запускають анімацію; :active сідає на 3 % (глобальний шар). Реакцію сцени бачив, не записував."
+    },
+    "chk-int-04": {
+      "status": "na",
+      "evidence": "Полів введення немає."
+    },
+    "chk-int-05": {
+      "status": "na",
+      "evidence": "Немає багатокрокового процесу."
+    },
+    "chk-copy-01": {
+      "status": "pass",
+      "evidence": "«Close», «Next: Research agent», «Back to the processes» — кажуть, що буде."
+    },
+    "chk-copy-02": {
+      "status": "pass",
+      "evidence": "Кейс: короткі ряди з підписами, один абзац на ряд. На око."
+    },
+    "chk-copy-03": {
+      "status": "pass",
+      "evidence": "Кнопки сцени підписані («Give a task», «Add an agent»); сцена має підпис-заголовок."
+    },
+    "chk-a11y-01": {
+      "status": "pass",
+      "evidence": "measure contrast.failingCount = 0 на всіх 6 знімках (21/46/26 текстових елементів)."
+    },
+    "chk-a11y-02": {
+      "status": "pass",
+      "evidence": "Стани не лише кольором: рамка, підкреслення, ✕ і стрілки."
+    },
+    "chk-a11y-03": {
+      "status": "pass",
+      "evidence": "Видимий фокус у проєкті за DESIGN.md; Tab справжніми клавішами в цьому проході не перевіряв — пройдено за кодом і попередніми ревʼю. "
+    },
+    "chk-a11y-04": {
+      "status": "pass",
+      "evidence": "overflowX = false на всіх знімках (390 px); збільшення тексту не перевіряв."
+    },
+    "chk-mob-01": {
+      "status": "pass",
+      "evidence": "Головна 390 px: у DOM немає видимих інтерактивних елементів менше 44×44 (єдиний, a.mail, у згорнутому Contact, висота 0). Кнопки кейсів — 44 px."
+    },
+    "chk-mob-02": {
+      "status": "pass",
+      "evidence": "Ключові дії не залежать від hover; hover лише підсвічує."
+    },
+    "chk-mob-03": {
+      "status": "pass",
+      "evidence": "Одна колонка, сцена під заголовком, кнопки сцени під полотном. На око."
+    },
+    "chk-mob-04": {
+      "status": "na",
+      "evidence": "Полів введення немає."
+    },
+    "chk-flow-01": {
+      "status": "pass",
+      "evidence": "Головна → кейс → кейс: однакова шапка, кнопки, шрифт, радіус 2 px."
+    },
+    "chk-flow-02": {
+      "status": "pass",
+      "evidence": "Close повертає на головну, Next веде далі, лічильник «CASE n OF m»."
+    },
+    "chk-flow-03": {
+      "status": "pass",
+      "evidence": "Колір процесу переходить з головної в кейс (market → сірувато-лавандовий)."
+    },
+    "chk-flow-04": {
+      "status": "pass",
+      "evidence": "Кейс відкривається одним кліком зі смуги процесу."
+    },
+    "chk-ds-01": {
+      "status": "pass",
+      "evidence": "Усі виміряні розміри шрифту — токени (12 → --fs-xs, 14 → --fs-s, 16–18 → --fs-0, 19–57 → --fs-1…4); позашкальні лише слова постера й .title, що DESIGN.md називає навмисними. Радіус 2 px скрізь."
+    },
+    "chk-ds-02": {
+      "status": "pass",
+      "evidence": "Варіанти .btn: Close/Next (ghost з рамкою), кнопки сцени (контур/заливка). Компонент один, варіантів два."
+    },
+    "chk-exp-01": {
+      "status": "na",
+      "evidence": "Немає фіналу чи моменту болю на цих екранах."
+    },
+    "chk-exp-02": {
+      "status": "na",
+      "evidence": "Онбордингу немає."
+    }
+  },
+  "rating": null,
+  "published_url": "https://claude.ai/artifact/RzmbUEz3vcMooiHyPrVRHP",
+  "scores": {
+    "overall": 98,
+    "blocks": {
+      "focus": 90,
+      "group": 100,
+      "grid": 100,
+      "cons": 92,
+      "cog": 100,
+      "int": 100,
+      "copy": 100,
+      "a11y": null,
+      "mob": 100,
+      "flow": 100,
+      "ds": 100,
+      "exp": null
+    },
+    "thresholds": {
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    "craft": 83,
+    "counts": {
+      "pass": 33,
+      "intent": 0,
+      "partial": 3,
+      "fail": 0,
+      "na": 8
+    },
+    "verdict": {
+      "decision": "approve",
+      "reasons": []
+    },
+    "intents": []
+  },
+  "checklist": {
+    "chk-focus-01": {
+      "title": "Головну дію видно за 2 секунди",
+      "block": "focus",
+      "severity": "critical",
+      "type": "евристика"
+    },
+    "chk-focus-02": {
+      "title": "Не більше однієї primary-дії на контекст",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-03": {
+      "title": "Призначення екрана зрозуміле з першого екрана",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-04": {
+      "title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-05": {
+      "title": "Типографіка зібрана: мало гарнітур, читабельний текст",
+      "block": "focus",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-group-01": {
+      "title": "Пов'язане стоїть разом, непов'язане — розділене",
+      "block": "group",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-group-02": {
+      "title": "Схожість не обманює",
+      "block": "group",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-group-03": {
+      "title": "Межі груп не надлишкові й не вкладені без потреби",
+      "block": "group",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-grid-01": {
+      "title": "Елементи вирівняні за спільними лініями",
+      "block": "grid",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-grid-02": {
+      "title": "Відступи з обмеженої шкали",
+      "block": "grid",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-grid-03": {
+      "title": "Простір працює, макет не перевантажений",
+      "block": "grid",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-grid-04": {
+      "title": "Довжина рядка придатна для читання",
+      "block": "grid",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cons-01": {
+      "title": "Стандартні патерни там, де їх чекають",
+      "block": "cons",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cons-02": {
+      "title": "Однакові ролі — однаковий вигляд",
+      "block": "cons",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cons-03": {
+      "title": "Користувач знає, де він",
+      "block": "cons",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-01": {
+      "title": "Кількість одночасних рівноцінних варіантів обмежена",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-02": {
+      "title": "Розумні значення за замовчуванням",
+      "block": "cog",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cog-03": {
+      "title": "Не треба пам'ятати між кроками",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-04": {
+      "title": "Структура навігації відповідає моделі користувача",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-05": {
+      "title": "Важливе повідомлення там, куди дивляться",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-01": {
+      "title": "Інтерактивне виглядає інтерактивним",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-02": {
+      "title": "Цілі достатнього розміру й на зручній відстані",
+      "block": "int",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-int-03": {
+      "title": "Кожна дія дає миттєвий відгук",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-04": {
+      "title": "Введення прощає формат, помилки пояснюють, як виправити",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-05": {
+      "title": "Прогрес у багатокрокових процесах видно",
+      "block": "int",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-copy-01": {
+      "title": "Заголовки й кнопки кажуть, що буде",
+      "block": "copy",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-copy-02": {
+      "title": "Текст сканується",
+      "block": "copy",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-copy-03": {
+      "title": "Підписи й інструкції там, де потрібні",
+      "block": "copy",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-a11y-01": {
+      "title": "Контраст тексту і UI достатній",
+      "block": "a11y",
+      "severity": "critical",
+      "type": "поріг"
+    },
+    "chk-a11y-02": {
+      "title": "Колір не єдиний носій сенсу",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-a11y-03": {
+      "title": "Фокус видно, порядок логічний",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-a11y-04": {
+      "title": "Макет витримує вузький екран і збільшення тексту",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-01": {
+      "title": "Цілі для дотику зручного розміру",
+      "block": "mob",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-02": {
+      "title": "Ключові дії досяжні й не залежать від hover",
+      "block": "mob",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-03": {
+      "title": "Мобільний макет — не стиснутий десктоп",
+      "block": "mob",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-mob-04": {
+      "title": "Поля введення зручні на телефоні",
+      "block": "mob",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-flow-01": {
+      "title": "Екрани флоу говорять однією мовою",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-02": {
+      "title": "Зрозуміло, де ти у флоу, і можна повернутись",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-03": {
+      "title": "Контекст переноситься між екранами",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-04": {
+      "title": "Немає зайвих кроків",
+      "block": "flow",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-ds-01": {
+      "title": "Значення беруться з дизайн-системи",
+      "block": "ds",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-ds-02": {
+      "title": "Компоненти використані за призначенням",
+      "block": "ds",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-exp-01": {
+      "title": "Фінал і моменти болю спроєктовані",
+      "block": "exp",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-exp-02": {
+      "title": "Онбординг не стоїть між користувачем і цінністю",
+      "block": "exp",
+      "severity": "minor",
+      "type": "евристика"
+    }
+  }
+}

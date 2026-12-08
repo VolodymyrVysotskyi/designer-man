@@ -1,0 +1,61 @@
+{
+  "url": "http://localhost:4322/design/ai-neobank/",
+  "viewport": "1440×900",
+  "typography": {
+    "fontSizes": {
+      "12px": 11,
+      "14px": 4,
+      "129.6px": 1,
+      "24px": 1,
+      "16px": 1,
+      "17.92px": 8
+    },
+    "distinctSizes": 6,
+    "nearDuplicateSizes": [
+      "12/14",
+      "14/16",
+      "16/17.92"
+    ],
+    "weights": {
+      "400": 5,
+      "600": 20,
+      "700": 1
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 26
+  },
+  "targets": {
+    "interactive": 8,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [
+    "button.btn «Give a task»"
+  ],
+  "spacing": {
+    "values": {
+      "4": 5,
+      "8": 20,
+      "12": 4,
+      "16": 16,
+      "20": 18,
+      "24": 8,
+      "40": 4,
+      "48": 2,
+      "56": 2,
+      "64": 1,
+      "72": 1
+    },
+    "offFourPointScale": []
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 AI NEOBANK"
+  ]
+}

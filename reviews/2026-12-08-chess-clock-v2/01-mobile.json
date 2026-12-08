@@ -1,0 +1,79 @@
+{
+  "url": "file:///tmp/claude-0/s/426885568108/scratchpad/chess-clock/index.html",
+  "viewport": "390×844",
+  "typography": {
+    "fontSizes": {
+      "20px": 2,
+      "16px": 1,
+      "15.86px": 2,
+      "14px": 2,
+      "15px": 1
+    },
+    "distinctSizes": 5,
+    "nearDuplicateSizes": [
+      "14/15",
+      "15/15.86",
+      "15.86/16"
+    ],
+    "weights": {
+      "500": 2,
+      "600": 6
+    }
+  },
+  "contrast": {
+    "failing": [],
+    "failingCount": 0,
+    "textElements": 8
+  },
+  "targets": {
+    "interactive": 7,
+    "smallerThan24": [],
+    "smallCount": 0
+  },
+  "primaryCandidates": [],
+  "spacing": {
+    "values": {
+      "1": 2,
+      "4": 1,
+      "6": 12,
+      "8": 5,
+      "10": 4,
+      "11": 8,
+      "12": 8,
+      "16": 2,
+      "14.64": 4,
+      "21.96": 4,
+      "10.98": 4,
+      "12.81": 4,
+      "5.49": 4,
+      "5.0752": 2,
+      "14.274": 4,
+      "5.7096": 2,
+      "1.83": 8,
+      "1.098": 4
+    },
+    "offFourPointScale": [
+      "1px×2",
+      "6px×12",
+      "10px×4",
+      "11px×8",
+      "14.64px×4",
+      "21.96px×4",
+      "10.98px×4",
+      "12.81px×4",
+      "5.49px×4",
+      "5.0752px×2",
+      "14.274px×4",
+      "5.7096px×2",
+      "1.83px×8",
+      "1.098px×4"
+    ]
+  },
+  "lineLength": {
+    "over85cpl": []
+  },
+  "overflowX": false,
+  "headings": [
+    "H1 Chess clock"
+  ]
+}

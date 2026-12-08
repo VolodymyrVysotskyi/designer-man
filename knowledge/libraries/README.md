@@ -11,5 +11,25 @@
 - Перехресні записи: короткий запис у `knowledge/references/components.md` і в `frontender-man/knowledge/references/component-libraries.md` (реалізація, код, стек).
 - Принцип із доказами (a11y, рух) додаємо в `principles/` окремо з рівнем A/B і посилаємось на нього.
 
-## Бібліотеки в базі
-bencho, transitions-dev, hextaui, obsidianui, kobra, tailwind, shadcn. Список — файли цієї папки.
+## Що брати (індекс для `design-build`)
+Стиль — за фільтром `knowledge/references/README.md`. «watch» — знаємо, але не беремо за замовчуванням.
+
+| Бібліотека | Статус | Стиль | Що брати | Чого не брати |
+|---|---|---|---|---|
+| [bencho](bencho.md) | active | частково | одна фізична метафора на компонент, жест із межею й інерцією | Pro-код |
+| [transitions-dev](transitions-dev.md) | active | частково | переходи як рецепти з токенами й reduced-motion; оцінка руху | — |
+| [hextaui](hextaui.md) | active | частково | складні стани як частина компонента; рух, який можна перервати | Pro-блоки |
+| [shadcn](shadcn.md) | active | частково | відкритий код на семантичних токенах, композиція частин | стилі Luma / Sera без перевірки під профіль |
+| [tailwind](tailwind.md) | active | частково | токени в `@theme`, тема як окремий файл | — |
+| [reactbits](reactbits.md) | active | частково | кидок, нахил за швидкістю, пружини (Stack, CardSwap, Lanyard) | шейдерні фони, курсорні ефекти (184 з 223) |
+| [fancy](fancy.md) | active | частково | фізика тіл (Gravity), drag-elements | текст, що реагує на курсор |
+| [obsidianui](obsidianui.md) | watch | частково | окремі ефекти (перетягуваний рядок) | курсорні ефекти, декоративні демо |
+| [kobra](kobra.md) | watch | частково | повнота компонента: рух, звук, RTL, клавіатура | платний код |
+| [magicui](magicui.md) | watch | частково | схематичні: dotted-map, file-tree, grid-pattern | блиск, метеори, веселкові кнопки |
+| [aceternity](aceternity.md) | watch | ні | лише назви мікровзаємодій для порівняння | візуальний підхід, платний код |
+| [21st](21st.md) | watch | різний | пошук розвʼязків одного блока, оцінка поштучно | що завгодно без перевірки a11y |
+
+Motion (motion.dev) — бібліотека анімації, а не компонентів: її запис у `frontender-man/knowledge/references/github-motion.md` (ref-gh-002).
+
+## Звідки нові
+Нові бібліотеки шукаємо через `knowledge/sources/sources.md` (Curations Supply, тег Development). Беремо в базу, лише якщо є що взяти за фільтром стилю; доступність рахуємо в коді, якщо він відкритий.

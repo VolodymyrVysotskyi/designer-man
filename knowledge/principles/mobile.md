@@ -55,8 +55,8 @@ _Мобільний вебінтерфейс і нативні застосун�
 **Як перевірити.** Увімкнути найбільший системний розмір тексту і пройти ключовий сценарій.
 
 ### Клавіатура не заважає вводити
-- **id:** mobile-006 · **рівень:** B · **статус:** watch · **додано / перевірено:** 2026-11-05 / 2026-11-19 · **звірено:** ні
-- **джерела:** [MDN — inputmode](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode), [MDN — autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete)
+- **id:** mobile-006 · **рівень:** B · **статус:** watch · **додано / перевірено:** 2026-11-05 / 2026-12-08 · **звірено:** ні
+- **джерела:** [MDN — inputmode](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode), [MDN — autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete)
 
 **Правило.** Поле відкриває потрібну клавіатуру (email, телефон, цифри). Активне поле і кнопка «Далі» не ховаються під клавіатурою. Шрифт у полях на вебі ≥ 16 px, інакше iOS Safari збільшує сторінку при фокусі.
 
@@ -65,6 +65,8 @@ _Мобільний вебінтерфейс і нативні застосун�
 **Платформи.** Web: `type`, `inputmode`, `autocomplete`. iOS: keyboardType, textContentType. Android: inputType, autofillHints.
 
 **Як перевірити.** Пройти форму на телефоні: яка клавіатура в кожному полі і чи видно поле під час введення (chk-mob-04)?
+
+**Звірка 2026-12-08.** URL MDN оновлено на чинні (розділ Reference). MDN inputmode підтверджує значення none, text, decimal, numeric, tel, search, email, url і що атрибут підказує браузеру, яку віртуальну клавіатуру показати (валідності не забезпечує); MDN autocomplete — автозаповнення і токени email, tel, one-time-code. Не підтверджено авторитетним джерелом: поріг 16 px для автозбільшення в iOS Safari (лише блоги й issue-треди 2012–2023, документації WebKit/Apple не знайдено) і «поле й кнопка не ховаються під клавіатурою». Лишається watch, доки не знайдемо джерело B для цих двох пунктів або не винесемо їх у checks/candidates.
 
 ### У жестів є видима альтернатива
 - **id:** mobile-007 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-24 · **звірено:** так

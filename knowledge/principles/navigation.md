@@ -81,8 +81,8 @@ _Як користувач розуміє, де він, куди може піт
 **Як перевірити.** Чи бачить користувач поле пошуку без кліку на десктопі?
 
 ### «Назад» працює передбачувано
-- **id:** nav-008 · **рівень:** B · **статус:** watch · **додано / перевірено:** 2026-11-05 / 2026-11-21 · **звірено:** ні
-- **джерела:** [Android — Navigation principles](https://developer.android.com/guide/navigation/principles), [Apple HIG — Navigation and search](https://developer.apple.com/design/human-interface-guidelines/navigation-and-search)
+- **id:** nav-008 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-12-08 · **звірено:** так
+- **джерела:** [Android — Navigation principles](https://developer.android.com/guide/navigation/principles), [Apple HIG — Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets), [MDN — Working with the History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API)
 
 **Правило.** Системний «Назад» (жест iOS, кнопка або жест Android, кнопка браузера) повертає на попередній екран і не губить введене. Модалки закриваються жестом униз (iOS) або «Назад» (Android).
 
@@ -93,6 +93,8 @@ _Як користувач розуміє, де він, куди може піт
 **Як перевірити.** Пройти флоу і натиснути «Назад» на кожному кроці. Чи повертає туди, куди очікуєш, і чи збережено введене?
 
 **Звірка 2026-11-21.** Сторінка Android [Principles of navigation](https://developer.android.com/guide/navigation/principles) існує і підтверджує: стан навігації — стек, «Назад» знімає верхній пункт, Up і Back в межах застосунку збігаються, фіксований стартовий екран. НЕ підтверджує: «не губить введене» і «модалки закриваються жестом униз (iOS)». Посилання Apple HIG «Navigation and search» — лише сторінка-каталог (список Path controls, Search fields, Sidebars, Tab bars, Token fields), правил про «Назад» там немає; потрібна конкретна сторінка HIG. Правило підтверджене частково; watch.
+
+**Звірка 2026-12-08.** Замість сторінки-каталогу HIG «Navigation and search» — конкретна сторінка [HIG Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) (читано у браузері): підтримувати закриття аркуша вертикальним свайпом; якщо в аркуші є незбережені зміни, перед закриттям показати підтвердження (action sheet); Back в аркуші веде на попередній крок, а не закриває його. Це закриває «модалки — жестом униз (iOS)» і «не губить введене» (у формі «не губить без підтвердження»). Для вебу MDN «Working with the History API» підтверджує: History API існує для SPA, без нього кнопка «Назад» ламається; `pushState()` додає запис в історію, `popstate` спрацьовує при поверненні. Android — без змін (стек, Back знімає верхній пункт). Запис звірено, статус active.
 
 ### Логотип веде на головну
 - **id:** nav-009 · **рівень:** B · **статус:** watch · **додано / перевірено:** 2026-11-05 / 2026-11-21 · **звірено:** ні

@@ -42,8 +42,12 @@ open viewer/index.html    # відкрити
 knowledge/
   inbox/        сирі щоденні дайджести (нічого не видаляємо)
   principles/   курована база: одна тема — один файл
-  patterns/     конкретні UI-патерни (форми, онбординг, таблиці…)
+  patterns/     довідник UI-компонентів (60 з The Component Gallery), без A/B/C
+  libraries/    бібліотеки компонентів: підхід, патерни, рух, a11y; індекс «що брати»
+  references/   референси «натхнення» (сайти, кейси, бібліотеки), без A/B/C
+  checks/       атомарні перевірки для design-review
   sources/      перелік джерел і їх рівень довіри
+  taste.md      смак власника (пише тільки learn-taste)
 viewer/         HTML-вʼювер бази (build.py → index.html)
 agent/          майбутній агент: промпт, скіли, евали
 templates/      шаблони записів

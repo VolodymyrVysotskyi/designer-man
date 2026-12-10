@@ -6,9 +6,10 @@ description: Designer Man — збудувати або змінити блок 
 <!-- paths-anchor -->
 ## Де що лежить (скіл підключений глобально)
 Скіл запускається з будь-якої папки, тому відносні шляхи нижче рахуй **не від поточної папки**, а від коренів:
-- `DESIGNER_MAN` = `/Users/vladimirus/Documents/Claude/Projects/designer-man` (knowledge/, agent/, reviews/, capture.mjs, viewer/)
-- `FRONTENDER_MAN` = `/Users/vladimirus/Documents/Claude/Projects/frontender-man` (knowledge/, agent/skills/*/scan.sh, STANDARDS.md)
-- `PORTFOLIO` = `/Users/vladimirus/Documents/Claude/Projects/portfolio` (DESIGN.md, CONTENT.md, BACKLOG.md, src/, cases.json)
+- `DESIGNER_MAN` = корінь репозиторію designer-man (knowledge/, agent/, reviews/, capture.mjs, viewer/). Як знайти: справжній шлях теки цього скіла (`realpath`, бо `~/.claude/skills/<скіл>` — симлінк) без хвоста `agent/skills/<скіл>`.
+- `FRONTENDER_MAN` = `DESIGNER_MAN/../frontender-man` (knowledge/, agent/skills/*/scan.sh, STANDARDS.md)
+- `PORTFOLIO` = `DESIGNER_MAN/../portfolio` (DESIGN.md, CONTENT.md, BACKLOG.md, src/, cases.json)
+- `PRIVATE_REVIEWS` = `DESIGNER_MAN/../career-man/reviews/designer-man` — приватні ревʼю робіт власника (git-ignored у career-man; правило в `agent/skills/design-review/SKILL.md`, розділ «Куди писати ревʼю»)
 
 Шлях без префікса в цьому скілі — від `DESIGNER_MAN`. Шлях `../designer-man/…` чи `../frontender-man/…` — від відповідного кореня вище. Якщо потрібної папки немає серед доступних у сесії, спершу `request_directory`; не шукай бази в поточній папці й не вгадуй їх.
 
@@ -66,7 +67,7 @@ description: Designer Man — збудувати або змінити блок 
 
 ## 5. Ревʼю: сам, до відповіді користувачу
 0. Під час `capture.mjs` dev-сервер не перезапускай: знімок зламається (ERR_CONNECTION_REFUSED).
-1. `capture.mjs shots` на нових екранах: 1440 і 390; додатково 320 і Tab справжніми клавішами, якщо змінювався інтерактив (як у `full-review`).
+1. `capture.mjs shots` на нових екранах: 1440 і 390; додатково 320 і Tab справжніми клавішами, якщо змінювався інтерактив (як у `full-review`). Знімки й звіт — у `PRIVATE_REVIEWS/<YYYY-MM-DD>-<slug>/`, не в `reviews/`: ревʼю портфоліо й робіт власника належать career-man (правило «Куди писати ревʼю» в `design-review`).
 2. Прочитай усі скриншоти й виміри. Число з вимірів важить більше за враження.
 3. Пройди перевірки `review-core.md` і кандидати `cand-case-*` для цього блока. Знахідки — як у `design-review`: місце, доказ, було → стало.
 4. Правь і повтори вимір. Не кажи «готово», поки немає: нуль непройдених порогів на нових блоках, і кожен кадр має підпис.

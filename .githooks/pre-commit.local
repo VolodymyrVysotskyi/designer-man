@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""privacy-guard: не дати приватному потрапити в публічний репозиторій designer-man.
+
+Перевіряє текст файлів, доданих у коміт (картинки не читає: скріни перевіряй очима).
+Блокує:
+  - особисту пошту (gmail, icloud, ukr.net тощо);
+  - слова з .githooks/private-terms.txt (git-ignored: поточний роботодавець, імена, інше);
+  - назви й slug прихованих кейсів (hidden: true у ../portfolio/src/data/cases.json);
+  - адреси файлів із приватного career-man (profile/<файл>, cv-variants/);
+  - нові ревʼю в reviews/ з адресою localhost, 127.0.0.1 чи file:// (робота до публікації);
+  - будь-які файли в reviews/ з адресою портфоліо (ревʼю портфоліо належать career-man).
+Приватні ревʼю пишуться в ../career-man/reviews/designer-man (див. design-review, «Куди писати ревʼю»).
+Свідомо пропустити (лише після перевірки очима): DM_PRIVACY_OK=1 git commit …
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP = (".githooks/",)
+TEXT = {".md", ".json", ".jsonl", ".html", ".htm", ".txt", ".py", ".mjs", ".js", ".css", ".csv", ".yml", ".yaml", ".svg"}
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?:gmail|googlemail|icloud|me|yahoo|outlook|hotmail|proton|protonmail|ukr|i\.ua|meta\.ua)\.[A-Za-z.]+")
+CAREER = re.compile(r"file://\S*career-man|career-man/profile/\S+\.(?:html|md|pdf|json)|cv-variants/")
+LOCAL_URL = re.compile(r'"url":\s*"(?:https?://(?:localhost|127\.0\.0\.1|\[::1\])|file://)')
+GENERIC = {"plugins", "tools", "app", "bank"}
+PORTFOLIO_URL = re.compile(r"volodya-portfolio\.|/Projects/portfolio/")
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
+
+
+def terms() -> tuple[list[re.Pattern], list[str]]:
+    pats, notes = [], []
+    own = ROOT / ".githooks" / "private-terms.txt"
+    if own.exists():
+        for line in own.read_text(encoding="utf-8").splitlines():
+            t = line.strip()
+            if t and not t.startswith("#"):
+                pats.append(re.compile(rf"(?<![\w-]){re.escape(t)}(?![\w-])"))
+    else:
+        notes.append("немає .githooks/private-terms.txt (особисті слова не перевірено)")
+    cases = ROOT.parent / "portfolio" / "src" / "data" / "cases.json"
+    if cases.exists():
+        found: set[str] = set()
+
+        def walk(o):
+            if isinstance(o, dict):
+                if o.get("hidden") is True:
+                    for k in ("slug", "id", "title"):
+                        v = o.get(k)
+                        if isinstance(v, str):
+                            found.add(v)
+                        elif isinstance(v, dict):
+                            found.update(x for x in v.values() if isinstance(x, str))
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+
+        walk(json.loads(cases.read_text(encoding="utf-8")))
+        for t in sorted(found):
+            if t.lower() in GENERIC or len(t) < 3:
+                continue
+            pats.append(re.compile(rf"(?i)(?<![\w-]){re.escape(t)}(?![\w-])"))
+    else:
+        notes.append("немає ../portfolio (приховані кейси не перевірено)")
+    return pats, notes
+
+
+def main() -> int:
+    if os.environ.get("DM_PRIVACY_OK") == "1":
+        print("privacy-guard: пропущено (DM_PRIVACY_OK=1)")
+        return 0
+    changed = git("diff", "--cached", "--name-only", "--diff-filter=ACMR").split("\n")
+    added = set(git("diff", "--cached", "--name-only", "--diff-filter=A").split("\n"))
+    pats, notes = terms()
+    problems = []
+    for rel in filter(None, changed):
+        if rel.startswith(SKIP) or Path(rel).suffix.lower() not in TEXT:
+            continue
+        blob = subprocess.run(["git", "show", f":{rel}"], cwd=ROOT, capture_output=True).stdout.decode("utf-8", "replace")
+        hits = {m.group(0) for m in EMAIL.finditer(blob)} | {m.group(0) for m in CAREER.finditer(blob)}
+        for p in pats:
+            hits |= {m.group(0) for m in p.finditer(blob)}
+        if rel.startswith("reviews/") and rel in added and LOCAL_URL.search(blob):
+            hits.add("локальна адреса в новому ревʼю")
+        if rel.startswith("reviews/") and PORTFOLIO_URL.search(blob):
+            hits.add("ревʼю портфоліо (місце — career-man)")
+        if hits:
+            problems.append(f"  {rel}: {', '.join(sorted(hits)[:5])}")
+    for n in notes:
+        print(f"privacy-guard: увага — {n}")
+    if problems:
+        print("privacy-guard: у коміті приватне. Репозиторій публічний.")
+        print("\n".join(problems))
+        print("Ревʼю портфоліо й робіт власника — у ../career-man/reviews/designer-man; решту знеособ.")
+        print("Якщо це хибна тривога і скріни перевірено очима: DM_PRIVACY_OK=1 git commit …")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

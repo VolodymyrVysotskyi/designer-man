@@ -6,9 +6,10 @@ description: Designer Man design review of a web or mobile-web interface — a l
 <!-- paths-anchor -->
 ## Де що лежить (скіл підключений глобально)
 Скіл запускається з будь-якої папки, тому відносні шляхи нижче рахуй **не від поточної папки**, а від коренів:
-- `DESIGNER_MAN` = `/Users/vladimirus/Documents/Claude/Projects/designer-man` (knowledge/, agent/, reviews/, capture.mjs, viewer/)
-- `FRONTENDER_MAN` = `/Users/vladimirus/Documents/Claude/Projects/frontender-man` (knowledge/, agent/skills/*/scan.sh, STANDARDS.md)
-- `PORTFOLIO` = `/Users/vladimirus/Documents/Claude/Projects/portfolio` (DESIGN.md, CONTENT.md, BACKLOG.md, src/, cases.json)
+- `DESIGNER_MAN` = корінь репозиторію designer-man (knowledge/, agent/, reviews/, capture.mjs, viewer/). Як знайти: справжній шлях теки цього скіла (`realpath`, бо `~/.claude/skills/<скіл>` — симлінк) без хвоста `agent/skills/<скіл>`.
+- `FRONTENDER_MAN` = `DESIGNER_MAN/../frontender-man` (knowledge/, agent/skills/*/scan.sh, STANDARDS.md)
+- `PORTFOLIO` = `DESIGNER_MAN/../portfolio` (DESIGN.md, CONTENT.md, BACKLOG.md, src/, cases.json)
+- `PRIVATE_REVIEWS` = `DESIGNER_MAN/../career-man/reviews/designer-man` — приватні ревʼю робіт власника (git-ignored у career-man; правило в `agent/skills/design-review/SKILL.md`, розділ «Куди писати ревʼю»)
 
 Шлях без префікса в цьому скілі — від `DESIGNER_MAN`. Шлях `../designer-man/…` чи `../frontender-man/…` — від відповідного кореня вище. Якщо потрібної папки немає серед доступних у сесії, спершу `request_directory`; не шукай бази в поточній папці й не вгадуй їх.
 
@@ -36,12 +37,25 @@ description: Designer Man design review of a web or mobile-web interface — a l
 
 Чого не знаєш і не спитав — зафіксуй як припущення в `context.assumptions`.
 
+## 1а. Куди писати ревʼю: приватно чи публічно
+
+Репозиторій designer-man публічний, а портфоліо — відповідальність career-man. Тому теку ревʼю (`REVIEW_DIR`) обирай до захоплення:
+
+- **Приватно:** `REVIEW_DIR` = `PRIVATE_REVIEWS` (`../career-man/reviews/designer-man`, git-ignored у career-man). Сюди йде **будь-яке ревʼю портфоліо** (головна, кейси, зокрема публічні й приховані з `hidden: true` у `PORTFOLIO/src/data/cases.json`, лабораторії, варіанти сіток), CV і все з `career-man/profile/`, інші роботи власника, сторінки до публікації, будь-який `localhost`, `127.0.0.1` чи `file://`, а також сторінки, де видно пошту, телефон, поточного роботодавця, NDA-матеріали.
+- **Публічно:** `REVIEW_DIR` = `reviews` у designer-man. Лише публічні сторінки не власника (референси, чужі сайти), якщо на скрінах і в DOM-дампах немає нічого з переліку вище.
+- Сумніваєшся — приватно. Перенести в публічне можна потім (копія + перевірка очима), а витік з історії git так просто не прибереш.
+- Немає доступу до `../career-man` (інша машина, хмара) → `reviews/private/<id>/` (git-ignored у designer-man) і нагадай власнику перенести в `PRIVATE_REVIEWS`.
+
+Запобіжник: `.githooks/pre-commit.local` (privacy-guard) не дасть закомітити в `reviews/` файли з поштою, назвою поточного роботодавця, прихованими кейсами, адресами портфоліо чи локальними URL. Він ловить текст, а не скріни: очима перевіряєш ти.
+
+Нижче `REVIEW_DIR/<id>` — обрана тека.
+
 ## 2. Захоплення й виміри
 
 Флоу — це впорядкований список URL або локальних HTML-файлів:
 
 ```bash
-node agent/skills/design-review/capture.mjs shots --out reviews/<YYYY-MM-DD>-<slug> <екран1> <екран2> …
+node agent/skills/design-review/capture.mjs shots --out REVIEW_DIR/<YYYY-MM-DD>-<slug> <екран1> <екран2> …
 ```
 
 Для кожного екрана отримаєш desktop 1440 і mobile 390: перший екран, повну сторінку, `NN-<vp>.json` з вимірами (`measure.js`) і `capture.json`.
@@ -88,7 +102,7 @@ node agent/skills/design-review/capture.mjs shots --out reviews/<YYYY-MM-DD>-<sl
 
 Код (CSS/HTML) і скриншоти «до/після» — **тільки за запитом користувача** («дай код для F2», «покажи після для F1»). Для «після»:
 ```bash
-node agent/skills/design-review/capture.mjs fix --out reviews/<id> --name F1 --css /tmp/F1.css --selector "<css>" [--mobile] <екран>
+node agent/skills/design-review/capture.mjs fix --out REVIEW_DIR/<id> --name F1 --css /tmp/F1.css --selector "<css>" [--mobile] <екран>
 ```
 Подивись на результат (Read). Якщо «після» не стало краще, виправ CSS, а не текст знахідки. Додай `fix.code`, `before` і `after` у знахідку й перезбери вʼювер.
 
@@ -107,7 +121,7 @@ node agent/skills/design-review/capture.mjs fix --out reviews/<id> --name F1 --c
 
 **Вердикт поверх балів — Approve або Block.** Схвалення треба заробити. **Block**, якщо непройдений хоч один поріг (`fail` або `partial`) або хоч одна евристика серйозності critical чи major має `fail` (тобто порушена без прийнятого наміру). Ремесло не блокує. Інакше **Approve**. Бал показує, наскільки добре, а вердикт — чи можна випускати. Вердикт теж рахує скрипт (`scores.verdict`), тому його не можна пом'якшити словами. Змінити його можна тільки через серйозність перевірки з `severity_reason`.
 
-Бали рахує скрипт, а не ти: `python3 agent/skills/design-review/score.py reviews/<id>/review.json` запише `scores` у файл.
+Бали рахує скрипт, а не ти: `python3 agent/skills/design-review/score.py REVIEW_DIR/<id>/review.json` запише `scores` у файл.
 
 ## 6. Що так — 2–3 пункти
 
@@ -115,18 +129,18 @@ node agent/skills/design-review/capture.mjs fix --out reviews/<id> --name F1 --c
 
 ## 7. Звіт і посилання
 
-Запиши `reviews/<id>/review.json` за схемою з `agent/skills/design-review/report-schema.md`. Потім:
+Запиши `REVIEW_DIR/<id>/review.json` за схемою з `agent/skills/design-review/report-schema.md`. Потім:
 
 ```bash
-node agent/skills/design-review/capture.mjs boxes reviews/<id>/review.json   # координати для кропів і маркерів
-python3 agent/skills/design-review/score.py reviews/<id>/review.json
-python3 agent/skills/design-review/report.py reviews/<id>                     # report.html + report.artifact.html
-python3 viewer/build.py
+node agent/skills/design-review/capture.mjs boxes REVIEW_DIR/<id>/review.json   # координати для кропів і маркерів
+python3 agent/skills/design-review/score.py REVIEW_DIR/<id>/review.json
+python3 agent/skills/design-review/report.py REVIEW_DIR/<id>                     # report.html + report.artifact.html
+python3 viewer/build.py                                               # лише для публічного ревʼю: вʼювер читає reviews/ і йде в git
 ```
 
 `boxes` пише попередження для кожного селектора, який не знайшовся. Виправ селектор або задай `box` руками й запусти знову, поки попереджень не лишиться.
 
-**Публікація посиланням.** Опублікуй `reviews/<id>/report.artifact.html` через інструмент Artifact. Файли картинок `report.py` виводить готовою мапою для параметра `files`. Перший раз передай `icon: "review"` і `description` одним реченням. URL запиши в `review.json → published_url`. При повторному ревʼю того самого id публікуй з цим `url`, щоб посилання не змінилось. Artifact приватний, доки користувач сам ним не поділиться.
+**Публікація посиланням.** Опублікуй `REVIEW_DIR/<id>/report.artifact.html` через інструмент Artifact. Файли картинок `report.py` виводить готовою мапою для параметра `files`. Перший раз передай `icon: "review"` і `description` одним реченням. URL запиши в `review.json → published_url`. При повторному ревʼю того самого id публікуй з цим `url`, щоб посилання не змінилось. Artifact приватний, доки користувач сам ним не поділиться.
 
 У чаті дай коротко: **вердикт** (Approve / Block і id перевірок, що блокують), пороги «X з N», бал евристик, якість виконання, свідомі порушення (якщо є, одним рядком кожне), що так (1–2 рядки), таблицю топ-знахідок і посилання. Таблиця — справжня markdown-таблиця, а не список:
 
@@ -136,6 +150,6 @@ python3 viewer/build.py
 
 ## 8. Оцінка звіту
 
-Попроси користувача оцінити звіт інтерактивною формою: оцінка 1–5, що було зайве, чого бракувало. Запиши відповідь у `review.json → rating` і рядком у `agent/evals/ratings.md`. Якщо в коментарі є системне зауваження (неправильний поріг, зайва чи відсутня перевірка), запропонуй зміну в `review-core.md` окремим брифом.
+Попроси користувача оцінити звіт інтерактивною формою: оцінка 1–5, що було зайве, чого бракувало. Запиши відповідь у `review.json → rating` і рядком у `agent/evals/ratings.md`. Для приватного ревʼю оцінка йде не сюди, а в `PRIVATE_REVIEWS/ratings.md` (та сама таблиця). Системне зауваження до методики (поріг, перевірка) можна перенести в `ratings.md` знеособлено: без портфоліо, кейсів, роботодавця. Якщо в коментарі є системне зауваження (неправильний поріг, зайва чи відсутня перевірка), запропонуй зміну в `review-core.md` окремим брифом.
 
-Комітиш за правилами репозиторію (CLAUDE.md): після оцінки — `review: <id>`, і push.
+Комітиш за правилами репозиторію (CLAUDE.md): після оцінки — `review: <id>`, і push. Приватне ревʼю в designer-man не комітиться.

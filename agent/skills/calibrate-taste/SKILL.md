@@ -6,9 +6,10 @@ description: Designer Man — калібрування смаку власник
 <!-- paths-anchor -->
 ## Де що лежить (скіл підключений глобально)
 Скіл запускається з будь-якої папки, тому відносні шляхи нижче рахуй **не від поточної папки**, а від коренів:
-- `DESIGNER_MAN` = `/Users/vladimirus/Documents/Claude/Projects/designer-man` (knowledge/, agent/, reviews/, capture.mjs, viewer/)
-- `FRONTENDER_MAN` = `/Users/vladimirus/Documents/Claude/Projects/frontender-man` (knowledge/, agent/skills/*/scan.sh, STANDARDS.md)
-- `PORTFOLIO` = `/Users/vladimirus/Documents/Claude/Projects/portfolio` (DESIGN.md, CONTENT.md, BACKLOG.md, src/, cases.json)
+- `DESIGNER_MAN` = корінь репозиторію designer-man (knowledge/, agent/, reviews/, capture.mjs, viewer/). Як знайти: справжній шлях теки цього скіла (`realpath`, бо `~/.claude/skills/<скіл>` — симлінк) без хвоста `agent/skills/<скіл>`.
+- `FRONTENDER_MAN` = `DESIGNER_MAN/../frontender-man` (knowledge/, agent/skills/*/scan.sh, STANDARDS.md)
+- `PORTFOLIO` = `DESIGNER_MAN/../portfolio` (DESIGN.md, CONTENT.md, BACKLOG.md, src/, cases.json)
+- `PRIVATE_REVIEWS` = `DESIGNER_MAN/../career-man/reviews/designer-man` — приватні ревʼю робіт власника (git-ignored у career-man; правило в `agent/skills/design-review/SKILL.md`, розділ «Куди писати ревʼю»)
 
 Шлях без префікса в цьому скілі — від `DESIGNER_MAN`. Шлях `../designer-man/…` чи `../frontender-man/…` — від відповідного кореня вище. Якщо потрібної папки немає серед доступних у сесії, спершу `request_directory`; не шукай бази в поточній папці й не вгадуй їх.
 

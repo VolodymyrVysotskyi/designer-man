@@ -5,3 +5,7 @@ dist/
 # Калібрування смаку: картинки й зібрана сторінка відтворюються з spec.json
 agent/evals/taste-calibration/*/img/
 agent/evals/taste-calibration/*/index.html
+# Приватне: ревʼю робіт власника живуть у ../career-man/reviews/designer-man;
+# reviews/private/ — тимчасове місце, якщо career-man недоступний. Слова для privacy-guard.
+reviews/private/
+.githooks/private-terms.txt

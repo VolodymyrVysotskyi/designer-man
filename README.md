@@ -1,60 +1,60 @@
 # Designer Man
 
-Незалежний дизайн-агент-експерт, який росте з живої бази знань.
+An independent design expert agent that grows from a living knowledge base.
 
-**Ідея:** щодня збираємо свіжі знання про дизайн → відбираємо найкращі практики → перетворюємо їх на правила, патерни й чеклісти → з них збираємо агента, який вміє критикувати, радити й проєктувати.
+**Idea:** every day we collect fresh knowledge about design → select the best practices → turn them into rules, patterns and checklists → build an agent from them that can critique, advise and design.
 
-## Як це працює
+## How it works
 
 ```
-джерела ──► knowledge/inbox/  ──►  knowledge/principles/  ──►  agent/
- (щодня)    сирі нотатки дня       відібрані практики          системний промпт,
-            /daily-digest          /curate (щотижня)           скіли, евали
+sources ──► knowledge/inbox/  ──►  knowledge/principles/  ──►  agent/
+ (daily)    raw daily notes        curated practices           system prompt,
+            /daily-digest          /curate (weekly)            skills, evals
 ```
 
-| Етап | Що | Де | Команда |
+| Stage | What | Where | Command |
 |---|---|---|---|
-| 1. Збір | Новини, статті, дослідження, релізи | `knowledge/inbox/YYYY-MM-DD.md` | `/daily-digest` |
-| 2. Відбір | Оцінка, дедуплікація, злиття в принципи | `knowledge/principles/*.md` | `/curate` |
-| 3. Актуалізація | Застарілі практики позначаються `deprecated` | у самих файлах | `/curate` |
-| 4. Агент | Промпт і скіли генеруються з принципів | `agent/` | — (фаза 2) |
+| 1. Collect | News, articles, research, releases | `knowledge/inbox/YYYY-MM-DD.md` | `/daily-digest` |
+| 2. Curate | Scoring, deduplication, merging into principles | `knowledge/principles/*.md` | `/curate` |
+| 3. Keep current | Outdated practices are marked `deprecated` | in the files themselves | `/curate` |
+| 4. Agent | Prompt and skills are generated from the principles | `agent/` | — (phase 2) |
 
-## Вʼювер
+## Viewer
 
-Зручний переглядач бази в стилі портфоліо: пошук (`/`), фільтри за рівнем і статусом, посилання на кожну практику, світла й темна тема.
+A portfolio-style browser for the knowledge base: search (`/`), filters by level and status, a link to every practice, light and dark themes.
 
 ```bash
-python3 viewer/build.py   # перезібрати після змін у knowledge/
-open viewer/index.html    # відкрити
+python3 viewer/build.py   # rebuild after changes in knowledge/
+open viewer/index.html    # open
 ```
 
-Рутина перезбирає вʼювер автоматично після кожного дайджесту.
+The routine rebuilds the viewer automatically after every digest.
 
-Публічна версія (база знань без ревʼю): **https://designer-man-rouge.vercel.app**. Оновлюється вручну:
+Public version (the knowledge base without reviews): **https://designer-man-rouge.vercel.app**. Updated manually:
 
 ```bash
 ./deploy.sh
 ```
 
-## Структура
+## Structure
 
 ```
 knowledge/
-  inbox/        сирі щоденні дайджести (нічого не видаляємо)
-  principles/   курована база: одна тема — один файл
-  patterns/     конкретні UI-патерни (форми, онбординг, таблиці…)
-  sources/      перелік джерел і їх рівень довіри
-viewer/         HTML-вʼювер бази (build.py → index.html)
-agent/          майбутній агент: промпт, скіли, евали
-templates/      шаблони записів
-ROADMAP.md      план робіт
+  inbox/        raw daily digests (nothing is deleted)
+  principles/   curated base: one topic per file
+  patterns/     specific UI patterns (forms, onboarding, tables…)
+  sources/      list of sources and how much we trust them
+viewer/         HTML viewer for the base (build.py → index.html)
+agent/          the agent: prompt, skills, evals
+templates/      entry templates
+ROADMAP.md      work plan
 ```
 
-## Правила якості
+## Quality rules
 
-Кожна практика має **рівень доказовості**:
-- **A** — дослідження / дані (NN/g, Baymard, академічні роботи, A/B з цифрами)
-- **B** — консенсус індустрії (WCAG, Material, HIG, кілька незалежних авторитетних джерел)
-- **C** — думка експерта / тренд (одне джерело, поки не підтверджено)
+Every practice has a **level of evidence**:
+- **A** — research / data (NN/g, Baymard, academic papers, A/B tests with numbers)
+- **B** — industry consensus (WCAG, Material, HIG, several independent authoritative sources)
+- **C** — expert opinion / trend (a single source, not confirmed yet)
 
-У `principles/` потрапляє тільки A і B. C живе в inbox, поки не знайдеться підтвердження.
+Only A and B go into `principles/`. C stays in the inbox until it is confirmed.

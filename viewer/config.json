@@ -1,13 +1,13 @@
 {
   "name": "Designer Man",
-  "tagline": "база знань з дизайну",
+  "tagline": "design knowledge base",
   "theme_key": "dm-theme",
-  "search_placeholder": "Пошук: закон, принцип, id…",
+  "search_placeholder": "Search: law, principle, id…",
   "search_example": "ux-law-021",
   "levels": {
-    "A": "Дослідження / дані",
-    "B": "Консенсус індустрії",
-    "C": "Думка / тренд"
+    "A": "Research / data",
+    "B": "Industry consensus",
+    "C": "Opinion / trend"
   },
   "practice_kinds": [
     "foundation",
@@ -16,7 +16,7 @@
   "sections": [
     {
       "kind": "foundation",
-      "label": "Фундамент",
+      "label": "Foundation",
       "dir": "principles",
       "slugs": [
         "composition",
@@ -29,7 +29,7 @@
     },
     {
       "kind": "topic",
-      "label": "Теми",
+      "label": "Topics",
       "dir": "principles",
       "exclude": [
         "composition",
@@ -42,50 +42,50 @@
     },
     {
       "kind": "checks",
-      "label": "Перевірки",
+      "label": "Checks",
       "dir": "checks",
       "reviews": true
     },
     {
       "kind": "references",
-      "label": "Референси",
+      "label": "References",
       "dir": "references"
     },
     {
       "kind": "references",
-      "label": "Бібліотеки",
+      "label": "Libraries",
       "dir": "libraries"
     }
   ],
   "inbox": {
     "summary_heading": "Головне за день",
-    "empty": "Рутина «Designer Man — щоденний дайджест» запускається щодня близько 9:00."
+    "empty": "The “Designer Man — daily digest” routine runs every day at about 9:00."
   },
   "texts": {
-    "topic_empty": "Практики з'являться тут після щотижневої курації: рутина збирає знахідки в Inbox, а в неділю переносить підтверджені (рівні A і B) у цю тему.",
-    "reviews_lead": "Звіти скіла design-review: бали за формулою, знахідки з перевірок, виправлення кодом.",
-    "reviews_empty": "Попроси Claude в цьому репозиторії «зроби ревʼю <URL>» — скіл design-review збере звіт сюди."
+    "topic_empty": "Practices appear here after the weekly curation: the routine collects findings in the Inbox and on Sundays moves the confirmed ones (levels A and B) into this topic.",
+    "reviews_lead": "Reports from the design-review skill: scores by formula, findings from the checks, fixes in code.",
+    "reviews_empty": "Ask Claude in this repository to “review <URL>”; the design-review skill puts the report here."
   },
   "docs": [
     {
       "path": "agent/skills/README.md",
       "slug": "skills",
-      "title": "Скіли"
+      "title": "Skills"
     },
     {
       "path": "knowledge/taste.md",
       "slug": "taste",
-      "title": "Смак власника"
+      "title": "Owner's taste"
     },
     {
       "path": "knowledge/sources/sources.md",
       "slug": "sources",
-      "title": "Джерела"
+      "title": "Sources"
     },
     {
       "path": "knowledge/CURATION_LOG.md",
       "slug": "curation",
-      "title": "Журнал курації"
+      "title": "Curation log"
     },
     {
       "path": "ROADMAP.md",
@@ -95,7 +95,7 @@
     {
       "path": "README.md",
       "slug": "about",
-      "title": "Про проєкт"
+      "title": "About"
     }
   ],
   "sync_targets": [

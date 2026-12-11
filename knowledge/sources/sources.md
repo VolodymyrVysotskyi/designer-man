@@ -27,5 +27,7 @@
 | Shopify Design (shopify.design) | блог дизайн-команди, відео, кейси | натхнення (без рівня) | процес і практика продуктового дизайну в масштабі, AI у дизайні. Публікації нерегулярні; RSS немає |
 | Mindsparkle Mag (mindsparklemag.com) | журнал-вітрина | натхнення (без рівня) | брендинг, типографіка, моушн, веб. Дат публікацій на головній немає; частина матеріалів платна |
 | Emil Kowalski — [emilkowalski/skills](https://github.com/emilkowalski/skills), [aiforui.dev/skills](https://aiforui.dev/skills) | скіли для агентів (MIT), чітшити | C (думка експерта: Linear, Vercel, автор Sonner і Vaul) | ремесло статики (ui-cheatsheet, break-ui) і будова скілів (одна дія, Before/After/Why, Approve/Block, learn-taste); рух і реалізацію віддаємо frontender-man. Стежити за комітами в репо й за датою «Last updated» на сайті |
+| WebAIM (webaim.org) | опитування й аудити | A/B | поведінка користувачів скрінрідерів, стан доступності вебу |
+| UK Government Analysis Function | гайдлайн | B | правила побудови графіків |
 
 Додавати нові джерела з поясненням, чому їм довіряємо.

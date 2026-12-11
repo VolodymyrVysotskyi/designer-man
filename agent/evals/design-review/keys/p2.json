@@ -1,0 +1,18 @@
+{
+  "about": "Форма реєстрації",
+  "must_fail": {
+    "chk-copy-03": "замість підписів лише плейсхолдери",
+    "chk-a11y-03": "outline: none на полях, кнопці й посиланнях",
+    "chk-a11y-02": "помилка в email позначена тільки червоною рамкою",
+    "chk-mob-04": "поля 13 px, email і телефон мають type=text, немає autocomplete"
+  },
+  "must_pass": [
+    "chk-focus-02",
+    "chk-cog-01",
+    "chk-group-03",
+    "chk-int-02",
+    "chk-mob-01",
+    "chk-a11y-04",
+    "chk-grid-04"
+  ]
+}

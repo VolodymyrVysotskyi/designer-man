@@ -1,0 +1,23 @@
+{
+  "about": "Контрольна сторінка без навмисних дефектів",
+  "must_fail": {},
+  "must_pass": [
+    "chk-focus-01",
+    "chk-focus-02",
+    "chk-focus-03",
+    "chk-group-03",
+    "chk-grid-04",
+    "chk-cog-01",
+    "chk-int-02",
+    "chk-copy-01",
+    "chk-copy-02",
+    "chk-copy-03",
+    "chk-a11y-01",
+    "chk-a11y-02",
+    "chk-a11y-03",
+    "chk-a11y-04",
+    "chk-mob-01",
+    "chk-mob-03",
+    "chk-mob-04"
+  ]
+}

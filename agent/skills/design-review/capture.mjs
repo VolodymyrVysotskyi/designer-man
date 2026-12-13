@@ -48,7 +48,9 @@ async function launch() {
   if (!CHROME) throw new Error("Chrome не знайдено (задай CHROME_PATH)");
   const profile = mkdtempSync(join(tmpdir(), "dm-chrome-"));
   const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
-    "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "about:blank"], { stdio: "ignore", detached: true });
+    "--no-first-run", "--no-default-browser-check", "--hide-scrollbars",
+    // CHROME_FLAGS — додаткові прапорці через пробіл (у Linux-контейнері від root: --no-sandbox)
+    ...(process.env.CHROME_FLAGS || "").split(" ").filter(Boolean), "about:blank"], { stdio: "ignore", detached: true });
   // Chrome записує порт і шлях у DevToolsActivePort — надійніше, ніж парсити stderr
   let wsUrl;
   for (let i = 0; i < 100 && !wsUrl; i++) {

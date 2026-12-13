@@ -41,7 +41,15 @@
       "fix": { "text": "Зона натискання логотипа ≥ 44 px заввишки, вигляд той самий." },   // один рядок словами
       // "fix.code", "before", "after" — лише якщо користувач попросив
       "before": "F1-before.png",                 // лише якщо користувач попросив «після»; capture.mjs fix
-      "after": "F1-after.png"
+      "after": "F1-after.png",
+      // картка (SKILL.md, розділ 4.1): команда для судді — лише для chk-a11y-01, chk-int-02, chk-mob-01, chk-a11y-03, chk-a11y-04
+      "judge": { "url": "https://…", "viewport": "mobile",          // desktop | mobile | 320 | {width,height,mobile}
+                 "selector": "a.nm", "index": 0, "min": 44,         // min — лише якщо поріг інший, ніж у перевірки
+                 "setup": [{ "storage": { "palette": "fjord" } }, { "click": ".band-contact" }, { "wait": 500 }],
+                 "result": { "status": "confirmed", "failed": "3/3", "runs": [{ "defect": true, "value": "69×15 px (треба ≥ 44)" }], "at": "…" } },  // ← judge.mjs
+      "challenge": { "verdict": "confirmed", "reproduction": "…", "reason": null,                         // ← челенджер (challenger.md)
+                     "variants": [{ "where": "02 · mobile · a.nm", "evidence": "69×15" }],
+                     "why_missed": "measure.js ловить лише < 24 px", "proposed_check": null }
     }
   ],
   "outside_checklist": [

@@ -152,6 +152,11 @@ async function runOnce(check, j) {
     const url = BASE ? new URL(new URL(j.url).pathname + new URL(j.url).search, BASE).href : j.url;
     const p = await openPage(b, toUrl(url), vp);
     await setup(p, j.setup);
+    // Кілька видимих збігів без index — не вимір, а error: інакше `rejected` за першим збігом мовчки прибирає правдиву картку
+    if (j.selector && check !== "chk-a11y-04" && j.index == null) {
+      const n = await p.evalJs(`(() => { try { return [...document.querySelectorAll(${JSON.stringify(j.selector)})].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).length; } catch { return 0; } })()`);
+      if (n > 1) return { defect: null, note: `селектор неоднозначний: ${n} видимих збігів, задай index` };
+    }
     if (check === "chk-a11y-01") {
       const m = await p.evalJs(CONTRAST(j.selector, j.index));
       if (m.error) return { defect: null, note: m.error };

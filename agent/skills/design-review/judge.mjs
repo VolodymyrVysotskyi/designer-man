@@ -64,6 +64,8 @@ const CONTRAST = (sel, index) => `(() => {
   }
   bg = bg || [255, 255, 255];
   const s = getComputedStyle(el), f = rgba(s.color), a = f[3] * op;
+  // Прозорий текст (color: transparent, opacity 0) не читають очима: це стан-заглушка, а не контраст 1:1
+  if (a < 0.05) return { error: "текст прозорий (alpha × opacity < 0.05): не текст для читання, перевір стан" };
   const fg = f.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a));
   const lum = ([r, g, b]) => { const t = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126*t(r) + 0.7152*t(g) + 0.0722*t(b); };
   const [x, y] = [lum(fg), lum(bg)].sort((p, q) => q - p);

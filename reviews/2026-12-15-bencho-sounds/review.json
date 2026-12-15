@@ -1,0 +1,507 @@
+{
+  "checks": {
+    "chk-focus-01": {
+      "status": "pass",
+      "evidence": "H1 «UI Sound Effects» 52 px + одна CTA — домінанта першого екрана; на око"
+    },
+    "chk-focus-02": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-focus-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-focus-04": {
+      "status": "partial",
+      "evidence": "13 розмірів шрифту, 8 майже однакових пар (11/12, 12/12.5, 12.5/13, 13/14, 14/15, 15/16, 22/23, 30/32)."
+    },
+    "chk-focus-05": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-group-01": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-group-02": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-group-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-grid-01": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-grid-02": {
+      "status": "partial",
+      "evidence": "Відступи поза 4-pt: 14px×62, 6px×31, 13px×8, 18px×8."
+    },
+    "chk-grid-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-grid-04": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-cons-01": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-cons-02": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-cons-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-cog-01": {
+      "status": "fail",
+      "evidence": "182 звуки (за заголовком сторінки) у сітці однакових карток, які розрізняються лише кольором кулі; назва звуку видна тільки на hover або фокус, рекомендованих немає. Фільтр за категоріями є, але в межах категорії вибір — наосліп. На око + DOM (.sfx-pad містить назву, на знімку 1440/390 її не видно)."
+    },
+    "chk-cog-02": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-cog-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-cog-04": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-cog-05": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-int-01": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-int-02": {
+      "status": "pass",
+      "evidence": "button.sfx-key 1×1 — це візуально прихована кнопка для клавіатури; ціль для вказівника — уся картка .sfx-pad 341×260 (1440). Оцінка за DOM."
+    },
+    "chk-int-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-int-04": {
+      "status": "na",
+      "evidence": "форм немає"
+    },
+    "chk-int-05": {
+      "status": "na",
+      "evidence": "багатокрокових процесів немає"
+    },
+    "chk-copy-01": {
+      "status": "partial",
+      "evidence": "Картки без видимого заголовка: у стані спокою жодна не каже, що прозвучить. Кнопка відтворення має лише aria-label «Play glint» (1×1 px, візуально прихована)."
+    },
+    "chk-copy-02": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-copy-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-a11y-01": {
+      "status": "fail",
+      "evidence": "kbd «Ctrl K» 2.27:1; навігація 4.36:1 (1440). На 390 — 0 з 188 нижче порогу. Виміри measure.js; суддя не запускався."
+    },
+    "chk-a11y-02": {
+      "status": "partial",
+      "evidence": "Картки розрізняються лише кольором кулі (без назви в стані спокою) — колір несе розрізнення. Оцінка на око, скрипту немає."
+    },
+    "chk-a11y-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-a11y-04": {
+      "status": "pass",
+      "evidence": "горизонтального скролу на 390 немає; ряд чипів на 390 обрізається краєм як горизонтальний скролер — оцінка на око"
+    },
+    "chk-mob-01": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-mob-02": {
+      "status": "partial",
+      "evidence": "Назва звуку з'являється на hover; на 390 у знімку назв немає, еквівалент для дотику не видно. Відтворення працює натиском на картку (div.sfx-pad, cursor:pointer). Оцінка на око."
+    },
+    "chk-mob-03": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-mob-04": {
+      "status": "na",
+      "evidence": "полів, крім пошуку, немає"
+    },
+    "chk-flow-01": {
+      "status": "na",
+      "evidence": "блок не застосовний"
+    },
+    "chk-flow-02": {
+      "status": "na",
+      "evidence": "блок не застосовний"
+    },
+    "chk-flow-03": {
+      "status": "na",
+      "evidence": "блок не застосовний"
+    },
+    "chk-flow-04": {
+      "status": "na",
+      "evidence": "блок не застосовний"
+    },
+    "chk-ds-01": {
+      "status": "na",
+      "evidence": "блок не застосовний"
+    },
+    "chk-ds-02": {
+      "status": "na",
+      "evidence": "блок не застосовний"
+    },
+    "chk-exp-01": {
+      "status": "pass",
+      "evidence": "—"
+    },
+    "chk-exp-02": {
+      "status": "pass",
+      "evidence": "—"
+    }
+  },
+  "scores": {
+    "overall": 95,
+    "blocks": {
+      "focus": 90,
+      "group": 100,
+      "grid": 100,
+      "cons": 100,
+      "cog": 77,
+      "int": 100,
+      "copy": 79,
+      "a11y": null,
+      "mob": 100,
+      "flow": null,
+      "ds": null,
+      "exp": 100
+    },
+    "thresholds": {
+      "passed": 4,
+      "total": 7,
+      "failed": [
+        "chk-a11y-01",
+        "chk-a11y-02",
+        "chk-mob-02"
+      ]
+    },
+    "craft": 83,
+    "counts": {
+      "pass": 28,
+      "intent": 0,
+      "partial": 5,
+      "fail": 2,
+      "na": 9
+    },
+    "verdict": {
+      "decision": "block",
+      "reasons": [
+        {
+          "check": "chk-a11y-01",
+          "type": "поріг",
+          "status": "fail"
+        },
+        {
+          "check": "chk-a11y-02",
+          "type": "поріг",
+          "status": "partial"
+        },
+        {
+          "check": "chk-mob-02",
+          "type": "поріг",
+          "status": "partial"
+        },
+        {
+          "check": "chk-cog-01",
+          "type": "евристика",
+          "severity": "major",
+          "status": "fail"
+        }
+      ]
+    },
+    "intents": []
+  },
+  "checklist": {
+    "chk-focus-01": {
+      "title": "Головну дію видно за 2 секунди",
+      "block": "focus",
+      "severity": "critical",
+      "type": "евристика"
+    },
+    "chk-focus-02": {
+      "title": "Не більше однієї primary-дії на контекст",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-03": {
+      "title": "Призначення екрана зрозуміле з першого екрана",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-04": {
+      "title": "Є 2–3 чіткі рівні ієрархії, а не «все однаково»",
+      "block": "focus",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-focus-05": {
+      "title": "Типографіка зібрана: мало гарнітур, читабельний текст",
+      "block": "focus",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-group-01": {
+      "title": "Пов'язане стоїть разом, непов'язане — розділене",
+      "block": "group",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-group-02": {
+      "title": "Схожість не обманює",
+      "block": "group",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-group-03": {
+      "title": "Межі груп не надлишкові й не вкладені без потреби",
+      "block": "group",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-grid-01": {
+      "title": "Елементи вирівняні за спільними лініями",
+      "block": "grid",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-grid-02": {
+      "title": "Відступи з обмеженої шкали",
+      "block": "grid",
+      "severity": "polish",
+      "type": "ремесло"
+    },
+    "chk-grid-03": {
+      "title": "Простір працює, макет не перевантажений",
+      "block": "grid",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-grid-04": {
+      "title": "Довжина рядка придатна для читання",
+      "block": "grid",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cons-01": {
+      "title": "Стандартні патерни там, де їх чекають",
+      "block": "cons",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cons-02": {
+      "title": "Однакові ролі — однаковий вигляд",
+      "block": "cons",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cons-03": {
+      "title": "Користувач знає, де він",
+      "block": "cons",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-01": {
+      "title": "Кількість одночасних рівноцінних варіантів обмежена",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-02": {
+      "title": "Розумні значення за замовчуванням",
+      "block": "cog",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-cog-03": {
+      "title": "Не треба пам'ятати між кроками",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-04": {
+      "title": "Структура навігації відповідає моделі користувача",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-cog-05": {
+      "title": "Важливе повідомлення там, куди дивляться",
+      "block": "cog",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-01": {
+      "title": "Інтерактивне виглядає інтерактивним",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-02": {
+      "title": "Цілі достатнього розміру й на зручній відстані",
+      "block": "int",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-int-03": {
+      "title": "Кожна дія дає миттєвий відгук",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-04": {
+      "title": "Введення прощає формат, помилки пояснюють, як виправити",
+      "block": "int",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-int-05": {
+      "title": "Прогрес у багатокрокових процесах видно",
+      "block": "int",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-copy-01": {
+      "title": "Заголовки й кнопки кажуть, що буде",
+      "block": "copy",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-copy-02": {
+      "title": "Текст сканується",
+      "block": "copy",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-copy-03": {
+      "title": "Підписи й інструкції там, де потрібні",
+      "block": "copy",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-a11y-01": {
+      "title": "Контраст тексту і UI достатній",
+      "block": "a11y",
+      "severity": "critical",
+      "type": "поріг"
+    },
+    "chk-a11y-02": {
+      "title": "Колір не єдиний носій сенсу",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-a11y-03": {
+      "title": "Фокус видно, порядок логічний",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-a11y-04": {
+      "title": "Макет витримує вузький екран і збільшення тексту",
+      "block": "a11y",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-01": {
+      "title": "Цілі для дотику зручного розміру",
+      "block": "mob",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-02": {
+      "title": "Ключові дії досяжні й не залежать від hover",
+      "block": "mob",
+      "severity": "major",
+      "type": "поріг"
+    },
+    "chk-mob-03": {
+      "title": "Мобільний макет — не стиснутий десктоп",
+      "block": "mob",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-mob-04": {
+      "title": "Поля введення зручні на телефоні",
+      "block": "mob",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-flow-01": {
+      "title": "Екрани флоу говорять однією мовою",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-02": {
+      "title": "Зрозуміло, де ти у флоу, і можна повернутись",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-03": {
+      "title": "Контекст переноситься між екранами",
+      "block": "flow",
+      "severity": "major",
+      "type": "евристика"
+    },
+    "chk-flow-04": {
+      "title": "Немає зайвих кроків",
+      "block": "flow",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-ds-01": {
+      "title": "Значення беруться з дизайн-системи",
+      "block": "ds",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-ds-02": {
+      "title": "Компоненти використані за призначенням",
+      "block": "ds",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-exp-01": {
+      "title": "Фінал і моменти болю спроєктовані",
+      "block": "exp",
+      "severity": "minor",
+      "type": "евристика"
+    },
+    "chk-exp-02": {
+      "title": "Онбординг не стоїть між користувачем і цінністю",
+      "block": "exp",
+      "severity": "minor",
+      "type": "евристика"
+    }
+  }
+}

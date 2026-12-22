@@ -25,6 +25,7 @@ description: Designer Man — збудувати або змінити блок 
 - Знімки робить `capture.mjs` у вкладці термінала (`run_in_terminal`, cwd `designer-man`). З Bash-пісочниці Chrome не стартує. Кожен екран ~1–2 хв.
 
 ## 1. Прочитати правила (обов'язково, до коду)
+0. `FRONTENDER_MAN/agent/skills/assemble-from-components/DEFECTS.md`: дефекти, які вже траплялись. Спершу його.
 1. `knowledge/taste.md`: смак власника.
 2. Принципи за темою роботи: для сторінки кейса `case-study`, `visual-hierarchy`, `grid`, `layout-spacing`, `mobile`, `composition`; за потреби `typography`, `color`, `ux-writing`, `accessibility`.
 3. `knowledge/checks/review-core.md` і `knowledge/checks/candidates.md`: що саме перевірятимуть після тебе.
@@ -82,6 +83,9 @@ description: Designer Man — збудувати або змінити блок 
 3. Пройди перевірки `review-core.md` і кандидати `cand-case-*` для цього блока. Знахідки — як у `design-review`: місце, доказ, було → стало.
 4. Правь і повтори вимір. Не кажи «готово», поки немає: нуль непройдених порогів на нових блоках, і кожен кадр має підпис.
 5. Скрінів у панелі браузера замало для тверджень про рух і rAF: чесно напиши «потрібен реальний телефон».
+
+## 5а. Шлюз здачі (для всього, що віддаєш)
+`bash FRONTENDER_MAN/agent/skills/assemble-from-components/tools/check.sh <file.html>`, три знімки переглянути очима, виправити, кожен дефект записати в `DEFECTS.md`. Немає чистого рендера (код виходу 0) — немає здачі. Для компонента: стани, довгі тексти, сітка й відступи (`designer-man/CLAUDE.md`, «Здача дизайну»). Для сторінки за dev-сервером скрипт приймає лише файл: знімай `capture.mjs`, як у кроці 5.
 
 ## 6. Відповідь власнику
 Коротко, українською. Обов'язково:

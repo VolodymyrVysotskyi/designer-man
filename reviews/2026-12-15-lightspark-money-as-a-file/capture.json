@@ -1,0 +1,47 @@
+{
+  "captured": "2026-12-15T20:15:18.843Z",
+  "screens": [
+    {
+      "n": "01",
+      "url": "https://design.lightspark.com/money-as-a-file",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "01-desktop.png",
+          "full": "01-desktop-full.png",
+          "measure": "01-desktop.json",
+          "pageHeight": 8000
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "01-mobile.png",
+          "full": "01-mobile-full.png",
+          "measure": "01-mobile.json",
+          "pageHeight": 8000
+        }
+      },
+      "title": "Money as a file — Lightspark Design"
+    },
+    {
+      "n": "02",
+      "url": "https://design.lightspark.com",
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "fold": "02-desktop.png",
+          "full": "02-desktop-full.png",
+          "measure": "02-desktop.json",
+          "pageHeight": 4449
+        },
+        "mobile": {
+          "width": 390,
+          "fold": "02-mobile.png",
+          "full": "02-mobile-full.png",
+          "measure": "02-mobile.json",
+          "pageHeight": 5030
+        }
+      },
+      "title": "Design Field Notes — Lightspark"
+    }
+  ]
+}

@@ -70,7 +70,7 @@ _Сітки, відступи, адаптивність і безпечні зо
 
 ### Ширина текстового блоку обмежена
 - **id:** layout-005 · **рівень:** A · **статус:** active · **додано / перевірено:** 2026-11-05 / 2026-11-22 · **звірено:** так
-- **джерела:** [Baymard — Line Length Readability](https://baymard.com/blog/line-length-readability), [web.dev Learn Design — Typography](https://web.dev/learn/design/typography) (цитує Брінгхерста: 45–75 символів для одноколонкового набору, 40–50 для багатоколонкового), [WCAG 2.2 — 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA: ширина до 80 символів)
+- **джерела:** [Baymard — Line Length Readability](https://baymard.com/blog/line-length-readability), [web.dev Learn Design — Typography](https://web.dev/learn/design/typography) (цитує Брінгхерста: 45–75 символів для одноколонкового набору, 40–50 для багатоколонкового), [WCAG 2.2 — 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) (AAA: ширина до 80 символів), [Butterick — Line length](https://practicaltypography.com/line-length.html) (45–90 символів, тест «2–3 алфавіти»; перевірено 2026-12-27)
 
 **Правило.** Основний текст займає 50–75 символів у рядку (приблизно 60–70ch), навіть на широкому екрані. Решту ширини заповнюють поля, бічні колонки або медіа.
 

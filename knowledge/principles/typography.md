@@ -244,3 +244,17 @@ _Базові закони типографіки інтерфейсу: web, iOS
 
 **Платформи.** [Apple HIG — Typography](https://developer.apple.com/design/human-interface-guidelines/typography): якщо треба показати три й більше рядки, уникати тісного інтерліньяжу навіть там, де бракує висоти; [Apple HIG — Layout](https://developer.apple.com/design/human-interface-guidelines/layout): з Dynamic Type рядки таблиць і контейнери мають рости, щоб текст не обрізався і не накладався на інше. Найбільші системні стилі Apple тримають інтерліньяж ≈ 1,2–1,26 кегля (iOS Large Title 34/41, tvOS Title 1 76/96) — значно більше за 0,9. Мобільний веб: на телефоні багаторядковий заголовок великими літерами трапляється частіше (вузький рядок), тож пункт 2 перевіряти саме на 360/375 px, а UK-назви — найдовші.
 
+### Оптичні розміри: не вимикати `font-optical-sizing`, коли шрифт має вісь `opsz`
+- **id:** ty-020 · **рівень:** B · **статус:** active · **додано / перевірено:** 2026-12-27 / 2026-12-27 · **звірено:** так
+- **джерела:** [MDN — font-optical-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/font-optical-sizing) (Baseline widely available, з березня 2020), [W3C — CSS Fonts Module Level 4, §8.1 Optical sizing control](https://www.w3.org/TR/css-fonts-4/) (Working Draft 03.12.2026), [Google Fonts Knowledge — Optical size axis (opsz)](https://fonts.google.com/knowledge/glossary/optical_size_axis), ty-004
+
+**Правило.** Якщо шрифт змінний і має вісь `opsz`, лиши `font-optical-sizing: auto` (типове значення) і не фіксуй одне значення осі для всіх розмірів: браузер сам підбирає форму гліфів під кегль. Властивість нічого не робить для шрифтів без осі `opsz`.
+
+**Чому.** Версії для малих розмірів мають менший контраст штрихів, ширші проміжки й більшу висоту x; версії для великих — тонші й контрастніші. Один і той самий шрифт у 12 px і 36 px потребує різних форм (приклад MDN з Amstelvar).
+
+**Коли не застосовувати.** Шрифт без осі `opsz`; випадки, коли дизайнер свідомо хоче лише одну форму (тоді `none` або явне `font-variation-settings` і примітка в системі).
+
+**Платформи.** Web: CSS-властивість. Системні шрифти Apple (SF) роблять оптичні розміри автоматично (див. ty-008).
+
+**Як перевірити.** Чи має підключений шрифт вісь `opsz`? Чи не стоїть `font-optical-sizing: none` або жорстке `font-variation-settings: "opsz" N` на всіх розмірах без причини?
+

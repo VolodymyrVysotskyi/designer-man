@@ -19,44 +19,94 @@
   const icon = n => `<svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true">${I[n] || I.card}</svg>`;
   $('[data-icon]').forEach(e => e.insertAdjacentHTML(e.dataset.at === 'end' ? 'beforeend' : 'afterbegin', icon(e.dataset.icon)));
 
-  // Аксонометрія: box [x, y, z, ширина, глибина, висота, акцент?]; line: точки [x,y,z].
-  const C = Math.cos(Math.PI / 6), P = ([x, y, z]) => [(x - y) * C, (x + y) / 2 - z];
-  const card = (x, y, z, w, d, a) => [x, y, z, w, d, 6, a];
-  const SCENES = {
-    phone: { boxes: [[0, 30, 0, 76, 148, 12], [8, 40, 12, 60, 128, 1], [16, 50, 13, 44, 26, 1, 1], [16, 84, 13, 44, 12, 1], [16, 104, 13, 30, 12, 1],
-        [150, 70, 62, 84, 60, 6, 1], [282, 0, 0, 132, 180, 8], card(298, 14, 8, 100, 42), card(298, 68, 8, 100, 42), card(298, 122, 8, 100, 42, 1)],
-      links: [[[76, 100, 12], [170, 100, 62]], [[214, 100, 62], [298, 143, 14]]],
-      at: [[38, 104, 0, 1], [192, 100, 68, -1], [348, 90, 0, 1]] },
-    board: { boxes: [[0, 0, 0, 260, 200, 10], card(20, 20, 10, 96, 44), card(20, 76, 10, 96, 44), card(20, 132, 10, 96, 44), card(144, 20, 40, 96, 44, 1), card(144, 76, 10, 96, 44)], links: [[[68, 42, 16], [192, 42, 46]]] },
-    split: { boxes: [[0, 0, 40, 68, 68, 48, 1], [42, 182, 0, 54, 54, 24], [112, 112, 0, 54, 54, 24], [182, 42, 0, 54, 54, 24]],
-      links: [[[34, 34, 40], [69, 209, 24]], [[34, 34, 40], [139, 139, 24]], [[34, 34, 40], [209, 69, 24]]],
-      at: [[34, 34, 88, -1], [69, 209, 0, 1], [139, 139, 0, 1], [209, 69, 0, 1]] },
-    chain: { boxes: [[0, 0, 0, 56, 56, 40], [96, 0, 0, 56, 56, 40], [192, 0, 0, 56, 56, 40, 1], [288, 0, 0, 56, 56, 40]],
-      links: [[[56, 28, 20], [96, 28, 20]], [[152, 28, 20], [192, 28, 20]], [[248, 28, 20], [288, 28, 20]]] }
+  // Полігональні 3D-малюнки. Фігура = грані у власних координатах (x праворуч, y вгору, z до глядача), плоске освітлення,
+  // ортогональна камера. Сцена ставить фігури в координатах екрана, тому вони не налазять одна на одну.
+  const add = (a, b) => a.map((v, i) => v + b[i]), sub = (a, b) => a.map((v, i) => v - b[i]);
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+  // опуклий багатогранник: грані впорядковуються так, щоб нормаль дивилась від центра
+  const solid = (verts, faces, tone = 'n') => {
+    const c = verts.reduce(add, [0, 0, 0]).map(v => v / verts.length);
+    return { tone, faces: faces.map(f => {
+      let q = f.map(i => verts[i]), n = unit(cross(sub(q[1], q[0]), sub(q[2], q[0])));
+      if (dot(n, sub(q[0], c)) < 0) { q = q.reverse(); n = n.map(v => -v); }
+      return { q, n };
+    }) };
   };
-  const pts = a => a.map(p => P(p).map(v => v.toFixed(1)).join(',')).join(' ');
+  // призма або зрізаний конус: n граней, радіуси знизу й зверху
+  const prism = (n, r0, r1, h, [x, y, z] = [0, 0, 0], tone, turn = 0) => {
+    const ring = (r, yy) => Array.from({ length: n }, (_, i) => { const a = turn + i * 2 * Math.PI / n; return [x + r * Math.cos(a), yy, z + r * Math.sin(a)]; });
+    const v = [...ring(r0, y), ...ring(r1, y + h)], ids = [...Array(n).keys()];
+    return solid(v, [ids, ids.map(i => i + n), ...ids.map(i => [i, (i + 1) % n, (i + 1) % n + n, i + n])], tone);
+  };
+  const box = (w, h, d, [x, y, z] = [0, 0, 0], tone) => {
+    const v = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [x + (i & 1 ? w / 2 : -w / 2), y + (i & 2 ? h : 0), z + (i & 4 ? d / 2 : -d / 2)]);
+    return solid(v, [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]], tone);
+  };
+  // плита зі зрізаними кутами: восьмикутник, витягнутий у глибину
+  const slab = (w, h, d, c, [x, y, z] = [0, 0, 0], tone) => {
+    const o = [[c, 0], [w - c, 0], [w, c], [w, h - c], [w - c, h], [c, h], [0, h - c], [0, c]];
+    const v = [-d / 2, d / 2].flatMap(dz => o.map(([a, b]) => [x + a - w / 2, y + b, z + dz])), ids = [...Array(8).keys()];
+    return solid(v, [ids, ids.map(i => i + 8), ...ids.map(i => [i, (i + 1) % 8, (i + 1) % 8 + 8, i + 8])], tone);
+  };
+  // ікосаедр
+  const ball = (r, [x, y, z] = [0, 0, 0], tone) => {
+    const g = (1 + Math.sqrt(5)) / 2;
+    const v = [[-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g], [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1]].map(unit);
+    const f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+    return solid(v.map(p => [x + p[0] * r, y + p[1] * r, z + p[2] * r]), f, tone);
+  };
+  const figure = tone => [prism(7, 30, 15, 46, [0, 0, 0], tone, .3), ball(19, [0, 66, 0], tone)];
+  const SHAPES = {
+    person: () => figure('n'),
+    agent: () => figure('a'),
+    phone: () => [slab(38, 70, 6, 8), slab(30, 54, 2, 3, [0, 8, 4]), slab(20, 10, 2, 3, [0, 42, 6], 'a'), box(20, 4, 2, [0, 30, 6]), box(14, 4, 2, [-3, 21, 6])],
+    card: () => [box(62, 78, 8, [0, 0, 0], 'a'), box(40, 7, 3, [0, 56, 6]), box(40, 7, 3, [0, 40, 6]), box(26, 7, 3, [-7, 24, 6])],
+    board: () => [box(132, 96, 8), ...[-42, 0, 42].flatMap((x, i) => [box(32, 20, 5, [x, 62, 6], i ? 'n' : 'a'), box(32, 20, 5, [x, 36, 6]), ...(i < 2 ? [box(32, 20, 5, [x, 10, 6])] : [])])],
+    goal: () => [ball(40, [0, 40, 0], 'a')],
+    step: () => [prism(6, 27, 27, 30)],
+    done: () => [prism(6, 27, 27, 30, [0, 0, 0], 'a')]
+  };
+  // камера: поворот навколо вертикалі, потім нахил
+  const YAW = -.5, PITCH = .42;
+  const cam = ([x, y, z]) => {
+    const X = x * Math.cos(YAW) + z * Math.sin(YAW), Z = z * Math.cos(YAW) - x * Math.sin(YAW);
+    return [X, y * Math.cos(PITCH) - Z * Math.sin(PITCH), y * Math.sin(PITCH) + Z * Math.cos(PITCH)];
+  };
+  const LIGHT = unit([-.35, .8, .6]);
+  const SCENES = {
+    phone: { items: [['person', 36, 150], ['phone', 84, 116], ['card', 164, 86], ['board', 228, 204]], links: [[1, 2], [2, 3]], tags: [[0, 1], [2, -1], [3, 1]] },
+    split: { items: [['goal', 150, 90], ['step', 50, 210], ['step', 150, 210], ['step', 250, 210]], links: [[0, 1], [0, 2], [0, 3]], tags: [[0, -1], [1, 1], [2, 1], [3, 1]] },
+    team: { items: [['agent', 150, 90], ['person', 50, 225], ['person', 150, 225], ['person', 250, 225]], links: [[0, 1], [0, 2], [0, 3]], tags: [[0, -1], [1, 1], [2, 1], [3, 1]] },
+    board: { items: [['board', 90, 100]], links: [], tags: [[0, 1]] },
+    chain: { items: [['step', 30, 60], ['step', 120, 60], ['done', 210, 60], ['step', 300, 60]], links: [[0, 1], [1, 2], [2, 3]], tags: [[0, 1], [1, 1], [2, 1], [3, 1]] }
+  };
   $('[data-art]').forEach(el => {
     const s = SCENES[el.dataset.art]; if (!s) return;
     const all = [];
-    const boxes = [...s.boxes].sort((a, b) => (a[0] + a[1] + a[2] * 2) - (b[0] + b[1] + b[2] * 2)).map(([x, y, z, w, d, h, a]) => {
-      const X = x + w, Y = y + d, Z = z + h;
-      const f = { l: [[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]], r: [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]], t: [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]] };
-      Object.values(f).forEach(q => q.forEach(p => all.push(P(p))));
-      return `<g class="${a ? 'a' : ''}">` + Object.entries(f).map(([k, q]) => `<polygon class="${k}" points="${pts(q)}"/>`).join('') + '</g>';
+    const items = s.items.map(([name, sx, sy]) => {
+      const own = [];
+      const svg = SHAPES[name]().map(part => part.faces.map(f => ({ q: f.q.map(cam), n: cam(f.n) })).filter(f => f.n[2] > .001).map(f => {
+        const pts = f.q.map(([x, y]) => [sx + x, sy - y]); own.push(...pts);
+        const k = Math.round(Math.max(0, Math.min(1, .12 + .88 * dot(f.n, LIGHT))) * 100);
+        return `<polygon class="${part.tone}" style="--k:${k}%" points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}"/>`;
+      }).join('')).join('');
+      const xs = own.map(p => p[0]), ys = own.map(p => p[1]); all.push(...own);
+      const b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      return { svg, b, cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2 };
     });
-    const links = (s.links || []).map(l => `<path d="M${l.map(p => P(p).join(' ')).join('L')}"/>`);
+    const edge = (from, to) => { // точка на рамці фігури from у бік фігури to, із зазором 6
+      const dx = to.cx - from.cx, dy = to.cy - from.cy, l = Math.hypot(dx, dy);
+      const t = Math.min((from.b[2] - from.b[0]) / 2 / Math.abs(dx || 1e-6), (from.b[3] - from.b[1]) / 2 / Math.abs(dy || 1e-6)) + 6 / l;
+      return [from.cx + dx * t, from.cy + dy * t];
+    };
+    const links = s.links.map(([a, b]) => `<path d="M${edge(items[a], items[b]).join(' ')}L${edge(items[b], items[a]).join(' ')}"/>`).join('');
     const names = (el.dataset.labels || '').split('|').filter(Boolean);
-    const tags = names.map((t, i) => {
-      const [x, y, z, dir] = s.at[i], p = P([x, y, z]);
-      // від нижнього (dir 1) або верхнього (-1) краю коробки, що містить точку
-      const b = s.boxes.find(q => x >= q[0] && x <= q[0] + q[3] && y >= q[1] && y <= q[1] + q[4]);
-      if (b) p[1] = dir > 0 ? P([b[0] + b[3], b[1] + b[4], b[2]])[1] : P([b[0], b[1], b[2] + b[5]])[1]; // підпис ніколи не лежить на фігурі
-      all.push([p[0], p[1] + dir * 34]); return { t, p, dir };
-    });
-    const xs = all.map(p => p[0]), ys = all.map(p => p[1]), m = 4;
-    const x0 = Math.min(...xs) - m, y0 = Math.min(...ys) - m;
+    const tags = names.map((t, i) => { const [j, dir] = s.tags[i], it = items[j], p = [it.cx, dir > 0 ? it.b[3] : it.b[1]]; all.push([p[0], p[1] + dir * 34]); return { t, p, dir }; });
+    const xs = all.map(p => p[0]), ys = all.map(p => p[1]), m = 6, x0 = Math.min(...xs) - m, y0 = Math.min(...ys) - m;
     const W = Math.max(...xs) - x0 + m, H = Math.max(...ys) - y0 + m;
-    el.innerHTML = `<div class="k-scene" style="--r:${(W / H).toFixed(3)}"><svg viewBox="${x0} ${y0} ${W} ${H}" role="img" aria-label="${el.dataset.alt || ''}">${links.join('')}${boxes.join('')}</svg>` +
+    el.innerHTML = `<div class="k-scene" style="--r:${(W / H).toFixed(3)}"><svg viewBox="${x0} ${y0} ${W} ${H}" role="img" aria-label="${el.dataset.alt || ''}">${links}${items.map(i => i.svg).join('')}</svg>` +
       tags.map(g => `<span class="k-tag${g.dir < 0 ? ' up' : ''}" style="left:${((g.p[0] - x0) / W * 100).toFixed(2)}%;top:${((g.p[1] - y0) / H * 100).toFixed(2)}%">${g.t}</span>`).join('') + '</div>';
   });
 
